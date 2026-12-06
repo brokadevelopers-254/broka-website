@@ -43,6 +43,7 @@ export const navLinks: NavGroup[] = [
     children: [
       { label: "What is BROKA", href: "/what-is-broka", description: "The platform in one page" },
       { label: "How it works", href: "/how-it-works", description: "From intent to outcome, step by step" },
+      { label: "Escrow guide", href: "/escrow", description: "Understand independent escrow before you pay" },
       { label: "Technology", href: "/technology", description: "The systems underneath" },
       { label: "Vision", href: "/vision", description: "Kenya, East Africa, then the world" },
       { label: "Founders", href: "/founders", description: "Who is building BROKA" },
@@ -76,6 +77,7 @@ export const footerNav: { title: string; links: NavLink[] }[] = [
     links: [
       { label: "What is BROKA", href: "/what-is-broka" },
       { label: "How it works", href: "/how-it-works" },
+      { label: "Escrow guide", href: "/escrow" },
       { label: "Meet Zeno", href: "/zeno" },
       { label: "Technology", href: "/technology" },
     ],

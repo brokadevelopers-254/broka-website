@@ -31,7 +31,7 @@ export default function Terms() {
               Listings are for direct sale, and buyers and sellers arrange any purchase and delivery directly with each other.
             </p>
 
-            <h2>Payments and independent escrow services</h2>
+            <h2 id="payments">Payments and independent escrow services</h2>
             <p>
               BROKA does not itself process, hold, release or guarantee buyer-seller payments. The BROKA app provides
               information and guidance about independent third-party escrow services that buyers and sellers may choose

@@ -6,6 +6,8 @@ const routes = [
   { name: "browse", path: "/browse" },
   { name: "stores", path: "/stores" },
   { name: "contact", path: "/contact" },
+  { name: "how it works", path: "/how-it-works" },
+  { name: "escrow guide", path: "/escrow" },
   { name: "Zeno", path: "/zeno" },
 ];
 
@@ -76,6 +78,32 @@ test("terms clarify independent escrow services", async ({ page }) => {
   const legal = page.locator(".legal");
   await expect(legal).toContainText("independent third-party escrow services");
   await expect(legal).toContainText("BROKA does not operate or guarantee an escrow provider");
+});
+
+test("How It Works links to the dedicated escrow guide", async ({ page }) => {
+  await page.goto("/how-it-works", { waitUntil: "domcontentloaded" });
+  const section = page.getByRole("region", { name: "Learn how independent escrow works." });
+  await expect(section).toBeVisible();
+  await expect(section).toContainText("independent escrow service");
+  await expect(section.getByRole("link", { name: "Visit the escrow guide" })).toHaveAttribute("href", "/escrow");
+});
+
+test("dedicated escrow guide explains provider independence and offers on-demand video", async ({ page }) => {
+  await page.route("https://videos.broka.co.ke/education/escrow-explainer.mp4", (route) => route.abort());
+  await page.goto("/escrow", { waitUntil: "domcontentloaded" });
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Understand escrow before you pay.");
+  const section = page.getByRole("region", { name: "What does escrow do?" });
+  await expect(section).toBeVisible();
+  await expect(section).toContainText("independent escrow service");
+  await expect(section).toContainText("BROKA does not receive, process, hold, release or guarantee buyer-seller payments");
+  const play = section.getByRole("button", { name: "Play the escrow explainer video, 1 minute 15 seconds" });
+  await expect(play).toBeVisible();
+  await expect(section.locator("video")).toHaveCount(0);
+  await expect(section.getByRole("link", { name: /payment and escrow terms/ })).toHaveAttribute("href", "/terms#payments");
+  await play.click();
+  await expect(section.locator("video")).toHaveAttribute("src", "https://videos.broka.co.ke/education/escrow-explainer.mp4");
+  await expect(page.getByRole("heading", { name: "Know what you’re agreeing to." })).toBeVisible();
+  await expect(page.locator("body")).not.toContainText(/auction/i);
 });
 
 test("homepage offers real search and category routes instead of live product cards", async ({ page }) => {

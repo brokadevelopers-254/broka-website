@@ -10,7 +10,7 @@ export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const routes = [
-    "", "/browse", "/categories", "/what-is-broka", "/how-it-works", "/zeno",
+    "", "/browse", "/categories", "/what-is-broka", "/how-it-works", "/escrow", "/zeno",
     "/technology", "/vision", "/founders", "/roadmap", "/faq", "/contact",
     "/stores", "/download", "/app-preview", "/sell", "/sell/listing", "/privacy", "/terms",
   ];

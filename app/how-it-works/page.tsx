@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "How BROKA's marketplace works",
-  description: "See how BROKA helps people discover listings, compare seller context and contact sellers directly. Buyers and sellers arrange purchases and payments themselves.",
+  description: "See how BROKA helps people discover listings, compare seller context and contact sellers directly. Learn about independent escrow; BROKA does not handle buyer-seller funds.",
   path: "/how-it-works",
 });
 
@@ -20,7 +20,7 @@ const steps = [
     body: "Use the available contact options to ask the seller questions or get more information about the listing.",
     example: null },
   { num: "04", title: "Arrange directly", status: "current", badge: "Direct",
-    body: "If you choose to proceed, you and the seller agree any sale, payment and delivery directly. BROKA does not process or hold payments.",
+    body: "If you proceed, you and the seller agree the sale and delivery. For payment, you may choose an independent escrow service; BROKA does not handle or guarantee the funds.",
     example: null },
 ];
 
@@ -30,7 +30,7 @@ export default function HowItWorks() {
       <PageHero
         eyebrow="How it works"
         headline="From search to seller contact."
-        sub="BROKA helps you discover listings, compare seller context and make contact. Buyers and sellers arrange any purchase, payment and delivery directly with each other."
+        sub="BROKA helps you discover listings, compare seller context and make contact. Buyers and sellers arrange any purchase and delivery directly; any escrow service they choose is independent of BROKA."
         atmosphere="atm-violet"
       />
 
@@ -43,7 +43,7 @@ export default function HowItWorks() {
               <div style={{ display: "grid", gap: 12 }}>
                 {[
                   { status: "current", badge: "BROKA", desc: "Discovery and context features" },
-                  { status: "direct", badge: "Direct", desc: "Sale and payment arranged by the parties" },
+                  { status: "direct", badge: "Direct", desc: "Sale agreed directly; escrow is independent" },
                 ].map((l) => (
                   <div key={l.status} style={{ display: "flex", gap: 12, alignItems: "center" }}>
                     <span className={`badge badge-dot badge-${l.status === "current" ? "live" : l.status === "building" ? "building" : "later"}`}>{l.badge}</span>
@@ -86,7 +86,7 @@ export default function HowItWorks() {
           <div className="sec-header-center">
             <span className="t-eyebrow">Zeno / Market context</span>
             <h2 className="t-h2" id="nego-h">Think it through before you reach out.</h2>
-            <p className="t-body">Use Zeno to clarify what you need, understand listing context and prepare questions. Buyers and sellers discuss any sale and payment directly with each other.</p>
+            <p className="t-body">Use Zeno to clarify what you need, understand listing context and prepare questions. Buyers and sellers arrange the sale directly; any escrow service they choose is independent of BROKA.</p>
           </div>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 20, marginTop: 48, flexWrap: "wrap" }}>
             {["Buyer", "→", "Zeno (BROKA)", "→", "Market context"].map((n, i) => (
@@ -101,6 +101,21 @@ export default function HowItWorks() {
           </div>
           <div style={{ textAlign: "center", marginTop: 48 }}>
             <Link href="/zeno" className="btn btn-ghost">Explore Zeno in depth →</Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="sec bg-1" aria-labelledby="escrow-guide-title">
+        <div className="wrap">
+          <div className="grid-2" style={{ gap: 48, alignItems: "center" }}>
+            <div>
+              <span className="t-eyebrow">Before you pay</span>
+              <h2 className="t-h2" id="escrow-guide-title" style={{ marginTop: 14 }}>Learn how independent escrow works.</h2>
+            </div>
+            <div>
+              <p className="t-body">Buyers and sellers may choose an independent escrow service. See what the provider may do, watch BROKA’s 1:15 explainer and learn what to check before paying.</p>
+              <Link href="/escrow" className="btn btn-primary" style={{ marginTop: 24 }}>Visit the escrow guide →</Link>
+            </div>
           </div>
         </div>
       </section>
