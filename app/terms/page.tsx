@@ -28,8 +28,16 @@ export default function Terms() {
             <p>
               The website introduces BROKA and lets you browse marketplace products and online stores. It is for viewing only.
               Seller conversations and account features are available in the <Link href="/download">BROKA app</Link>.
-              BROKA does not process or hold buyer-seller payments. Buyers and sellers arrange any purchase, payment and
-              delivery directly with each other.
+              Listings are for direct sale, and buyers and sellers arrange any purchase and delivery directly with each other.
+            </p>
+
+            <h2>Payments and independent escrow services</h2>
+            <p>
+              BROKA does not itself process, hold, release or guarantee buyer-seller payments. The BROKA app provides
+              information and guidance about independent third-party escrow services that buyers and sellers may choose
+              to use. Those services are operated separately from BROKA and are responsible for their own accounts,
+              payment handling, fees, terms and dispute processes. BROKA does not operate or guarantee an escrow
+              provider. Check the provider&apos;s own terms and use its official channels before paying.
             </p>
 
             <h2>Listings come from sellers</h2>

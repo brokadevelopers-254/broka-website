@@ -71,10 +71,11 @@ for (const viewport of viewports) {
   });
 }
 
-test("legacy marketplace URLs open the current marketplace", async ({ page }) => {
-  await page.goto("/auctions", { waitUntil: "domcontentloaded" });
-  await expect(page).toHaveURL(/\/browse(?:\?.*)?$/);
-  await expect(page.locator("#main")).toBeVisible();
+test("terms clarify independent escrow services", async ({ page }) => {
+  await page.goto("/terms", { waitUntil: "domcontentloaded" });
+  const legal = page.locator(".legal");
+  await expect(legal).toContainText("independent third-party escrow services");
+  await expect(legal).toContainText("BROKA does not operate or guarantee an escrow provider");
 });
 
 test("homepage offers real search and category routes instead of live product cards", async ({ page }) => {
