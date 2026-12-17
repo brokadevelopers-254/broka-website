@@ -43,7 +43,7 @@ const FLUTTER_CATEGORY_ORDER = [
   "Electronics",
   "Fashion",
   "Home & Furniture",
-  "Food & Beverages",
+  "Food and food stuffs",
   "Beauty & Personal Care",
   "Health & Medical",
   "Baby & Kids",

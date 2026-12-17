@@ -66,7 +66,7 @@ export function CategorySubcategoryGrid({
   const isLand = category.toLowerCase() === "land";
   const isFashion = category.toLowerCase() === "fashion";
   const isHomeFurniture = category.toLowerCase() === "home & furniture";
-  const isFoodBeverages = category.toLowerCase() === "food & beverages";
+  const isFoodBeverages = category.toLowerCase() === "food and food stuffs";
   const isAgriculture = category.toLowerCase() === "agriculture";
   const isConstruction = category.toLowerCase() === "construction";
   const electronicsItems = ELECTRONICS_SUBCATEGORIES.map((config) => {

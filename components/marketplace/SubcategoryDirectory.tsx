@@ -20,7 +20,7 @@ export function SubcategoryDirectory({ category, subcategories }: { category: st
   const isLand = category.toLowerCase() === "land";
   const isFashion = category.toLowerCase() === "fashion";
   const isHomeFurniture = category.toLowerCase() === "home & furniture";
-  const isFoodBeverages = category.toLowerCase() === "food & beverages";
+  const isFoodBeverages = category.toLowerCase() === "food and food stuffs";
   const items = subcategories.map((node) => {
     const electronicsConfig = isElectronics ? ELECTRONICS_SUBCATEGORIES.find((config) => matchElectronicsSubcategory(node, config)) : null;
     const automobileArtwork = isAutomobiles ? automobileSubcategoryArtwork(node.name) : null;

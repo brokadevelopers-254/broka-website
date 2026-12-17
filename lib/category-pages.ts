@@ -18,7 +18,7 @@ const CATEGORY_COPY: Record<string, { subject: string; searchPlaceholder: string
   Fashion: { subject: "fashion and accessories", searchPlaceholder: "Search clothing and accessories…" },
   Agriculture: { subject: "agricultural goods and equipment", searchPlaceholder: "Search farm supplies and equipment…" },
   "Home & Furniture": { subject: "home and furniture", searchPlaceholder: "Search furniture and home goods…" },
-  "Food & Beverages": { subject: "food and beverages", searchPlaceholder: "Search food and beverages…" },
+  "Food and food stuffs": { subject: "food and food stuffs", searchPlaceholder: "Search food and food stuffs…" },
   Construction: { subject: "construction goods and equipment", searchPlaceholder: "Search tools and construction supplies…" },
   "Beauty & Personal Care": { subject: "beauty and personal care", searchPlaceholder: "Search beauty and personal care…" },
   "Health & Medical": { subject: "health and medical goods", searchPlaceholder: "Search health and medical listings…" },

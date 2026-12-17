@@ -36,7 +36,7 @@ const ICONS: Record<string, LucideIcon> = {
   Fashion: Shirt,
   Agriculture: Wheat,
   "Home & Furniture": Sofa,
-  "Food & Beverages": UtensilsCrossed,
+  "Food and food stuffs": UtensilsCrossed,
   Construction: HardHat,
   "Beauty & Personal Care": SprayCan,
   "Health & Medical": Stethoscope,

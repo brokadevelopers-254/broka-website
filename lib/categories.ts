@@ -31,7 +31,7 @@ export const CATEGORIES: CategoryVisual[] = [
   { name: "Fashion", emoji: "👗", gradient: [C.pink, C.violet], backgroundArt: "/assets/category-backgrounds/fashion.jpg" },
   { name: "Agriculture", emoji: "🌾", gradient: [C.green, C.amber], backgroundArt: "/assets/category-backgrounds/agriculture.jpg" },
   { name: "Home & Furniture", emoji: "🛋️", gradient: [C.amber, C.violet], backgroundArt: "/assets/category-backgrounds/home-furniture.jpg" },
-  { name: "Food & Beverages", emoji: "🍽️", gradient: [C.orange, C.amber], backgroundArt: "/assets/category-backgrounds/food-beverages.jpg" },
+  { name: "Food and food stuffs", emoji: "🍽️", gradient: [C.orange, C.amber], backgroundArt: "/assets/category-backgrounds/food-beverages.jpg" },
   { name: "Construction", emoji: "🏗️", gradient: [C.orange, C.warning], backgroundArt: "/assets/category-backgrounds/construction.jpg" },
   { name: "Beauty & Personal Care", emoji: "💄", gradient: [C.pink, C.amber], backgroundArt: "/assets/category-backgrounds/beauty-personal-care.jpg" },
   { name: "Health & Medical", emoji: "🏥", gradient: [C.cyan, C.green], backgroundArt: "/assets/category-backgrounds/health-medical.jpg" },
@@ -52,6 +52,9 @@ const byKey = new Map(CATEGORIES.map((c) => [c.name.toLowerCase(), c]));
 // "Vehicles" was renamed "Automobiles" on 2026-09-25; a store or listing saved
 // before then may still say it.
 byKey.set("vehicles", byKey.get("automobiles")!);
+// "Food & Beverages" was renamed "Food and food stuffs" on 2026-12-17; links
+// saved before then, and the old /browse/food-and-beverages URL, still resolve.
+byKey.set("food & beverages", byKey.get("food and food stuffs")!);
 
 /** The visual for a category name (any case); "Other" for anything unknown. */
 export function categoryVisual(name: string | null | undefined): CategoryVisual {
@@ -97,6 +100,11 @@ export function categorySlug(name: string): string {
 
 /** The canonical category a slug refers to, or null if it is not one. */
 export function categoryFromSlug(slug: string): string | null {
-  const decoded = safeDecode(slug).replace(/-and-/g, " & ").replace(/-/g, " ");
-  return canonicalCategory(decoded);
+  const decoded = safeDecode(slug);
+  // A slug spells "&" as "-and-", but a name can spell it "and" too
+  // ("Food and food stuffs"), so the slug is read both ways.
+  return (
+    canonicalCategory(decoded.replace(/-and-/g, " & ").replace(/-/g, " ")) ??
+    canonicalCategory(decoded.replace(/-/g, " "))
+  );
 }

@@ -8,7 +8,6 @@ export interface FoodBeveragesSubcategoryArtwork {
 
 const FOOD_BEVERAGES_SUBCATEGORY_ARTWORK: Record<string, FoodBeveragesSubcategoryArtwork> = {
   "packaged foods & groceries": { image: "/assets/food-beverages-subcategories/packaged-foods-groceries.jpg", gradient: ["#F59E0B", "#F472B6"] },
-  beverages: { image: "/assets/food-beverages-subcategories/beverages.jpg", gradient: ["#22D3EE", "#3B82F6"] },
   "bakery & snacks": { image: "/assets/food-beverages-subcategories/bakery-snacks.jpg", gradient: ["#F59E0B", "#F472B6"] },
   "meat & fish": { image: "/assets/food-beverages-subcategories/meat-fish.jpg", gradient: ["#F472B6", "#8B5CF6"] },
   "spices, oils & condiments": { image: "/assets/food-beverages-subcategories/spices-oils-condiments.jpg", gradient: ["#F59E0B", "#10B981"] },
