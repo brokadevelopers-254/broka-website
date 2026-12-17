@@ -39,7 +39,7 @@ const STORE_CATEGORIES: DirectoryCategory[] = [
     "Home & Furniture",
     "Wholesale and General",
     "Agriculture",
-    "Food & Beverages",
+    "Food and food stuffs",
     "Beauty & Personal Care",
     "Health & Medical",
     "Baby & Kids",
