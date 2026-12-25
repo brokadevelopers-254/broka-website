@@ -11,6 +11,7 @@ import "./electronics-subcategories.css";
 import "./experience.css";
 import "./marketplace-premium.css";
 import "./auth.css";
+import "./sell.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";

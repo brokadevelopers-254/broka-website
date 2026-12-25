@@ -43,6 +43,8 @@ export interface ApiResult {
   status: number;
   data: unknown;
   cookies: CookieChange[];
+  /** Safe upstream headers to pass back to the browser (e.g. x-error-code). */
+  headers?: Record<string, string>;
 }
 
 /** Reject state-changing calls not coming from this site's own pages. */
@@ -81,7 +83,7 @@ export function badRequest(code: string, message: string): ApiResult {
 }
 
 /** The API's error in one shape the client always understands. */
-export function errorBody(status: number, data: unknown): { error: { code: string; message: string } } {
+export function errorBody(status: number, data: unknown): { error: { code: string; message: string; upgrade_to?: string } } {
   const detail = (data as { detail?: unknown } | null)?.detail;
   if (detail && typeof detail === "object" && !Array.isArray(detail)) {
     const d = detail as Record<string, unknown>;
@@ -93,6 +95,7 @@ export function errorBody(status: number, data: unknown): { error: { code: strin
       error: {
         code: typeof d.code === "string" ? d.code : `HTTP_${status}`,
         message: msg,
+        ...(typeof d.upgrade_to === "string" ? { upgrade_to: d.upgrade_to } : {}),
       },
     };
   }
@@ -140,18 +143,36 @@ function isRailwayMissingHost(status: number, data: unknown): boolean {
   return body.status === "error" && body.message === "Application not found";
 }
 
+interface SendInit {
+  method: string;
+  body?: unknown;
+  token?: string | null;
+  timeoutMs?: number;
+  headers?: Record<string, string>;
+}
+
+interface RawSendResult {
+  status: number;
+  data: unknown;
+  headers?: Record<string, string>;
+}
+
 async function sendOnce(
   base: string,
   req: Request,
   path: string,
-  init: { method: string; body?: unknown; token?: string | null; timeoutMs?: number },
-): Promise<{ status: number; data: unknown }> {
+  init: SendInit,
+): Promise<RawSendResult> {
+  const isForm = typeof FormData !== "undefined" && init.body instanceof FormData;
   const headers: Record<string, string> = {
     Accept: "application/json",
     "User-Agent": req.headers.get("user-agent") ?? "BROKA-Website",
   };
-  if (init.body !== undefined) headers["Content-Type"] = "application/json";
+  if (init.body !== undefined && !isForm) headers["Content-Type"] = "application/json";
   if (init.token) headers.Authorization = `Bearer ${init.token}`;
+  for (const [k, v] of Object.entries(init.headers ?? {})) {
+    headers[k] = v;
+  }
 
   // Forward the visitor's own address so the API's per-IP rate limits apply
   // to the person, not to this website's servers. Uses the authenticated
@@ -168,10 +189,17 @@ async function sendOnce(
     headers["X-Forwarded-For"] = prior ? `${ip}, ${prior}` : ip;
   }
 
+  const bodyInit: BodyInit | undefined =
+    init.body === undefined
+      ? undefined
+      : isForm
+        ? (init.body as FormData)
+        : JSON.stringify(init.body);
+
   const res = await fetch(`${base}${path}`, {
     method: init.method,
     headers,
-    body: init.body === undefined ? undefined : JSON.stringify(init.body),
+    body: bodyInit,
     signal: AbortSignal.timeout(init.timeoutMs ?? DEFAULT_TIMEOUT_MS),
     cache: "no-store",
   });
@@ -182,14 +210,15 @@ async function sendOnce(
   } catch {
     data = text || null;
   }
-  return { status: res.status, data };
+  const responseHeaders: Record<string, string> = {};
+  for (const name of ["x-error-code", "retry-after"]) {
+    const value = res.headers.get(name);
+    if (value) responseHeaders[name] = value;
+  }
+  return { status: res.status, data, headers: responseHeaders };
 }
 
-async function send(
-  req: Request,
-  path: string,
-  init: { method: string; body?: unknown; token?: string | null; timeoutMs?: number },
-): Promise<{ status: number; data: unknown }> {
+async function send(req: Request, path: string, init: SendInit): Promise<RawSendResult> {
   const primary = apiBaseUrl();
   const result = await sendOnce(primary, req, path, init);
   // The old Railway development project can still be set in BROKA_API_URL
@@ -250,7 +279,7 @@ async function refreshSession(
 export async function callApi(
   req: Request,
   path: string,
-  init: { method?: string; body?: unknown; auth?: boolean; timeoutMs?: number } = {},
+  init: { method?: string; body?: unknown; auth?: boolean; timeoutMs?: number; headers?: Record<string, string> } = {},
 ): Promise<ApiResult> {
   const method = init.method ?? "GET";
   const auth = init.auth ?? false;
@@ -291,6 +320,7 @@ export async function callApi(
       body: init.body,
       token,
       timeoutMs: init.timeoutMs,
+      headers: init.headers,
     });
     if (auth && result.status === 401 && refreshToken && !renewed) {
       const fresh = await refreshSession(req, refreshToken);
@@ -301,6 +331,7 @@ export async function callApi(
         body: init.body,
         token: fresh.accessToken,
         timeoutMs: init.timeoutMs,
+        headers: init.headers,
       });
     }
     if (auth && result.status === 401) {
@@ -454,7 +485,11 @@ export function respond(
       ? shape(result.data)
       : result.data ?? {}
     : errorBody(result.status, result.data);
-  return withCookies(NextResponse.json(body, { status: result.status }), result.cookies, req);
+  const res = NextResponse.json(body, { status: result.status });
+  for (const [key, value] of Object.entries(result.headers ?? {})) {
+    if (key === "x-error-code" || key === "retry-after") res.headers.set(key, value);
+  }
+  return withCookies(res, result.cookies, req);
 }
 
 /**

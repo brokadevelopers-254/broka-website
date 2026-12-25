@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint app components data hooks lib tests app.config.ts next.config.ts middleware.ts",
     "test:a11y": "playwright test",
-    "test:auth": "playwright test -c playwright.auth.config.ts"
+    "test:auth": "playwright test -c playwright.auth.config.ts",
+    "test:sell": "playwright test -c playwright.sell.config.ts"
   },
   "dependencies": {
     "clsx": "^2.1.1",

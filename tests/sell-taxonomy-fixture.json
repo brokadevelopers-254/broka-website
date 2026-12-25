@@ -1,0 +1,4500 @@
+{
+  "tree": [
+    {
+      "id": "011154af-cae3-54f5-942f-35f1cbd84e5e",
+      "name": "Automobiles",
+      "icon": null,
+      "parent_id": null,
+      "subcategories": [
+        {
+          "id": "eee46641-7e20-5b13-965d-23675c5a8cde",
+          "name": "Cars",
+          "icon": null,
+          "parent_id": "011154af-cae3-54f5-942f-35f1cbd84e5e"
+        },
+        {
+          "id": "e47ea0f0-b724-521b-826c-e9ed1f42aefc",
+          "name": "Motorcycles & Boda Bodas",
+          "icon": null,
+          "parent_id": "011154af-cae3-54f5-942f-35f1cbd84e5e"
+        },
+        {
+          "id": "b363b48d-16e3-52cb-9b3c-3b7f3e1fd79c",
+          "name": "Pickups",
+          "icon": null,
+          "parent_id": "011154af-cae3-54f5-942f-35f1cbd84e5e"
+        },
+        {
+          "id": "a3315b8f-e5d5-5f85-8069-ce8a955503fc",
+          "name": "Buses & Matatus",
+          "icon": null,
+          "parent_id": "011154af-cae3-54f5-942f-35f1cbd84e5e"
+        },
+        {
+          "id": "2c7e98fb-371d-541f-ab1f-2803e558bec9",
+          "name": "Trucks",
+          "icon": null,
+          "parent_id": "011154af-cae3-54f5-942f-35f1cbd84e5e"
+        },
+        {
+          "id": "6baf9860-5e5b-51a8-9482-0e43450f57ac",
+          "name": "Vans",
+          "icon": null,
+          "parent_id": "011154af-cae3-54f5-942f-35f1cbd84e5e"
+        },
+        {
+          "id": "b214174c-9efa-519f-8667-e55fcfc36b5e",
+          "name": "Tuk-Tuks & Three-Wheelers",
+          "icon": null,
+          "parent_id": "011154af-cae3-54f5-942f-35f1cbd84e5e"
+        },
+        {
+          "id": "28ffc5c7-1426-5488-b532-b0b9e98ae9e9",
+          "name": "Agricultural Vehicles",
+          "icon": null,
+          "parent_id": "011154af-cae3-54f5-942f-35f1cbd84e5e"
+        },
+        {
+          "id": "4666209b-c189-5df3-a75a-150fe1b86390",
+          "name": "Trailers",
+          "icon": null,
+          "parent_id": "011154af-cae3-54f5-942f-35f1cbd84e5e"
+        },
+        {
+          "id": "a318420d-dc06-5c2b-b6ec-86bd492e9ece",
+          "name": "Boats & Watercraft",
+          "icon": null,
+          "parent_id": "011154af-cae3-54f5-942f-35f1cbd84e5e"
+        },
+        {
+          "id": "94b961ca-7c7d-5546-9e4e-b9abc6bb74a3",
+          "name": "Parts & Accessories",
+          "icon": null,
+          "parent_id": "011154af-cae3-54f5-942f-35f1cbd84e5e"
+        },
+        {
+          "id": "1cba1a5a-8f51-525b-9bda-100611553943",
+          "name": "Tyres & Rims",
+          "icon": null,
+          "parent_id": "011154af-cae3-54f5-942f-35f1cbd84e5e"
+        }
+      ]
+    },
+    {
+      "id": "3ee9ae7d-5227-57ac-9bb3-513d4bf9776d",
+      "name": "Property",
+      "icon": null,
+      "parent_id": null,
+      "subcategories": [
+        {
+          "id": "c583dbed-fa16-53e6-ad22-9a7e2b2a1bde",
+          "name": "Houses",
+          "icon": null,
+          "parent_id": "3ee9ae7d-5227-57ac-9bb3-513d4bf9776d"
+        },
+        {
+          "id": "c1fbae42-848c-5fab-9c0e-53a235931799",
+          "name": "Apartments",
+          "icon": null,
+          "parent_id": "3ee9ae7d-5227-57ac-9bb3-513d4bf9776d"
+        },
+        {
+          "id": "0545cd35-cfa6-5097-a80d-78f21dd1b5b7",
+          "name": "Rentals",
+          "icon": null,
+          "parent_id": "3ee9ae7d-5227-57ac-9bb3-513d4bf9776d"
+        },
+        {
+          "id": "513e9abf-b1b6-55ed-aef2-a0281f15f29d",
+          "name": "Short Stays & Airbnb",
+          "icon": null,
+          "parent_id": "3ee9ae7d-5227-57ac-9bb3-513d4bf9776d"
+        },
+        {
+          "id": "6359f716-4d68-5c49-b986-842fdfafce6a",
+          "name": "Commercial Property",
+          "icon": null,
+          "parent_id": "3ee9ae7d-5227-57ac-9bb3-513d4bf9776d"
+        },
+        {
+          "id": "037c0aeb-32ca-5ac1-853b-7ecd66175d7f",
+          "name": "Offices",
+          "icon": null,
+          "parent_id": "3ee9ae7d-5227-57ac-9bb3-513d4bf9776d"
+        },
+        {
+          "id": "1c939858-b7ea-5e05-811f-a2eea7768823",
+          "name": "Shops",
+          "icon": null,
+          "parent_id": "3ee9ae7d-5227-57ac-9bb3-513d4bf9776d"
+        },
+        {
+          "id": "7db791c7-a1a8-52fe-9e04-e6d7391dfe48",
+          "name": "Warehouses & Godowns",
+          "icon": null,
+          "parent_id": "3ee9ae7d-5227-57ac-9bb3-513d4bf9776d"
+        },
+        {
+          "id": "fc591c9c-6607-535f-ace4-d54389d49be5",
+          "name": "Farms",
+          "icon": null,
+          "parent_id": "3ee9ae7d-5227-57ac-9bb3-513d4bf9776d"
+        }
+      ]
+    },
+    {
+      "id": "0c67f085-6ba1-5461-96f6-31c8f651e179",
+      "name": "Land",
+      "icon": null,
+      "parent_id": null,
+      "subcategories": [
+        {
+          "id": "449a577d-a730-5a74-b17c-15cbfabdb002",
+          "name": "Residential Plots",
+          "icon": null,
+          "parent_id": "0c67f085-6ba1-5461-96f6-31c8f651e179"
+        },
+        {
+          "id": "46273c6d-6933-5611-b774-69c0e635c982",
+          "name": "Agricultural Land",
+          "icon": null,
+          "parent_id": "0c67f085-6ba1-5461-96f6-31c8f651e179"
+        },
+        {
+          "id": "f4037369-a821-5689-890d-fce16409c036",
+          "name": "Commercial Land",
+          "icon": null,
+          "parent_id": "0c67f085-6ba1-5461-96f6-31c8f651e179"
+        },
+        {
+          "id": "b3fd8b21-98df-5658-909a-46564250d925",
+          "name": "Industrial Land",
+          "icon": null,
+          "parent_id": "0c67f085-6ba1-5461-96f6-31c8f651e179"
+        },
+        {
+          "id": "b896c26d-763d-50df-b71d-c61e02548550",
+          "name": "Beach & Waterfront Land",
+          "icon": null,
+          "parent_id": "0c67f085-6ba1-5461-96f6-31c8f651e179"
+        },
+        {
+          "id": "db377700-06f2-5422-b64c-769af2133d16",
+          "name": "Ranches & Large Tracts",
+          "icon": null,
+          "parent_id": "0c67f085-6ba1-5461-96f6-31c8f651e179"
+        },
+        {
+          "id": "5092aa25-046a-5d04-aa02-7399c76359c0",
+          "name": "Land for Lease",
+          "icon": null,
+          "parent_id": "0c67f085-6ba1-5461-96f6-31c8f651e179"
+        }
+      ]
+    },
+    {
+      "id": "6b23628e-daab-576c-86de-b5ec0c517ccf",
+      "name": "Electronics",
+      "icon": null,
+      "parent_id": null,
+      "subcategories": [
+        {
+          "id": "99bad7f6-b5a4-5360-bc9f-b15cc85db9fa",
+          "name": "Phones",
+          "icon": null,
+          "parent_id": "6b23628e-daab-576c-86de-b5ec0c517ccf"
+        },
+        {
+          "id": "2a29aa1c-6a72-526b-aff4-d2ef50bdfef2",
+          "name": "Laptops & Computers",
+          "icon": null,
+          "parent_id": "6b23628e-daab-576c-86de-b5ec0c517ccf"
+        },
+        {
+          "id": "0bff6fe6-db15-572b-9ffe-9ef882a5b34b",
+          "name": "Tablets",
+          "icon": null,
+          "parent_id": "6b23628e-daab-576c-86de-b5ec0c517ccf"
+        },
+        {
+          "id": "4f968a9b-5d02-5831-ba86-a28cd7409825",
+          "name": "TVs",
+          "icon": null,
+          "parent_id": "6b23628e-daab-576c-86de-b5ec0c517ccf"
+        },
+        {
+          "id": "f8c61587-1363-5210-9ea0-22ec18c4cc17",
+          "name": "Audio",
+          "icon": null,
+          "parent_id": "6b23628e-daab-576c-86de-b5ec0c517ccf"
+        },
+        {
+          "id": "36a3c601-62bb-50c8-9947-3781f7dbbdf5",
+          "name": "Smartwatches & Wearables",
+          "icon": null,
+          "parent_id": "6b23628e-daab-576c-86de-b5ec0c517ccf"
+        },
+        {
+          "id": "ef176043-2fe0-588f-bc6a-c05abcad6b8a",
+          "name": "Cameras",
+          "icon": null,
+          "parent_id": "6b23628e-daab-576c-86de-b5ec0c517ccf"
+        },
+        {
+          "id": "e51acc85-cf99-55de-80a1-e82591d26f45",
+          "name": "Solar & Power Backup",
+          "icon": null,
+          "parent_id": "6b23628e-daab-576c-86de-b5ec0c517ccf"
+        },
+        {
+          "id": "de8ce3cf-938a-5ca8-b245-0aff9ade895c",
+          "name": "Printers & Scanners",
+          "icon": null,
+          "parent_id": "6b23628e-daab-576c-86de-b5ec0c517ccf"
+        },
+        {
+          "id": "6515aef1-4122-5161-b539-7d5ab3bb73bc",
+          "name": "Computer Components",
+          "icon": null,
+          "parent_id": "6b23628e-daab-576c-86de-b5ec0c517ccf"
+        },
+        {
+          "id": "dd15471c-6999-5dad-be7e-41b02bac42ca",
+          "name": "Networking",
+          "icon": null,
+          "parent_id": "6b23628e-daab-576c-86de-b5ec0c517ccf"
+        },
+        {
+          "id": "7fb3dcd2-68d5-529b-8980-201b0733d6f9",
+          "name": "Gaming",
+          "icon": null,
+          "parent_id": "6b23628e-daab-576c-86de-b5ec0c517ccf"
+        },
+        {
+          "id": "a1015915-b1a1-5bc5-bada-d787bfba9aa1",
+          "name": "Accessories",
+          "icon": null,
+          "parent_id": "6b23628e-daab-576c-86de-b5ec0c517ccf"
+        }
+      ]
+    },
+    {
+      "id": "f80887ac-5ec8-5d17-826f-3e02bea31840",
+      "name": "Fashion",
+      "icon": null,
+      "parent_id": null,
+      "subcategories": [
+        {
+          "id": "ab949ea0-2871-58c4-a912-88772e336c64",
+          "name": "Mtumba (Second-hand Clothes)",
+          "icon": null,
+          "parent_id": "f80887ac-5ec8-5d17-826f-3e02bea31840"
+        },
+        {
+          "id": "77fae81f-2bf7-5951-8f97-23ad3d239be0",
+          "name": "Men's Clothing",
+          "icon": null,
+          "parent_id": "f80887ac-5ec8-5d17-826f-3e02bea31840"
+        },
+        {
+          "id": "91ed6100-96a9-55e2-b5a1-56715205d3b0",
+          "name": "Women's Clothing",
+          "icon": null,
+          "parent_id": "f80887ac-5ec8-5d17-826f-3e02bea31840"
+        },
+        {
+          "id": "79265a8e-3ea3-548c-bfc0-fd474af4138f",
+          "name": "Kids' Clothing",
+          "icon": null,
+          "parent_id": "f80887ac-5ec8-5d17-826f-3e02bea31840"
+        },
+        {
+          "id": "5631fe34-e8a6-5561-b04c-d1b3ba3a8bd5",
+          "name": "Shoes",
+          "icon": null,
+          "parent_id": "f80887ac-5ec8-5d17-826f-3e02bea31840"
+        },
+        {
+          "id": "623fb585-f97d-5e1c-aeb4-1639eee242c1",
+          "name": "Bags & Accessories",
+          "icon": null,
+          "parent_id": "f80887ac-5ec8-5d17-826f-3e02bea31840"
+        },
+        {
+          "id": "c9f70574-9d97-5f3b-9c84-d0b2e94bf435",
+          "name": "Jewelry & Watches",
+          "icon": null,
+          "parent_id": "f80887ac-5ec8-5d17-826f-3e02bea31840"
+        },
+        {
+          "id": "b89d03a7-26ea-5422-b03e-77762bcff955",
+          "name": "Traditional Wear",
+          "icon": null,
+          "parent_id": "f80887ac-5ec8-5d17-826f-3e02bea31840"
+        },
+        {
+          "id": "a8785a42-de96-5fce-a2c9-0461685d64ac",
+          "name": "Wedding Wear",
+          "icon": null,
+          "parent_id": "f80887ac-5ec8-5d17-826f-3e02bea31840"
+        },
+        {
+          "id": "60e31f1a-b4d6-5904-813c-81c1e0df703e",
+          "name": "Uniforms & Workwear",
+          "icon": null,
+          "parent_id": "f80887ac-5ec8-5d17-826f-3e02bea31840"
+        },
+        {
+          "id": "e78ef549-02de-5d1b-8375-9928bed42201",
+          "name": "Fabrics & Textiles",
+          "icon": null,
+          "parent_id": "f80887ac-5ec8-5d17-826f-3e02bea31840"
+        }
+      ]
+    },
+    {
+      "id": "811abb8e-f02c-537e-84d7-6434d58f9e7c",
+      "name": "Agriculture",
+      "icon": null,
+      "parent_id": null,
+      "subcategories": [
+        {
+          "id": "cc378f81-48d4-520b-ab1b-14212d09ce34",
+          "name": "Cereals & Grains",
+          "icon": null,
+          "parent_id": "811abb8e-f02c-537e-84d7-6434d58f9e7c"
+        },
+        {
+          "id": "0d5e18ff-37f9-5c31-9383-4953cccaa7ba",
+          "name": "Fruits & Vegetables",
+          "icon": null,
+          "parent_id": "811abb8e-f02c-537e-84d7-6434d58f9e7c"
+        },
+        {
+          "id": "26f78ba8-5fef-529e-a65b-a689100e0189",
+          "name": "Crops & Produce",
+          "icon": null,
+          "parent_id": "811abb8e-f02c-537e-84d7-6434d58f9e7c"
+        },
+        {
+          "id": "7c9f4b5a-b875-5df4-8e9f-6bcda6871299",
+          "name": "Livestock",
+          "icon": null,
+          "parent_id": "811abb8e-f02c-537e-84d7-6434d58f9e7c"
+        },
+        {
+          "id": "979439bf-9e4c-5cb9-88b6-6c9764c77123",
+          "name": "Poultry",
+          "icon": null,
+          "parent_id": "811abb8e-f02c-537e-84d7-6434d58f9e7c"
+        },
+        {
+          "id": "959580e7-c2de-50a5-9082-b92728eed166",
+          "name": "Dairy & Eggs",
+          "icon": null,
+          "parent_id": "811abb8e-f02c-537e-84d7-6434d58f9e7c"
+        },
+        {
+          "id": "758c9594-d244-586e-9524-eb9e9f598f03",
+          "name": "Seeds",
+          "icon": null,
+          "parent_id": "811abb8e-f02c-537e-84d7-6434d58f9e7c"
+        },
+        {
+          "id": "5c013b4b-4fa6-51d8-a13b-539e1ce8267c",
+          "name": "Seedlings & Nursery",
+          "icon": null,
+          "parent_id": "811abb8e-f02c-537e-84d7-6434d58f9e7c"
+        },
+        {
+          "id": "e27a271c-51c6-5e31-9d52-1f4c0cf86745",
+          "name": "Animal Feed",
+          "icon": null,
+          "parent_id": "811abb8e-f02c-537e-84d7-6434d58f9e7c"
+        },
+        {
+          "id": "c121d6c9-d568-55de-9918-c8ccb9e18515",
+          "name": "Fertilizers & Agrochemicals",
+          "icon": null,
+          "parent_id": "811abb8e-f02c-537e-84d7-6434d58f9e7c"
+        },
+        {
+          "id": "94393da1-d27d-5cb0-a95e-8ca461bfaeb4",
+          "name": "Farm Equipment",
+          "icon": null,
+          "parent_id": "811abb8e-f02c-537e-84d7-6434d58f9e7c"
+        },
+        {
+          "id": "c8f14d4b-bc59-5257-8c92-9fb6b745392f",
+          "name": "Farm Tools",
+          "icon": null,
+          "parent_id": "811abb8e-f02c-537e-84d7-6434d58f9e7c"
+        },
+        {
+          "id": "0082d6ea-b4f3-5b6b-8cb3-4ff41dbe28b8",
+          "name": "Irrigation & Water Tanks",
+          "icon": null,
+          "parent_id": "811abb8e-f02c-537e-84d7-6434d58f9e7c"
+        },
+        {
+          "id": "a4a1bc49-f981-5b26-8d31-0dab5db13cb0",
+          "name": "Beekeeping & Honey",
+          "icon": null,
+          "parent_id": "811abb8e-f02c-537e-84d7-6434d58f9e7c"
+        },
+        {
+          "id": "ad7d9b21-1843-5ffc-8595-23b6c316b6e2",
+          "name": "Agricultural Supplies",
+          "icon": null,
+          "parent_id": "811abb8e-f02c-537e-84d7-6434d58f9e7c"
+        }
+      ]
+    },
+    {
+      "id": "f7228656-f2f3-54e0-bee9-9ed9fd988043",
+      "name": "Home & Furniture",
+      "icon": null,
+      "parent_id": null,
+      "subcategories": [
+        {
+          "id": "4b70c064-c0b8-5733-985c-c6d24c982426",
+          "name": "Living Room",
+          "icon": null,
+          "parent_id": "f7228656-f2f3-54e0-bee9-9ed9fd988043"
+        },
+        {
+          "id": "bc02a485-d200-5c1d-b9f3-5a4a19153dde",
+          "name": "Bedroom",
+          "icon": null,
+          "parent_id": "f7228656-f2f3-54e0-bee9-9ed9fd988043"
+        },
+        {
+          "id": "58d51050-faa1-53cf-8170-736c6d071602",
+          "name": "Beds & Mattresses",
+          "icon": null,
+          "parent_id": "f7228656-f2f3-54e0-bee9-9ed9fd988043"
+        },
+        {
+          "id": "6f0eeeaa-efe8-58d6-8da1-66bb29e60814",
+          "name": "Kitchen & Dining",
+          "icon": null,
+          "parent_id": "f7228656-f2f3-54e0-bee9-9ed9fd988043"
+        },
+        {
+          "id": "3bbf7b6e-c99c-55ef-b001-c68a6e580e69",
+          "name": "Kitchenware & Cookware",
+          "icon": null,
+          "parent_id": "f7228656-f2f3-54e0-bee9-9ed9fd988043"
+        },
+        {
+          "id": "cad65851-629f-5e8a-9e57-be83d448235a",
+          "name": "Appliances",
+          "icon": null,
+          "parent_id": "f7228656-f2f3-54e0-bee9-9ed9fd988043"
+        },
+        {
+          "id": "1cf18275-a063-5737-8be8-e2197796723f",
+          "name": "Home D\u00e9cor",
+          "icon": null,
+          "parent_id": "f7228656-f2f3-54e0-bee9-9ed9fd988043"
+        },
+        {
+          "id": "a686de6d-5c42-5f75-8510-329bb5bf2e5d",
+          "name": "Bedding & Curtains",
+          "icon": null,
+          "parent_id": "f7228656-f2f3-54e0-bee9-9ed9fd988043"
+        },
+        {
+          "id": "325f75f7-6a57-55d1-92e4-455fed1694cb",
+          "name": "Lighting",
+          "icon": null,
+          "parent_id": "f7228656-f2f3-54e0-bee9-9ed9fd988043"
+        },
+        {
+          "id": "e12936fa-d37c-597c-9c22-b95d032badc9",
+          "name": "Office Furniture",
+          "icon": null,
+          "parent_id": "f7228656-f2f3-54e0-bee9-9ed9fd988043"
+        },
+        {
+          "id": "9da3dea2-1b4d-5be5-ba9c-197bf517c004",
+          "name": "Outdoor & Garden",
+          "icon": null,
+          "parent_id": "f7228656-f2f3-54e0-bee9-9ed9fd988043"
+        },
+        {
+          "id": "1fd7c8eb-e3aa-559b-9b68-e4baa88fb065",
+          "name": "Storage & Organization",
+          "icon": null,
+          "parent_id": "f7228656-f2f3-54e0-bee9-9ed9fd988043"
+        }
+      ]
+    },
+    {
+      "id": "c6777c3a-c759-5df9-90e6-2bce816243ad",
+      "name": "Food and food stuffs",
+      "icon": null,
+      "parent_id": null,
+      "subcategories": [
+        {
+          "id": "f64bc9bc-dd36-5f98-98c4-c238b64b31aa",
+          "name": "Packaged Foods & Groceries",
+          "icon": null,
+          "parent_id": "c6777c3a-c759-5df9-90e6-2bce816243ad"
+        },
+        {
+          "id": "d7ad340e-1cbf-56d7-9ac3-d9bd7c90d509",
+          "name": "Bakery & Snacks",
+          "icon": null,
+          "parent_id": "c6777c3a-c759-5df9-90e6-2bce816243ad"
+        },
+        {
+          "id": "b6f87477-8ad4-58a6-b381-7ce7fd138d72",
+          "name": "Meat & Fish",
+          "icon": null,
+          "parent_id": "c6777c3a-c759-5df9-90e6-2bce816243ad"
+        },
+        {
+          "id": "1839f593-eebe-58d5-b800-c913f4b59889",
+          "name": "Spices, Oils & Condiments",
+          "icon": null,
+          "parent_id": "c6777c3a-c759-5df9-90e6-2bce816243ad"
+        },
+        {
+          "id": "6f3bc80a-e95b-5469-ba56-d2c7504ba69e",
+          "name": "Ready Meals & Catering",
+          "icon": null,
+          "parent_id": "c6777c3a-c759-5df9-90e6-2bce816243ad"
+        }
+      ]
+    },
+    {
+      "id": "cdaf01f0-7d92-5bd1-a5a7-ab0d79be6f8f",
+      "name": "Construction",
+      "icon": null,
+      "parent_id": null,
+      "subcategories": [
+        {
+          "id": "0056dfc4-8e24-53d9-b59d-604398b61ece",
+          "name": "Building Materials",
+          "icon": null,
+          "parent_id": "cdaf01f0-7d92-5bd1-a5a7-ab0d79be6f8f"
+        },
+        {
+          "id": "a9845b49-19f3-571e-9b01-af2822767bc9",
+          "name": "Roofing Materials",
+          "icon": null,
+          "parent_id": "cdaf01f0-7d92-5bd1-a5a7-ab0d79be6f8f"
+        },
+        {
+          "id": "13f346f3-cc6a-5265-a94f-6f74bb73ee27",
+          "name": "Steel & Metal Works",
+          "icon": null,
+          "parent_id": "cdaf01f0-7d92-5bd1-a5a7-ab0d79be6f8f"
+        },
+        {
+          "id": "2172da02-f174-5ab4-8db3-1ddec97622d1",
+          "name": "Doors, Windows & Gates",
+          "icon": null,
+          "parent_id": "cdaf01f0-7d92-5bd1-a5a7-ab0d79be6f8f"
+        },
+        {
+          "id": "233df345-d157-5399-9364-e08c1b1f2e7f",
+          "name": "Tiles & Flooring",
+          "icon": null,
+          "parent_id": "cdaf01f0-7d92-5bd1-a5a7-ab0d79be6f8f"
+        },
+        {
+          "id": "63f9256c-a46e-5caa-bce2-0063a6aa4bcb",
+          "name": "Plumbing & Electrical",
+          "icon": null,
+          "parent_id": "cdaf01f0-7d92-5bd1-a5a7-ab0d79be6f8f"
+        },
+        {
+          "id": "6b18a6f0-4058-57bd-9690-1ec3c3825351",
+          "name": "Paint & Hardware",
+          "icon": null,
+          "parent_id": "cdaf01f0-7d92-5bd1-a5a7-ab0d79be6f8f"
+        },
+        {
+          "id": "48448052-fa28-5cb5-ab2a-67f877c20af3",
+          "name": "Hand & Power Tools",
+          "icon": null,
+          "parent_id": "cdaf01f0-7d92-5bd1-a5a7-ab0d79be6f8f"
+        },
+        {
+          "id": "7c18a3a9-f263-5d31-9dc5-492cd194cd2e",
+          "name": "Heavy Machinery",
+          "icon": null,
+          "parent_id": "cdaf01f0-7d92-5bd1-a5a7-ab0d79be6f8f"
+        },
+        {
+          "id": "35ca2392-d359-589a-820e-e52255999b7f",
+          "name": "Scaffolding & Safety Gear",
+          "icon": null,
+          "parent_id": "cdaf01f0-7d92-5bd1-a5a7-ab0d79be6f8f"
+        }
+      ]
+    },
+    {
+      "id": "d3f3b75c-6067-5294-b8ee-cc8c41a196c3",
+      "name": "Beauty & Personal Care",
+      "icon": null,
+      "parent_id": null,
+      "subcategories": [
+        {
+          "id": "8980a0c9-ac28-5c95-bc90-ef9583b295d3",
+          "name": "Skincare",
+          "icon": null,
+          "parent_id": "d3f3b75c-6067-5294-b8ee-cc8c41a196c3"
+        },
+        {
+          "id": "75d2f952-7b31-52e6-8adc-61c7a1c1e0c6",
+          "name": "Haircare",
+          "icon": null,
+          "parent_id": "d3f3b75c-6067-5294-b8ee-cc8c41a196c3"
+        },
+        {
+          "id": "d6a46e07-3694-5277-921d-0d89730a770f",
+          "name": "Wigs & Hair Extensions",
+          "icon": null,
+          "parent_id": "d3f3b75c-6067-5294-b8ee-cc8c41a196c3"
+        },
+        {
+          "id": "e155a290-9961-5f26-8c99-d6e1ca187ba2",
+          "name": "Makeup",
+          "icon": null,
+          "parent_id": "d3f3b75c-6067-5294-b8ee-cc8c41a196c3"
+        },
+        {
+          "id": "dba06a54-e32a-530a-a3d6-ec940fe6d928",
+          "name": "Fragrances",
+          "icon": null,
+          "parent_id": "d3f3b75c-6067-5294-b8ee-cc8c41a196c3"
+        },
+        {
+          "id": "d5c79139-1b91-5018-bb7a-27fe6eea5225",
+          "name": "Nails",
+          "icon": null,
+          "parent_id": "d3f3b75c-6067-5294-b8ee-cc8c41a196c3"
+        },
+        {
+          "id": "8a1933ab-749a-56e9-bba4-77293ba037b1",
+          "name": "Men's Grooming",
+          "icon": null,
+          "parent_id": "d3f3b75c-6067-5294-b8ee-cc8c41a196c3"
+        },
+        {
+          "id": "685fde64-19ca-5294-b394-efaea1fcf920",
+          "name": "Personal Hygiene",
+          "icon": null,
+          "parent_id": "d3f3b75c-6067-5294-b8ee-cc8c41a196c3"
+        },
+        {
+          "id": "81e56baf-d486-5ac7-968a-e2fc9ea693fc",
+          "name": "Salon & Spa Equipment",
+          "icon": null,
+          "parent_id": "d3f3b75c-6067-5294-b8ee-cc8c41a196c3"
+        }
+      ]
+    },
+    {
+      "id": "c51d65d0-c058-54ee-90f8-472694845e76",
+      "name": "Health & Medical",
+      "icon": null,
+      "parent_id": null,
+      "subcategories": [
+        {
+          "id": "3207addd-6bd3-508b-9cd1-e43a5e2a6297",
+          "name": "Medical Equipment",
+          "icon": null,
+          "parent_id": "c51d65d0-c058-54ee-90f8-472694845e76"
+        },
+        {
+          "id": "c245a9e3-7099-5ed3-8e7c-e2bf6163a3e9",
+          "name": "Health Monitors",
+          "icon": null,
+          "parent_id": "c51d65d0-c058-54ee-90f8-472694845e76"
+        },
+        {
+          "id": "43142b8e-084f-54a5-b9a3-360c0d632e3d",
+          "name": "Mobility Aids",
+          "icon": null,
+          "parent_id": "c51d65d0-c058-54ee-90f8-472694845e76"
+        },
+        {
+          "id": "14ec8dd8-972e-5343-afc4-2eb4d6fe4f66",
+          "name": "First Aid & Supplies",
+          "icon": null,
+          "parent_id": "c51d65d0-c058-54ee-90f8-472694845e76"
+        },
+        {
+          "id": "c2bea382-9f90-5f1b-ad88-ed8dd874a843",
+          "name": "Vitamins & Supplements",
+          "icon": null,
+          "parent_id": "c51d65d0-c058-54ee-90f8-472694845e76"
+        }
+      ]
+    },
+    {
+      "id": "1970ade7-fef4-5777-80c4-3b9bd7618f7f",
+      "name": "Baby & Kids",
+      "icon": null,
+      "parent_id": null,
+      "subcategories": [
+        {
+          "id": "ae0ee869-55af-58a7-80ed-899235ed0643",
+          "name": "Toys & Games",
+          "icon": null,
+          "parent_id": "1970ade7-fef4-5777-80c4-3b9bd7618f7f"
+        },
+        {
+          "id": "7256d0f4-f3e2-5b75-9db8-9330d4b8d36e",
+          "name": "Strollers & Car Seats",
+          "icon": null,
+          "parent_id": "1970ade7-fef4-5777-80c4-3b9bd7618f7f"
+        },
+        {
+          "id": "4ede3dc3-ba32-5913-acad-822e303cf2bb",
+          "name": "Cots & Baby Furniture",
+          "icon": null,
+          "parent_id": "1970ade7-fef4-5777-80c4-3b9bd7618f7f"
+        },
+        {
+          "id": "7dfc27be-9fa3-5b8f-ae81-bfb70b05a10d",
+          "name": "Feeding & Nursing",
+          "icon": null,
+          "parent_id": "1970ade7-fef4-5777-80c4-3b9bd7618f7f"
+        },
+        {
+          "id": "1638c364-dba8-5721-a541-46c51a8f37bf",
+          "name": "Diapers & Baby Care",
+          "icon": null,
+          "parent_id": "1970ade7-fef4-5777-80c4-3b9bd7618f7f"
+        },
+        {
+          "id": "07c8db14-035b-5a2a-9ac4-cbe86ba6fad2",
+          "name": "Maternity",
+          "icon": null,
+          "parent_id": "1970ade7-fef4-5777-80c4-3b9bd7618f7f"
+        }
+      ]
+    },
+    {
+      "id": "ac08d5bc-893e-589f-9733-90ee3bf0a77b",
+      "name": "Gaming",
+      "icon": null,
+      "parent_id": null,
+      "subcategories": [
+        {
+          "id": "000ec283-d068-50b9-b9ec-3bc4c996d226",
+          "name": "Consoles",
+          "icon": null,
+          "parent_id": "ac08d5bc-893e-589f-9733-90ee3bf0a77b"
+        },
+        {
+          "id": "c57041af-8720-5f99-bb28-e1ac0d4fc142",
+          "name": "Games",
+          "icon": null,
+          "parent_id": "ac08d5bc-893e-589f-9733-90ee3bf0a77b"
+        },
+        {
+          "id": "9a06d844-8a2d-5d85-9e1c-aac654bbc729",
+          "name": "Controllers",
+          "icon": null,
+          "parent_id": "ac08d5bc-893e-589f-9733-90ee3bf0a77b"
+        },
+        {
+          "id": "71798a9c-2181-5200-b0c1-61ea49e83128",
+          "name": "PC Gaming",
+          "icon": null,
+          "parent_id": "ac08d5bc-893e-589f-9733-90ee3bf0a77b"
+        },
+        {
+          "id": "750cc9e7-1903-5106-8732-b6824fa5ddb3",
+          "name": "Accessories",
+          "icon": null,
+          "parent_id": "ac08d5bc-893e-589f-9733-90ee3bf0a77b"
+        }
+      ]
+    },
+    {
+      "id": "d88ee8c5-5d19-5b4c-997d-5c97b5c391b8",
+      "name": "Sports & Fitness",
+      "icon": null,
+      "parent_id": null,
+      "subcategories": [
+        {
+          "id": "ba2395ac-da98-5724-8ee2-7afc454f6c34",
+          "name": "Fitness Equipment",
+          "icon": null,
+          "parent_id": "d88ee8c5-5d19-5b4c-997d-5c97b5c391b8"
+        },
+        {
+          "id": "2680b3c0-aa14-5c8d-8260-963c1eb0d6f8",
+          "name": "Team Sports",
+          "icon": null,
+          "parent_id": "d88ee8c5-5d19-5b4c-997d-5c97b5c391b8"
+        },
+        {
+          "id": "ee1f0eb4-c3a0-508a-b256-6c221bacc4f4",
+          "name": "Cycling",
+          "icon": null,
+          "parent_id": "d88ee8c5-5d19-5b4c-997d-5c97b5c391b8"
+        },
+        {
+          "id": "deadc2eb-3887-5798-a82d-7bd1d69fd28b",
+          "name": "Sportswear",
+          "icon": null,
+          "parent_id": "d88ee8c5-5d19-5b4c-997d-5c97b5c391b8"
+        },
+        {
+          "id": "5128f9d1-925c-5601-a4ef-cd3ad4e2e2de",
+          "name": "Racket Sports",
+          "icon": null,
+          "parent_id": "d88ee8c5-5d19-5b4c-997d-5c97b5c391b8"
+        },
+        {
+          "id": "38bba13e-9cf4-527d-81ec-479c6beec321",
+          "name": "Outdoor & Camping",
+          "icon": null,
+          "parent_id": "d88ee8c5-5d19-5b4c-997d-5c97b5c391b8"
+        },
+        {
+          "id": "19c90c89-47d5-5fef-8ab4-dadd73ad7529",
+          "name": "Swimming",
+          "icon": null,
+          "parent_id": "d88ee8c5-5d19-5b4c-997d-5c97b5c391b8"
+        }
+      ]
+    },
+    {
+      "id": "aacf952e-3404-5a0d-a3f6-305dee92c2ea",
+      "name": "Books & Education",
+      "icon": null,
+      "parent_id": null,
+      "subcategories": [
+        {
+          "id": "794ea024-6025-56b1-9008-d961fd137357",
+          "name": "Textbooks",
+          "icon": null,
+          "parent_id": "aacf952e-3404-5a0d-a3f6-305dee92c2ea"
+        },
+        {
+          "id": "858e8ab2-f064-5d6f-a0fd-8fec11b92a0a",
+          "name": "Revision Books & Past Papers",
+          "icon": null,
+          "parent_id": "aacf952e-3404-5a0d-a3f6-305dee92c2ea"
+        },
+        {
+          "id": "189c125d-c0af-5cdb-bcf8-b508a6433d47",
+          "name": "Fiction",
+          "icon": null,
+          "parent_id": "aacf952e-3404-5a0d-a3f6-305dee92c2ea"
+        },
+        {
+          "id": "ae16a9a1-a5b8-55b2-aaa6-bf9a1ea6616a",
+          "name": "Non-Fiction",
+          "icon": null,
+          "parent_id": "aacf952e-3404-5a0d-a3f6-305dee92c2ea"
+        },
+        {
+          "id": "f84ae216-f24e-5bfa-b6b5-6e09124b61af",
+          "name": "Children's Books",
+          "icon": null,
+          "parent_id": "aacf952e-3404-5a0d-a3f6-305dee92c2ea"
+        },
+        {
+          "id": "f90beebf-84aa-5f88-b9e1-e749015c4184",
+          "name": "Religious Books",
+          "icon": null,
+          "parent_id": "aacf952e-3404-5a0d-a3f6-305dee92c2ea"
+        },
+        {
+          "id": "cd23a9e0-55f5-56eb-8f93-3b3c507538b4",
+          "name": "Stationery & Supplies",
+          "icon": null,
+          "parent_id": "aacf952e-3404-5a0d-a3f6-305dee92c2ea"
+        },
+        {
+          "id": "2077af90-2510-5e57-992f-c1312c02260e",
+          "name": "Educational Materials",
+          "icon": null,
+          "parent_id": "aacf952e-3404-5a0d-a3f6-305dee92c2ea"
+        }
+      ]
+    },
+    {
+      "id": "2fdee684-cdd6-58dc-ad8c-61d0bec78406",
+      "name": "Music & Instruments",
+      "icon": null,
+      "parent_id": null,
+      "subcategories": [
+        {
+          "id": "025e501a-8bfc-5413-b1cf-932ed59a4ee9",
+          "name": "Guitars",
+          "icon": null,
+          "parent_id": "2fdee684-cdd6-58dc-ad8c-61d0bec78406"
+        },
+        {
+          "id": "6beed856-073e-5412-b381-7ae213105335",
+          "name": "Keyboards & Pianos",
+          "icon": null,
+          "parent_id": "2fdee684-cdd6-58dc-ad8c-61d0bec78406"
+        },
+        {
+          "id": "6afd2232-b9f0-5fb9-adb4-ac2b61144f3a",
+          "name": "Drums & Percussion",
+          "icon": null,
+          "parent_id": "2fdee684-cdd6-58dc-ad8c-61d0bec78406"
+        },
+        {
+          "id": "e8c1b546-fb57-5107-981d-7c121eacd037",
+          "name": "Wind Instruments",
+          "icon": null,
+          "parent_id": "2fdee684-cdd6-58dc-ad8c-61d0bec78406"
+        },
+        {
+          "id": "00be16e9-0892-5726-b625-bb37a4c5a0bd",
+          "name": "Traditional Instruments",
+          "icon": null,
+          "parent_id": "2fdee684-cdd6-58dc-ad8c-61d0bec78406"
+        },
+        {
+          "id": "aeb53da2-238c-5213-8a6a-17a36a610335",
+          "name": "DJ & Studio Equipment",
+          "icon": null,
+          "parent_id": "2fdee684-cdd6-58dc-ad8c-61d0bec78406"
+        },
+        {
+          "id": "e502bf24-e477-5fe8-971d-6c27ea947c89",
+          "name": "PA & Sound Systems",
+          "icon": null,
+          "parent_id": "2fdee684-cdd6-58dc-ad8c-61d0bec78406"
+        },
+        {
+          "id": "2937d133-5d17-5bfb-a359-e190c7bf0eb0",
+          "name": "Accessories",
+          "icon": null,
+          "parent_id": "2fdee684-cdd6-58dc-ad8c-61d0bec78406"
+        }
+      ]
+    },
+    {
+      "id": "c0c75184-3e88-5de7-ab2f-027ce31e12c7",
+      "name": "Arts & Crafts",
+      "icon": null,
+      "parent_id": null,
+      "subcategories": [
+        {
+          "id": "cd7beb2e-f3a0-5766-8598-f3f8be363163",
+          "name": "Paintings & Wall Art",
+          "icon": null,
+          "parent_id": "c0c75184-3e88-5de7-ab2f-027ce31e12c7"
+        },
+        {
+          "id": "f4d02fee-1d8f-5da4-94ba-6c30d85a8349",
+          "name": "Carvings & Sculptures",
+          "icon": null,
+          "parent_id": "c0c75184-3e88-5de7-ab2f-027ce31e12c7"
+        },
+        {
+          "id": "f9cb2b08-197c-5ed5-9e6f-85cde682e9b9",
+          "name": "Beadwork",
+          "icon": null,
+          "parent_id": "c0c75184-3e88-5de7-ab2f-027ce31e12c7"
+        },
+        {
+          "id": "702c8530-da7b-56be-9f5b-dcc263f0f3ec",
+          "name": "Baskets & Weaving",
+          "icon": null,
+          "parent_id": "c0c75184-3e88-5de7-ab2f-027ce31e12c7"
+        },
+        {
+          "id": "174c2783-4df4-5082-8db1-7a8518a2591f",
+          "name": "Antiques & Collectibles",
+          "icon": null,
+          "parent_id": "c0c75184-3e88-5de7-ab2f-027ce31e12c7"
+        },
+        {
+          "id": "5f92cd3b-53ca-5c14-8c5b-2ad47d5e72ff",
+          "name": "Art & Craft Supplies",
+          "icon": null,
+          "parent_id": "c0c75184-3e88-5de7-ab2f-027ce31e12c7"
+        }
+      ]
+    },
+    {
+      "id": "bea146f6-2d65-5ece-b2b6-95cf2082758e",
+      "name": "Business & Industrial",
+      "icon": null,
+      "parent_id": null,
+      "subcategories": [
+        {
+          "id": "5b98db15-2f50-5bac-a2cf-dbb55dea7a38",
+          "name": "Wholesale & Bulk Stock",
+          "icon": null,
+          "parent_id": "bea146f6-2d65-5ece-b2b6-95cf2082758e"
+        },
+        {
+          "id": "14ac5594-56cb-5aa7-98ae-a742de1defbd",
+          "name": "Office Equipment",
+          "icon": null,
+          "parent_id": "bea146f6-2d65-5ece-b2b6-95cf2082758e"
+        },
+        {
+          "id": "bc187257-5f2f-5a9a-a9fb-6cf810694ab4",
+          "name": "Industrial Machinery",
+          "icon": null,
+          "parent_id": "bea146f6-2d65-5ece-b2b6-95cf2082758e"
+        },
+        {
+          "id": "f67d0895-75a2-5a08-b6c9-b99fd411658d",
+          "name": "Restaurant & Catering Equipment",
+          "icon": null,
+          "parent_id": "bea146f6-2d65-5ece-b2b6-95cf2082758e"
+        },
+        {
+          "id": "5126efdc-b1bc-5e86-a080-8019c0cf3931",
+          "name": "Retail & Shop Fixtures",
+          "icon": null,
+          "parent_id": "bea146f6-2d65-5ece-b2b6-95cf2082758e"
+        },
+        {
+          "id": "08678d3a-91f5-575d-a0e8-3559ef0bd766",
+          "name": "Printing & Branding Equipment",
+          "icon": null,
+          "parent_id": "bea146f6-2d65-5ece-b2b6-95cf2082758e"
+        },
+        {
+          "id": "34bf4c66-ae32-5cf8-87ad-7753682587ee",
+          "name": "Welding & Workshop Equipment",
+          "icon": null,
+          "parent_id": "bea146f6-2d65-5ece-b2b6-95cf2082758e"
+        },
+        {
+          "id": "5da3a475-7119-5f4a-9898-88b831be442d",
+          "name": "Safety & Security Equipment",
+          "icon": null,
+          "parent_id": "bea146f6-2d65-5ece-b2b6-95cf2082758e"
+        },
+        {
+          "id": "1051406c-deec-53c2-be56-4d65757e0ce6",
+          "name": "Packaging Supplies",
+          "icon": null,
+          "parent_id": "bea146f6-2d65-5ece-b2b6-95cf2082758e"
+        }
+      ]
+    },
+    {
+      "id": "5450ece2-1a14-56f3-b6a7-d29399a51985",
+      "name": "Pets & Animals",
+      "icon": null,
+      "parent_id": null,
+      "subcategories": [
+        {
+          "id": "044e9733-6f26-5806-98da-274fec3c256f",
+          "name": "Dogs",
+          "icon": null,
+          "parent_id": "5450ece2-1a14-56f3-b6a7-d29399a51985"
+        },
+        {
+          "id": "c03fe54f-bf84-52f8-9ed8-20e389a2c6de",
+          "name": "Cats",
+          "icon": null,
+          "parent_id": "5450ece2-1a14-56f3-b6a7-d29399a51985"
+        },
+        {
+          "id": "737a4cec-40a8-5196-8c40-a0244a1eb29f",
+          "name": "Birds",
+          "icon": null,
+          "parent_id": "5450ece2-1a14-56f3-b6a7-d29399a51985"
+        },
+        {
+          "id": "f1a71bfa-93f6-53ee-94d9-af3faf6beb0d",
+          "name": "Fish & Aquarium",
+          "icon": null,
+          "parent_id": "5450ece2-1a14-56f3-b6a7-d29399a51985"
+        },
+        {
+          "id": "509bfd82-72c4-5f88-a911-ede4eec1dd14",
+          "name": "Rabbits & Small Pets",
+          "icon": null,
+          "parent_id": "5450ece2-1a14-56f3-b6a7-d29399a51985"
+        },
+        {
+          "id": "e1c896c7-c84e-5249-8f83-3b88d05f64bd",
+          "name": "Pet Food",
+          "icon": null,
+          "parent_id": "5450ece2-1a14-56f3-b6a7-d29399a51985"
+        },
+        {
+          "id": "5f0af5db-58d2-5fc2-80f7-3d1f5967a2a2",
+          "name": "Pet Supplies & Accessories",
+          "icon": null,
+          "parent_id": "5450ece2-1a14-56f3-b6a7-d29399a51985"
+        }
+      ]
+    },
+    {
+      "id": "5d86e735-0245-560a-b611-d59f655c6bd8",
+      "name": "Services",
+      "icon": null,
+      "parent_id": null,
+      "subcategories": [
+        {
+          "id": "0d9a9f95-f663-51d4-9d4b-239f8c16c35e",
+          "name": "Home Services",
+          "icon": null,
+          "parent_id": "5d86e735-0245-560a-b611-d59f655c6bd8"
+        },
+        {
+          "id": "960579cb-d19e-58fb-889f-76d43c2e5c21",
+          "name": "Cleaning Services",
+          "icon": null,
+          "parent_id": "5d86e735-0245-560a-b611-d59f655c6bd8"
+        },
+        {
+          "id": "c90d1cb8-9057-5a9e-ab30-2c8eed18513f",
+          "name": "Repair & Maintenance",
+          "icon": null,
+          "parent_id": "5d86e735-0245-560a-b611-d59f655c6bd8"
+        },
+        {
+          "id": "67f55b67-e238-5ab7-bec1-3766f3d1289d",
+          "name": "Construction & Renovation",
+          "icon": null,
+          "parent_id": "5d86e735-0245-560a-b611-d59f655c6bd8"
+        },
+        {
+          "id": "f7f5cbc7-36a9-5982-ab26-a4c81d5287cd",
+          "name": "Transport & Moving",
+          "icon": null,
+          "parent_id": "5d86e735-0245-560a-b611-d59f655c6bd8"
+        },
+        {
+          "id": "b5c4a80a-a5a2-571b-974b-ac08f18f1252",
+          "name": "Automotive Services",
+          "icon": null,
+          "parent_id": "5d86e735-0245-560a-b611-d59f655c6bd8"
+        },
+        {
+          "id": "f22c0f3e-3807-58b1-8b6e-20a88bc9f8fb",
+          "name": "Beauty & Wellness",
+          "icon": null,
+          "parent_id": "5d86e735-0245-560a-b611-d59f655c6bd8"
+        },
+        {
+          "id": "3cf78979-1b61-5b88-b396-7ca78a2c9bb8",
+          "name": "IT & Tech Services",
+          "icon": null,
+          "parent_id": "5d86e735-0245-560a-b611-d59f655c6bd8"
+        },
+        {
+          "id": "906df08e-a482-5da7-8fe5-864dd5ccedda",
+          "name": "Photography & Videography",
+          "icon": null,
+          "parent_id": "5d86e735-0245-560a-b611-d59f655c6bd8"
+        },
+        {
+          "id": "363d8dcb-09b9-5b58-8fb4-987d3d399338",
+          "name": "Events & Entertainment",
+          "icon": null,
+          "parent_id": "5d86e735-0245-560a-b611-d59f655c6bd8"
+        },
+        {
+          "id": "d9bf1afc-c042-5e4c-9b37-73dd55fa26d3",
+          "name": "Tutoring & Lessons",
+          "icon": null,
+          "parent_id": "5d86e735-0245-560a-b611-d59f655c6bd8"
+        },
+        {
+          "id": "fbab6e42-366c-593b-b5da-172da6387250",
+          "name": "Professional Services",
+          "icon": null,
+          "parent_id": "5d86e735-0245-560a-b611-d59f655c6bd8"
+        }
+      ]
+    },
+    {
+      "id": "dc2bfed0-cf33-5189-ad5c-a53733e51570",
+      "name": "Other",
+      "icon": null,
+      "parent_id": null,
+      "subcategories": []
+    }
+  ],
+  "filtersById": {
+    "eee46641-7e20-5b13-965d-23675c5a8cde": [
+      {
+        "field_name": "make",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "model",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "year",
+        "field_type": "number_range",
+        "options": null
+      },
+      {
+        "field_name": "mileage",
+        "field_type": "number_range",
+        "options": null
+      },
+      {
+        "field_name": "fuel",
+        "field_type": "select",
+        "options": [
+          "Petrol",
+          "Diesel",
+          "Hybrid",
+          "Electric"
+        ]
+      },
+      {
+        "field_name": "transmission",
+        "field_type": "select",
+        "options": [
+          "Automatic",
+          "Manual"
+        ]
+      },
+      {
+        "field_name": "engine_size",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "e47ea0f0-b724-521b-826c-e9ed1f42aefc": [
+      {
+        "field_name": "make",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "model",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "year",
+        "field_type": "number_range",
+        "options": null
+      },
+      {
+        "field_name": "mileage",
+        "field_type": "number_range",
+        "options": null
+      },
+      {
+        "field_name": "engine_size",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "b363b48d-16e3-52cb-9b3c-3b7f3e1fd79c": [
+      {
+        "field_name": "make",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "model",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "year",
+        "field_type": "number_range",
+        "options": null
+      },
+      {
+        "field_name": "mileage",
+        "field_type": "number_range",
+        "options": null
+      },
+      {
+        "field_name": "drive",
+        "field_type": "select",
+        "options": [
+          "2WD",
+          "4WD"
+        ]
+      },
+      {
+        "field_name": "fuel",
+        "field_type": "select",
+        "options": [
+          "Petrol",
+          "Diesel",
+          "Hybrid",
+          "Electric"
+        ]
+      }
+    ],
+    "a3315b8f-e5d5-5f85-8069-ce8a955503fc": [
+      {
+        "field_name": "make",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "model",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "year",
+        "field_type": "number_range",
+        "options": null
+      },
+      {
+        "field_name": "seating_capacity",
+        "field_type": "number_range",
+        "options": null
+      }
+    ],
+    "2c7e98fb-371d-541f-ab1f-2803e558bec9": [
+      {
+        "field_name": "make",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "model",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "year",
+        "field_type": "number_range",
+        "options": null
+      },
+      {
+        "field_name": "mileage",
+        "field_type": "number_range",
+        "options": null
+      },
+      {
+        "field_name": "payload_capacity",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "6baf9860-5e5b-51a8-9482-0e43450f57ac": [
+      {
+        "field_name": "make",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "model",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "year",
+        "field_type": "number_range",
+        "options": null
+      },
+      {
+        "field_name": "mileage",
+        "field_type": "number_range",
+        "options": null
+      }
+    ],
+    "b214174c-9efa-519f-8667-e55fcfc36b5e": [
+      {
+        "field_name": "make",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "year",
+        "field_type": "number_range",
+        "options": null
+      },
+      {
+        "field_name": "use",
+        "field_type": "select",
+        "options": [
+          "Passenger",
+          "Cargo"
+        ]
+      }
+    ],
+    "28ffc5c7-1426-5488-b532-b0b9e98ae9e9": [
+      {
+        "field_name": "make",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "model",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "year",
+        "field_type": "number_range",
+        "options": null
+      }
+    ],
+    "4666209b-c189-5df3-a75a-150fe1b86390": [
+      {
+        "field_name": "make",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "capacity",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "a318420d-dc06-5c2b-b6ec-86bd492e9ece": [
+      {
+        "field_name": "type",
+        "field_type": "select",
+        "options": [
+          "Fishing Boat",
+          "Speed Boat",
+          "Canoe",
+          "Jet Ski",
+          "Other"
+        ]
+      },
+      {
+        "field_name": "length_ft",
+        "field_type": "number_range",
+        "options": null
+      }
+    ],
+    "94b961ca-7c7d-5546-9e4e-b9abc6bb74a3": [
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "compatible_make",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "1cba1a5a-8f51-525b-9bda-100611553943": [
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "tyre_size",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "type",
+        "field_type": "select",
+        "options": [
+          "Tyres",
+          "Rims",
+          "Tyres & Rims"
+        ]
+      }
+    ],
+    "011154af-cae3-54f5-942f-35f1cbd84e5e": [
+      {
+        "field_name": "make",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "model",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "year",
+        "field_type": "number_range",
+        "options": null
+      },
+      {
+        "field_name": "transmission",
+        "field_type": "select",
+        "options": [
+          "Automatic",
+          "Manual"
+        ]
+      },
+      {
+        "field_name": "fuel",
+        "field_type": "select",
+        "options": [
+          "Petrol",
+          "Diesel",
+          "Hybrid",
+          "Electric"
+        ]
+      },
+      {
+        "field_name": "mileage",
+        "field_type": "number_range",
+        "options": null
+      }
+    ],
+    "c583dbed-fa16-53e6-ad22-9a7e2b2a1bde": [
+      {
+        "field_name": "bedrooms",
+        "field_type": "number_range",
+        "options": null
+      },
+      {
+        "field_name": "bathrooms",
+        "field_type": "number_range",
+        "options": null
+      },
+      {
+        "field_name": "title_deed",
+        "field_type": "select",
+        "options": [
+          "Yes",
+          "No"
+        ]
+      },
+      {
+        "field_name": "furnished",
+        "field_type": "select",
+        "options": [
+          "Yes",
+          "No",
+          "Partly"
+        ]
+      },
+      {
+        "field_name": "parking",
+        "field_type": "select",
+        "options": [
+          "Yes",
+          "No"
+        ]
+      }
+    ],
+    "c1fbae42-848c-5fab-9c0e-53a235931799": [
+      {
+        "field_name": "bedrooms",
+        "field_type": "number_range",
+        "options": null
+      },
+      {
+        "field_name": "bathrooms",
+        "field_type": "number_range",
+        "options": null
+      },
+      {
+        "field_name": "furnished",
+        "field_type": "select",
+        "options": [
+          "Yes",
+          "No",
+          "Partly"
+        ]
+      },
+      {
+        "field_name": "parking",
+        "field_type": "select",
+        "options": [
+          "Yes",
+          "No"
+        ]
+      }
+    ],
+    "0545cd35-cfa6-5097-a80d-78f21dd1b5b7": [
+      {
+        "field_name": "bedrooms",
+        "field_type": "number_range",
+        "options": null
+      },
+      {
+        "field_name": "furnished",
+        "field_type": "select",
+        "options": [
+          "Yes",
+          "No",
+          "Partly"
+        ]
+      }
+    ],
+    "513e9abf-b1b6-55ed-aef2-a0281f15f29d": [
+      {
+        "field_name": "bedrooms",
+        "field_type": "number_range",
+        "options": null
+      },
+      {
+        "field_name": "guests",
+        "field_type": "number_range",
+        "options": null
+      },
+      {
+        "field_name": "wifi",
+        "field_type": "select",
+        "options": [
+          "Yes",
+          "No"
+        ]
+      },
+      {
+        "field_name": "parking",
+        "field_type": "select",
+        "options": [
+          "Yes",
+          "No"
+        ]
+      }
+    ],
+    "6359f716-4d68-5c49-b986-842fdfafce6a": [
+      {
+        "field_name": "square_footage",
+        "field_type": "number_range",
+        "options": null
+      },
+      {
+        "field_name": "parking",
+        "field_type": "select",
+        "options": [
+          "Yes",
+          "No"
+        ]
+      }
+    ],
+    "037c0aeb-32ca-5ac1-853b-7ecd66175d7f": [
+      {
+        "field_name": "square_footage",
+        "field_type": "number_range",
+        "options": null
+      },
+      {
+        "field_name": "parking",
+        "field_type": "select",
+        "options": [
+          "Yes",
+          "No"
+        ]
+      }
+    ],
+    "1c939858-b7ea-5e05-811f-a2eea7768823": [
+      {
+        "field_name": "square_footage",
+        "field_type": "number_range",
+        "options": null
+      },
+      {
+        "field_name": "foot_traffic",
+        "field_type": "select",
+        "options": [
+          "High",
+          "Medium",
+          "Low"
+        ]
+      }
+    ],
+    "7db791c7-a1a8-52fe-9e04-e6d7391dfe48": [
+      {
+        "field_name": "square_footage",
+        "field_type": "number_range",
+        "options": null
+      },
+      {
+        "field_name": "loading_bay",
+        "field_type": "select",
+        "options": [
+          "Yes",
+          "No"
+        ]
+      }
+    ],
+    "fc591c9c-6607-535f-ace4-d54389d49be5": [
+      {
+        "field_name": "acreage",
+        "field_type": "number_range",
+        "options": null
+      },
+      {
+        "field_name": "water_source",
+        "field_type": "select",
+        "options": [
+          "Yes",
+          "No"
+        ]
+      },
+      {
+        "field_name": "soil_type",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "3ee9ae7d-5227-57ac-9bb3-513d4bf9776d": [
+      {
+        "field_name": "property_type",
+        "field_type": "select",
+        "options": [
+          "House",
+          "Apartment",
+          "Land",
+          "Commercial",
+          "Office",
+          "Shop"
+        ]
+      },
+      {
+        "field_name": "bedrooms",
+        "field_type": "number_range",
+        "options": null
+      },
+      {
+        "field_name": "acreage",
+        "field_type": "number_range",
+        "options": null
+      },
+      {
+        "field_name": "title_deed",
+        "field_type": "select",
+        "options": [
+          "Yes",
+          "No"
+        ]
+      },
+      {
+        "field_name": "furnished",
+        "field_type": "select",
+        "options": [
+          "Yes",
+          "No",
+          "Partly"
+        ]
+      },
+      {
+        "field_name": "parking",
+        "field_type": "select",
+        "options": [
+          "Yes",
+          "No"
+        ]
+      }
+    ],
+    "449a577d-a730-5a74-b17c-15cbfabdb002": [
+      {
+        "field_name": "land_size",
+        "field_type": "number_range",
+        "options": null
+      },
+      {
+        "field_name": "land_size_unit",
+        "field_type": "select",
+        "options": [
+          "Acres",
+          "Hectares",
+          "50x100 plots",
+          "Square metres",
+          "Square feet"
+        ]
+      },
+      {
+        "field_name": "land_size",
+        "field_type": "number_range",
+        "options": null
+      },
+      {
+        "field_name": "land_size_unit",
+        "field_type": "select",
+        "options": [
+          "Acres",
+          "Hectares",
+          "50x100 plots",
+          "Square metres",
+          "Square feet"
+        ]
+      },
+      {
+        "field_name": "title_deed",
+        "field_type": "select",
+        "options": [
+          "Yes",
+          "No"
+        ]
+      },
+      {
+        "field_name": "tenure",
+        "field_type": "select",
+        "options": [
+          "Freehold",
+          "Leasehold"
+        ]
+      },
+      {
+        "field_name": "road_access",
+        "field_type": "select",
+        "options": [
+          "Yes",
+          "No"
+        ]
+      },
+      {
+        "field_name": "water",
+        "field_type": "select",
+        "options": [
+          "Yes",
+          "No"
+        ]
+      },
+      {
+        "field_name": "electricity",
+        "field_type": "select",
+        "options": [
+          "Yes",
+          "No"
+        ]
+      },
+      {
+        "field_name": "fenced",
+        "field_type": "select",
+        "options": [
+          "Yes",
+          "No"
+        ]
+      }
+    ],
+    "46273c6d-6933-5611-b774-69c0e635c982": [
+      {
+        "field_name": "land_size",
+        "field_type": "number_range",
+        "options": null
+      },
+      {
+        "field_name": "land_size_unit",
+        "field_type": "select",
+        "options": [
+          "Acres",
+          "Hectares",
+          "50x100 plots",
+          "Square metres",
+          "Square feet"
+        ]
+      },
+      {
+        "field_name": "land_size",
+        "field_type": "number_range",
+        "options": null
+      },
+      {
+        "field_name": "land_size_unit",
+        "field_type": "select",
+        "options": [
+          "Acres",
+          "Hectares",
+          "50x100 plots",
+          "Square metres",
+          "Square feet"
+        ]
+      },
+      {
+        "field_name": "title_deed",
+        "field_type": "select",
+        "options": [
+          "Yes",
+          "No"
+        ]
+      },
+      {
+        "field_name": "water",
+        "field_type": "select",
+        "options": [
+          "Yes",
+          "No"
+        ]
+      },
+      {
+        "field_name": "soil_type",
+        "field_type": "select",
+        "options": [
+          "Red Soil",
+          "Black Cotton",
+          "Loam",
+          "Sandy",
+          "Volcanic",
+          "Other"
+        ]
+      },
+      {
+        "field_name": "road_access",
+        "field_type": "select",
+        "options": [
+          "Yes",
+          "No"
+        ]
+      }
+    ],
+    "f4037369-a821-5689-890d-fce16409c036": [
+      {
+        "field_name": "land_size",
+        "field_type": "number_range",
+        "options": null
+      },
+      {
+        "field_name": "land_size_unit",
+        "field_type": "select",
+        "options": [
+          "Acres",
+          "Hectares",
+          "50x100 plots",
+          "Square metres",
+          "Square feet"
+        ]
+      },
+      {
+        "field_name": "land_size",
+        "field_type": "number_range",
+        "options": null
+      },
+      {
+        "field_name": "land_size_unit",
+        "field_type": "select",
+        "options": [
+          "Acres",
+          "Hectares",
+          "50x100 plots",
+          "Square metres",
+          "Square feet"
+        ]
+      },
+      {
+        "field_name": "title_deed",
+        "field_type": "select",
+        "options": [
+          "Yes",
+          "No"
+        ]
+      },
+      {
+        "field_name": "tenure",
+        "field_type": "select",
+        "options": [
+          "Freehold",
+          "Leasehold"
+        ]
+      },
+      {
+        "field_name": "road_frontage",
+        "field_type": "select",
+        "options": [
+          "Tarmac",
+          "Murram",
+          "None"
+        ]
+      },
+      {
+        "field_name": "electricity",
+        "field_type": "select",
+        "options": [
+          "Yes",
+          "No"
+        ]
+      }
+    ],
+    "b3fd8b21-98df-5658-909a-46564250d925": [
+      {
+        "field_name": "land_size",
+        "field_type": "number_range",
+        "options": null
+      },
+      {
+        "field_name": "land_size_unit",
+        "field_type": "select",
+        "options": [
+          "Acres",
+          "Hectares",
+          "50x100 plots",
+          "Square metres",
+          "Square feet"
+        ]
+      },
+      {
+        "field_name": "land_size",
+        "field_type": "number_range",
+        "options": null
+      },
+      {
+        "field_name": "land_size_unit",
+        "field_type": "select",
+        "options": [
+          "Acres",
+          "Hectares",
+          "50x100 plots",
+          "Square metres",
+          "Square feet"
+        ]
+      },
+      {
+        "field_name": "title_deed",
+        "field_type": "select",
+        "options": [
+          "Yes",
+          "No"
+        ]
+      },
+      {
+        "field_name": "tenure",
+        "field_type": "select",
+        "options": [
+          "Freehold",
+          "Leasehold"
+        ]
+      },
+      {
+        "field_name": "electricity",
+        "field_type": "select",
+        "options": [
+          "Yes",
+          "No"
+        ]
+      },
+      {
+        "field_name": "road_access",
+        "field_type": "select",
+        "options": [
+          "Yes",
+          "No"
+        ]
+      }
+    ],
+    "b896c26d-763d-50df-b71d-c61e02548550": [
+      {
+        "field_name": "land_size",
+        "field_type": "number_range",
+        "options": null
+      },
+      {
+        "field_name": "land_size_unit",
+        "field_type": "select",
+        "options": [
+          "Acres",
+          "Hectares",
+          "50x100 plots",
+          "Square metres",
+          "Square feet"
+        ]
+      },
+      {
+        "field_name": "land_size",
+        "field_type": "number_range",
+        "options": null
+      },
+      {
+        "field_name": "land_size_unit",
+        "field_type": "select",
+        "options": [
+          "Acres",
+          "Hectares",
+          "50x100 plots",
+          "Square metres",
+          "Square feet"
+        ]
+      },
+      {
+        "field_name": "title_deed",
+        "field_type": "select",
+        "options": [
+          "Yes",
+          "No"
+        ]
+      },
+      {
+        "field_name": "water_frontage",
+        "field_type": "select",
+        "options": [
+          "Ocean",
+          "Lake",
+          "River"
+        ]
+      },
+      {
+        "field_name": "road_access",
+        "field_type": "select",
+        "options": [
+          "Yes",
+          "No"
+        ]
+      }
+    ],
+    "db377700-06f2-5422-b64c-769af2133d16": [
+      {
+        "field_name": "land_size",
+        "field_type": "number_range",
+        "options": null
+      },
+      {
+        "field_name": "land_size_unit",
+        "field_type": "select",
+        "options": [
+          "Acres",
+          "Hectares",
+          "50x100 plots",
+          "Square metres",
+          "Square feet"
+        ]
+      },
+      {
+        "field_name": "land_size",
+        "field_type": "number_range",
+        "options": null
+      },
+      {
+        "field_name": "land_size_unit",
+        "field_type": "select",
+        "options": [
+          "Acres",
+          "Hectares",
+          "50x100 plots",
+          "Square metres",
+          "Square feet"
+        ]
+      },
+      {
+        "field_name": "title_deed",
+        "field_type": "select",
+        "options": [
+          "Yes",
+          "No"
+        ]
+      },
+      {
+        "field_name": "water",
+        "field_type": "select",
+        "options": [
+          "Yes",
+          "No"
+        ]
+      },
+      {
+        "field_name": "fenced",
+        "field_type": "select",
+        "options": [
+          "Yes",
+          "No"
+        ]
+      }
+    ],
+    "5092aa25-046a-5d04-aa02-7399c76359c0": [
+      {
+        "field_name": "land_size",
+        "field_type": "number_range",
+        "options": null
+      },
+      {
+        "field_name": "land_size_unit",
+        "field_type": "select",
+        "options": [
+          "Acres",
+          "Hectares",
+          "50x100 plots",
+          "Square metres",
+          "Square feet"
+        ]
+      },
+      {
+        "field_name": "land_size",
+        "field_type": "number_range",
+        "options": null
+      },
+      {
+        "field_name": "land_size_unit",
+        "field_type": "select",
+        "options": [
+          "Acres",
+          "Hectares",
+          "50x100 plots",
+          "Square metres",
+          "Square feet"
+        ]
+      },
+      {
+        "field_name": "lease_period",
+        "field_type": "select",
+        "options": [
+          "Per season",
+          "1 year",
+          "2-5 years",
+          "5+ years"
+        ]
+      },
+      {
+        "field_name": "water",
+        "field_type": "select",
+        "options": [
+          "Yes",
+          "No"
+        ]
+      },
+      {
+        "field_name": "road_access",
+        "field_type": "select",
+        "options": [
+          "Yes",
+          "No"
+        ]
+      }
+    ],
+    "0c67f085-6ba1-5461-96f6-31c8f651e179": [
+      {
+        "field_name": "land_size_acres",
+        "field_type": "number_range",
+        "options": null
+      },
+      {
+        "field_name": "title_deed",
+        "field_type": "select",
+        "options": [
+          "Yes",
+          "No"
+        ]
+      },
+      {
+        "field_name": "tenure",
+        "field_type": "select",
+        "options": [
+          "Freehold",
+          "Leasehold"
+        ]
+      },
+      {
+        "field_name": "road_access",
+        "field_type": "select",
+        "options": [
+          "Yes",
+          "No"
+        ]
+      },
+      {
+        "field_name": "water",
+        "field_type": "select",
+        "options": [
+          "Yes",
+          "No"
+        ]
+      },
+      {
+        "field_name": "electricity",
+        "field_type": "select",
+        "options": [
+          "Yes",
+          "No"
+        ]
+      }
+    ],
+    "99bad7f6-b5a4-5360-bc9f-b15cc85db9fa": [
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "model",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "storage",
+        "field_type": "select",
+        "options": [
+          "16GB",
+          "32GB",
+          "64GB",
+          "128GB",
+          "256GB+"
+        ]
+      },
+      {
+        "field_name": "ram",
+        "field_type": "select",
+        "options": [
+          "2GB",
+          "4GB",
+          "6GB",
+          "8GB",
+          "12GB+"
+        ]
+      },
+      {
+        "field_name": "battery_health",
+        "field_type": "number_range",
+        "options": null
+      },
+      {
+        "field_name": "warranty",
+        "field_type": "select",
+        "options": [
+          "Yes",
+          "No"
+        ]
+      }
+    ],
+    "2a29aa1c-6a72-526b-aff4-d2ef50bdfef2": [
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "model",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "ram",
+        "field_type": "select",
+        "options": [
+          "4GB",
+          "8GB",
+          "16GB",
+          "32GB+"
+        ]
+      },
+      {
+        "field_name": "storage_type",
+        "field_type": "select",
+        "options": [
+          "HDD",
+          "SSD"
+        ]
+      },
+      {
+        "field_name": "storage_capacity",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "processor",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "0bff6fe6-db15-572b-9ffe-9ef882a5b34b": [
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "model",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "storage",
+        "field_type": "select",
+        "options": [
+          "16GB",
+          "32GB",
+          "64GB",
+          "128GB",
+          "256GB+"
+        ]
+      }
+    ],
+    "4f968a9b-5d02-5831-ba86-a28cd7409825": [
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "screen_size",
+        "field_type": "number_range",
+        "options": null
+      },
+      {
+        "field_name": "smart_tv",
+        "field_type": "select",
+        "options": [
+          "Yes",
+          "No"
+        ]
+      }
+    ],
+    "f8c61587-1363-5210-9ea0-22ec18c4cc17": [
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "type",
+        "field_type": "select",
+        "options": [
+          "Speaker",
+          "Headphones",
+          "Soundbar",
+          "Home Theatre"
+        ]
+      }
+    ],
+    "36a3c601-62bb-50c8-9947-3781f7dbbdf5": [
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "compatible_with",
+        "field_type": "select",
+        "options": [
+          "Android",
+          "iPhone",
+          "Both"
+        ]
+      }
+    ],
+    "ef176043-2fe0-588f-bc6a-c05abcad6b8a": [
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "type",
+        "field_type": "select",
+        "options": [
+          "DSLR",
+          "Mirrorless",
+          "Point & Shoot",
+          "Action Camera"
+        ]
+      }
+    ],
+    "e51acc85-cf99-55de-80a1-e82591d26f45": [
+      {
+        "field_name": "type",
+        "field_type": "select",
+        "options": [
+          "Solar Panel",
+          "Battery",
+          "Inverter",
+          "Solar Kit",
+          "Generator",
+          "UPS"
+        ]
+      },
+      {
+        "field_name": "capacity",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "de8ce3cf-938a-5ca8-b245-0aff9ade895c": [
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "type",
+        "field_type": "select",
+        "options": [
+          "Inkjet",
+          "Laser",
+          "Scanner",
+          "All-in-one"
+        ]
+      }
+    ],
+    "6515aef1-4122-5161-b539-7d5ab3bb73bc": [
+      {
+        "field_name": "type",
+        "field_type": "select",
+        "options": [
+          "Hard Drive / SSD",
+          "RAM",
+          "Graphics Card",
+          "Monitor",
+          "Keyboard & Mouse",
+          "Other"
+        ]
+      },
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "dd15471c-6999-5dad-be7e-41b02bac42ca": [
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "type",
+        "field_type": "select",
+        "options": [
+          "Router",
+          "Modem",
+          "Switch",
+          "Extender"
+        ]
+      }
+    ],
+    "7fb3dcd2-68d5-529b-8980-201b0733d6f9": [
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "platform",
+        "field_type": "select",
+        "options": [
+          "PlayStation",
+          "Xbox",
+          "Nintendo Switch",
+          "PC"
+        ]
+      }
+    ],
+    "a1015915-b1a1-5bc5-bada-d787bfba9aa1": [
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "compatible_with",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "6b23628e-daab-576c-86de-b5ec0c517ccf": [
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "ram",
+        "field_type": "select",
+        "options": [
+          "2GB",
+          "4GB",
+          "8GB",
+          "16GB",
+          "32GB+"
+        ]
+      },
+      {
+        "field_name": "storage",
+        "field_type": "select",
+        "options": [
+          "16GB",
+          "32GB",
+          "64GB",
+          "128GB",
+          "256GB+"
+        ]
+      },
+      {
+        "field_name": "screen_size",
+        "field_type": "number_range",
+        "options": null
+      }
+    ],
+    "ab949ea0-2871-58c4-a912-88772e336c64": [
+      {
+        "field_name": "sold_as",
+        "field_type": "select",
+        "options": [
+          "Single piece",
+          "Bundle",
+          "Bale"
+        ]
+      },
+      {
+        "field_name": "grade",
+        "field_type": "select",
+        "options": [
+          "Grade 1 (Camera)",
+          "Grade 2",
+          "Grade 3",
+          "Mixed"
+        ]
+      },
+      {
+        "field_name": "clothing_type",
+        "field_type": "select",
+        "options": [
+          "T-shirts & Tops",
+          "Shirts",
+          "Jeans & Trousers",
+          "Dresses & Skirts",
+          "Jackets & Coats",
+          "Sweaters & Hoodies",
+          "Kids' Wear",
+          "Sportswear",
+          "Shoes",
+          "Bags",
+          "Bedding & Duvets",
+          "Curtains",
+          "Mixed"
+        ]
+      },
+      {
+        "field_name": "for",
+        "field_type": "select",
+        "options": [
+          "Men",
+          "Women",
+          "Kids",
+          "Unisex"
+        ]
+      },
+      {
+        "field_name": "size",
+        "field_type": "select",
+        "options": [
+          "XS",
+          "S",
+          "M",
+          "L",
+          "XL",
+          "XXL",
+          "Mixed"
+        ]
+      },
+      {
+        "field_name": "bale_weight_kg",
+        "field_type": "number_range",
+        "options": null
+      }
+    ],
+    "77fae81f-2bf7-5951-8f97-23ad3d239be0": [
+      {
+        "field_name": "size",
+        "field_type": "select",
+        "options": [
+          "XS",
+          "S",
+          "M",
+          "L",
+          "XL",
+          "XXL"
+        ]
+      },
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "91ed6100-96a9-55e2-b5a1-56715205d3b0": [
+      {
+        "field_name": "size",
+        "field_type": "select",
+        "options": [
+          "XS",
+          "S",
+          "M",
+          "L",
+          "XL",
+          "XXL"
+        ]
+      },
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "79265a8e-3ea3-548c-bfc0-fd474af4138f": [
+      {
+        "field_name": "size",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "5631fe34-e8a6-5561-b04c-d1b3ba3a8bd5": [
+      {
+        "field_name": "size",
+        "field_type": "number_range",
+        "options": null
+      },
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "623fb585-f97d-5e1c-aeb4-1639eee242c1": [
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "material",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "c9f70574-9d97-5f3b-9c84-d0b2e94bf435": [
+      {
+        "field_name": "material",
+        "field_type": "select",
+        "options": [
+          "Gold",
+          "Silver",
+          "Stainless Steel",
+          "Leather",
+          "Other"
+        ]
+      },
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "b89d03a7-26ea-5422-b03e-77762bcff955": [
+      {
+        "field_name": "size",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "fabric",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "a8785a42-de96-5fce-a2c9-0461685d64ac": [
+      {
+        "field_name": "size",
+        "field_type": "select",
+        "options": [
+          "XS",
+          "S",
+          "M",
+          "L",
+          "XL",
+          "XXL"
+        ]
+      },
+      {
+        "field_name": "for",
+        "field_type": "select",
+        "options": [
+          "Bride",
+          "Groom",
+          "Bridal Party"
+        ]
+      }
+    ],
+    "60e31f1a-b4d6-5904-813c-81c1e0df703e": [
+      {
+        "field_name": "type",
+        "field_type": "select",
+        "options": [
+          "School Uniform",
+          "Corporate",
+          "Medical",
+          "Security",
+          "Overalls"
+        ]
+      },
+      {
+        "field_name": "size",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "e78ef549-02de-5d1b-8375-9928bed42201": [
+      {
+        "field_name": "fabric",
+        "field_type": "select",
+        "options": [
+          "Kitenge",
+          "Kikoi",
+          "Maasai Shuka",
+          "Cotton",
+          "Silk",
+          "Other"
+        ]
+      }
+    ],
+    "f80887ac-5ec8-5d17-826f-3e02bea31840": [
+      {
+        "field_name": "size",
+        "field_type": "select",
+        "options": [
+          "XS",
+          "S",
+          "M",
+          "L",
+          "XL",
+          "XXL"
+        ]
+      },
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "grade",
+        "field_type": "select",
+        "options": [
+          "Grade 1 (Camera)",
+          "Grade 2",
+          "Grade 3",
+          "Mixed"
+        ]
+      }
+    ],
+    "cc378f81-48d4-520b-ab1b-14212d09ce34": [
+      {
+        "field_name": "crop",
+        "field_type": "select",
+        "options": [
+          "Maize",
+          "Beans",
+          "Rice",
+          "Wheat",
+          "Sorghum",
+          "Millet",
+          "Green Grams",
+          "Other"
+        ]
+      },
+      {
+        "field_name": "bag_size_kg",
+        "field_type": "select",
+        "options": [
+          "50kg",
+          "70kg",
+          "90kg",
+          "Other"
+        ]
+      },
+      {
+        "field_name": "moisture_dried",
+        "field_type": "select",
+        "options": [
+          "Yes",
+          "No"
+        ]
+      }
+    ],
+    "0d5e18ff-37f9-5c31-9383-4953cccaa7ba": [
+      {
+        "field_name": "produce",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "organic",
+        "field_type": "select",
+        "options": [
+          "Yes",
+          "No"
+        ]
+      }
+    ],
+    "26f78ba8-5fef-529e-a65b-a689100e0189": [
+      {
+        "field_name": "type",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "quantity",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "7c9f4b5a-b875-5df4-8e9f-6bcda6871299": [
+      {
+        "field_name": "species",
+        "field_type": "select",
+        "options": [
+          "Cattle",
+          "Goat",
+          "Sheep",
+          "Pig",
+          "Other"
+        ]
+      },
+      {
+        "field_name": "age",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "breed",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "979439bf-9e4c-5cb9-88b6-6c9764c77123": [
+      {
+        "field_name": "species",
+        "field_type": "select",
+        "options": [
+          "Chicken",
+          "Duck",
+          "Turkey",
+          "Other"
+        ]
+      },
+      {
+        "field_name": "age",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "959580e7-c2de-50a5-9082-b92728eed166": [
+      {
+        "field_name": "product",
+        "field_type": "select",
+        "options": [
+          "Milk",
+          "Eggs",
+          "Ghee",
+          "Cheese",
+          "Yoghurt"
+        ]
+      }
+    ],
+    "758c9594-d244-586e-9524-eb9e9f598f03": [
+      {
+        "field_name": "crop_type",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "quantity",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "5c013b4b-4fa6-51d8-a13b-539e1ce8267c": [
+      {
+        "field_name": "plant",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "e27a271c-51c6-5e31-9d52-1f4c0cf86745": [
+      {
+        "field_name": "type",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "quantity",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "c121d6c9-d568-55de-9918-c8ccb9e18515": [
+      {
+        "field_name": "type",
+        "field_type": "select",
+        "options": [
+          "Fertilizer",
+          "Pesticide",
+          "Herbicide",
+          "Fungicide",
+          "Manure"
+        ]
+      },
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "94393da1-d27d-5cb0-a95e-8ca461bfaeb4": [
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "fuel_type",
+        "field_type": "select",
+        "options": [
+          "Diesel",
+          "Petrol",
+          "Electric",
+          "Manual"
+        ]
+      }
+    ],
+    "c8f14d4b-bc59-5257-8c92-9fb6b745392f": [
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "0082d6ea-b4f3-5b6b-8cb3-4ff41dbe28b8": [
+      {
+        "field_name": "type",
+        "field_type": "select",
+        "options": [
+          "Water Tank",
+          "Drip Kit",
+          "Pump",
+          "Sprinkler",
+          "Pipes"
+        ]
+      },
+      {
+        "field_name": "capacity",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "a4a1bc49-f981-5b26-8d31-0dab5db13cb0": [
+      {
+        "field_name": "product",
+        "field_type": "select",
+        "options": [
+          "Honey",
+          "Beehive",
+          "Beeswax",
+          "Equipment"
+        ]
+      }
+    ],
+    "ad7d9b21-1843-5ffc-8595-23b6c316b6e2": [
+      {
+        "field_name": "type",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "811abb8e-f02c-537e-84d7-6434d58f9e7c": [
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "fuel_type",
+        "field_type": "select",
+        "options": [
+          "Diesel",
+          "Petrol",
+          "Electric",
+          "Manual"
+        ]
+      }
+    ],
+    "4b70c064-c0b8-5733-985c-c6d24c982426": [
+      {
+        "field_name": "material",
+        "field_type": "select",
+        "options": [
+          "Wood",
+          "Metal",
+          "Plastic",
+          "Upholstered",
+          "Glass"
+        ]
+      },
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "bc02a485-d200-5c1d-b9f3-5a4a19153dde": [
+      {
+        "field_name": "material",
+        "field_type": "select",
+        "options": [
+          "Wood",
+          "Metal",
+          "Plastic",
+          "Upholstered"
+        ]
+      },
+      {
+        "field_name": "size",
+        "field_type": "select",
+        "options": [
+          "Single",
+          "Double",
+          "Queen",
+          "King"
+        ]
+      }
+    ],
+    "58d51050-faa1-53cf-8170-736c6d071602": [
+      {
+        "field_name": "size",
+        "field_type": "select",
+        "options": [
+          "3x6",
+          "4x6",
+          "5x6",
+          "6x6"
+        ]
+      },
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "6f0eeeaa-efe8-58d6-8da1-66bb29e60814": [
+      {
+        "field_name": "material",
+        "field_type": "select",
+        "options": [
+          "Wood",
+          "Metal",
+          "Plastic",
+          "Glass"
+        ]
+      },
+      {
+        "field_name": "seating_capacity",
+        "field_type": "number_range",
+        "options": null
+      }
+    ],
+    "3bbf7b6e-c99c-55ef-b001-c68a6e580e69": [
+      {
+        "field_name": "material",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "cad65851-629f-5e8a-9e57-be83d448235a": [
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "power_rating_watts",
+        "field_type": "number_range",
+        "options": null
+      }
+    ],
+    "1cf18275-a063-5737-8be8-e2197796723f": [
+      {
+        "field_name": "material",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "style",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "a686de6d-5c42-5f75-8510-329bb5bf2e5d": [
+      {
+        "field_name": "type",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "size",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "325f75f7-6a57-55d1-92e4-455fed1694cb": [
+      {
+        "field_name": "type",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "e12936fa-d37c-597c-9c22-b95d032badc9": [
+      {
+        "field_name": "material",
+        "field_type": "select",
+        "options": [
+          "Wood",
+          "Metal",
+          "Plastic"
+        ]
+      },
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "9da3dea2-1b4d-5be5-ba9c-197bf517c004": [
+      {
+        "field_name": "material",
+        "field_type": "select",
+        "options": [
+          "Wood",
+          "Metal",
+          "Plastic",
+          "Rattan"
+        ]
+      },
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "1fd7c8eb-e3aa-559b-9b68-e4baa88fb065": [
+      {
+        "field_name": "material",
+        "field_type": "select",
+        "options": [
+          "Wood",
+          "Metal",
+          "Plastic"
+        ]
+      },
+      {
+        "field_name": "capacity",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "f7228656-f2f3-54e0-bee9-9ed9fd988043": [
+      {
+        "field_name": "material",
+        "field_type": "select",
+        "options": [
+          "Wood",
+          "Metal",
+          "Plastic",
+          "Upholstered",
+          "Glass"
+        ]
+      },
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "f64bc9bc-dd36-5f98-98c4-c238b64b31aa": [
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "d7ad340e-1cbf-56d7-9ac3-d9bd7c90d509": [],
+    "b6f87477-8ad4-58a6-b381-7ce7fd138d72": [
+      {
+        "field_name": "type",
+        "field_type": "select",
+        "options": [
+          "Beef",
+          "Goat",
+          "Chicken",
+          "Pork",
+          "Fish",
+          "Other"
+        ]
+      }
+    ],
+    "1839f593-eebe-58d5-b800-c913f4b59889": [],
+    "6f3bc80a-e95b-5469-ba56-d2c7504ba69e": [],
+    "c6777c3a-c759-5df9-90e6-2bce816243ad": [
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "packaging",
+        "field_type": "select",
+        "options": [
+          "Single",
+          "Pack",
+          "Carton",
+          "Bulk"
+        ]
+      }
+    ],
+    "0056dfc4-8e24-53d9-b59d-604398b61ece": [
+      {
+        "field_name": "material_type",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "quantity",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "a9845b49-19f3-571e-9b01-af2822767bc9": [
+      {
+        "field_name": "material",
+        "field_type": "select",
+        "options": [
+          "Iron Sheets",
+          "Tiles",
+          "Stone Coated",
+          "Other"
+        ]
+      },
+      {
+        "field_name": "gauge",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "13f346f3-cc6a-5265-a94f-6f74bb73ee27": [
+      {
+        "field_name": "type",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "2172da02-f174-5ab4-8db3-1ddec97622d1": [
+      {
+        "field_name": "material",
+        "field_type": "select",
+        "options": [
+          "Steel",
+          "Wood",
+          "Aluminium",
+          "Glass"
+        ]
+      }
+    ],
+    "233df345-d157-5399-9364-e08c1b1f2e7f": [
+      {
+        "field_name": "type",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "size",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "63f9256c-a46e-5caa-bce2-0063a6aa4bcb": [
+      {
+        "field_name": "material_type",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "6b18a6f0-4058-57bd-9690-1ec3c3825351": [
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "type",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "48448052-fa28-5cb5-ab2a-67f877c20af3": [
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "power_source",
+        "field_type": "select",
+        "options": [
+          "Manual",
+          "Electric",
+          "Battery"
+        ]
+      }
+    ],
+    "7c18a3a9-f263-5d31-9dc5-492cd194cd2e": [
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "fuel_type",
+        "field_type": "select",
+        "options": [
+          "Diesel",
+          "Petrol",
+          "Electric"
+        ]
+      },
+      {
+        "field_name": "hours_used",
+        "field_type": "number_range",
+        "options": null
+      }
+    ],
+    "35ca2392-d359-589a-820e-e52255999b7f": [
+      {
+        "field_name": "material_type",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "cdaf01f0-7d92-5bd1-a5a7-ab0d79be6f8f": [
+      {
+        "field_name": "material_type",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "8980a0c9-ac28-5c95-bc90-ef9583b295d3": [
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "skin_type",
+        "field_type": "select",
+        "options": [
+          "Oily",
+          "Dry",
+          "Combination",
+          "Normal",
+          "All Types"
+        ]
+      }
+    ],
+    "75d2f952-7b31-52e6-8adc-61c7a1c1e0c6": [
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "hair_type",
+        "field_type": "select",
+        "options": [
+          "Straight",
+          "Curly",
+          "Coily",
+          "All Types"
+        ]
+      }
+    ],
+    "d6a46e07-3694-5277-921d-0d89730a770f": [
+      {
+        "field_name": "type",
+        "field_type": "select",
+        "options": [
+          "Human Hair",
+          "Synthetic",
+          "Braids",
+          "Weave"
+        ]
+      },
+      {
+        "field_name": "length",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "e155a290-9961-5f26-8c99-d6e1ca187ba2": [
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "shade",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "dba06a54-e32a-530a-a3d6-ec940fe6d928": [
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "size_ml",
+        "field_type": "number_range",
+        "options": null
+      }
+    ],
+    "d5c79139-1b91-5018-bb7a-27fe6eea5225": [],
+    "8a1933ab-749a-56e9-bba4-77293ba037b1": [
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "685fde64-19ca-5294-b394-efaea1fcf920": [
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "81e56baf-d486-5ac7-968a-e2fc9ea693fc": [
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "power_source",
+        "field_type": "select",
+        "options": [
+          "Electric",
+          "Manual"
+        ]
+      }
+    ],
+    "d3f3b75c-6067-5294-b8ee-cc8c41a196c3": [
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "skin_hair_type",
+        "field_type": "select",
+        "options": [
+          "Oily",
+          "Dry",
+          "Combination",
+          "Normal",
+          "All Types"
+        ]
+      }
+    ],
+    "3207addd-6bd3-508b-9cd1-e43a5e2a6297": [
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "type",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "c245a9e3-7099-5ed3-8e7c-e2bf6163a3e9": [
+      {
+        "field_name": "type",
+        "field_type": "select",
+        "options": [
+          "Blood Pressure",
+          "Glucose",
+          "Oximeter",
+          "Thermometer",
+          "Other"
+        ]
+      },
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "43142b8e-084f-54a5-b9a3-360c0d632e3d": [
+      {
+        "field_name": "type",
+        "field_type": "select",
+        "options": [
+          "Wheelchair",
+          "Walker",
+          "Crutches",
+          "Other"
+        ]
+      }
+    ],
+    "14ec8dd8-972e-5343-afc4-2eb4d6fe4f66": [],
+    "c2bea382-9f90-5f1b-ad88-ed8dd874a843": [],
+    "c51d65d0-c058-54ee-90f8-472694845e76": [
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "ae0ee869-55af-58a7-80ed-899235ed0643": [
+      {
+        "field_name": "age_group",
+        "field_type": "select",
+        "options": [
+          "0-6 months",
+          "6-12 months",
+          "1-3 years",
+          "3-5 years",
+          "5+ years"
+        ]
+      }
+    ],
+    "7256d0f4-f3e2-5b75-9db8-9330d4b8d36e": [
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "4ede3dc3-ba32-5913-acad-822e303cf2bb": [
+      {
+        "field_name": "material",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "7dfc27be-9fa3-5b8f-ae81-bfb70b05a10d": [],
+    "1638c364-dba8-5721-a541-46c51a8f37bf": [],
+    "07c8db14-035b-5a2a-9ac4-cbe86ba6fad2": [],
+    "1970ade7-fef4-5777-80c4-3b9bd7618f7f": [
+      {
+        "field_name": "age_group",
+        "field_type": "select",
+        "options": [
+          "0-6 months",
+          "6-12 months",
+          "1-3 years",
+          "3-5 years",
+          "5+ years"
+        ]
+      },
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "000ec283-d068-50b9-b9ec-3bc4c996d226": [
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "model",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "storage",
+        "field_type": "select",
+        "options": [
+          "500GB",
+          "1TB",
+          "2TB+"
+        ]
+      }
+    ],
+    "c57041af-8720-5f99-bb28-e1ac0d4fc142": [
+      {
+        "field_name": "platform",
+        "field_type": "select",
+        "options": [
+          "PlayStation",
+          "Xbox",
+          "Nintendo Switch",
+          "PC"
+        ]
+      },
+      {
+        "field_name": "title",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "9a06d844-8a2d-5d85-9e1c-aac654bbc729": [
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "compatible_platform",
+        "field_type": "select",
+        "options": [
+          "PlayStation",
+          "Xbox",
+          "Nintendo Switch",
+          "PC"
+        ]
+      }
+    ],
+    "71798a9c-2181-5200-b0c1-61ea49e83128": [
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "gpu",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "ram",
+        "field_type": "select",
+        "options": [
+          "8GB",
+          "16GB",
+          "32GB+"
+        ]
+      }
+    ],
+    "750cc9e7-1903-5106-8732-b6824fa5ddb3": [
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "compatible_platform",
+        "field_type": "select",
+        "options": [
+          "PlayStation",
+          "Xbox",
+          "Nintendo Switch",
+          "PC"
+        ]
+      }
+    ],
+    "ac08d5bc-893e-589f-9733-90ee3bf0a77b": [
+      {
+        "field_name": "platform",
+        "field_type": "select",
+        "options": [
+          "PlayStation",
+          "Xbox",
+          "Nintendo Switch",
+          "PC"
+        ]
+      },
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "ba2395ac-da98-5724-8ee2-7afc454f6c34": [
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "type",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "2680b3c0-aa14-5c8d-8260-963c1eb0d6f8": [
+      {
+        "field_name": "sport",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "ee1f0eb4-c3a0-508a-b256-6c221bacc4f4": [
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "frame_size",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "bike_type",
+        "field_type": "select",
+        "options": [
+          "Mountain",
+          "Road",
+          "BMX",
+          "Hybrid",
+          "Electric"
+        ]
+      }
+    ],
+    "deadc2eb-3887-5798-a82d-7bd1d69fd28b": [
+      {
+        "field_name": "size",
+        "field_type": "select",
+        "options": [
+          "XS",
+          "S",
+          "M",
+          "L",
+          "XL",
+          "XXL"
+        ]
+      },
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "5128f9d1-925c-5601-a4ef-cd3ad4e2e2de": [],
+    "38bba13e-9cf4-527d-81ec-479c6beec321": [
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "type",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "19c90c89-47d5-5fef-8ab4-dadd73ad7529": [
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "size",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "d88ee8c5-5d19-5b4c-997d-5c97b5c391b8": [
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "size",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "794ea024-6025-56b1-9008-d961fd137357": [
+      {
+        "field_name": "subject",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "level",
+        "field_type": "select",
+        "options": [
+          "Primary",
+          "Secondary",
+          "College",
+          "University"
+        ]
+      }
+    ],
+    "858e8ab2-f064-5d6f-a0fd-8fec11b92a0a": [],
+    "189c125d-c0af-5cdb-bcf8-b508a6433d47": [
+      {
+        "field_name": "genre",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "language",
+        "field_type": "select",
+        "options": [
+          "English",
+          "Swahili",
+          "Other"
+        ]
+      }
+    ],
+    "ae16a9a1-a5b8-55b2-aaa6-bf9a1ea6616a": [
+      {
+        "field_name": "genre",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "language",
+        "field_type": "select",
+        "options": [
+          "English",
+          "Swahili",
+          "Other"
+        ]
+      }
+    ],
+    "f84ae216-f24e-5bfa-b6b5-6e09124b61af": [
+      {
+        "field_name": "age_group",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "f90beebf-84aa-5f88-b9e1-e749015c4184": [],
+    "cd23a9e0-55f5-56eb-8f93-3b3c507538b4": [
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "type",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "2077af90-2510-5e57-992f-c1312c02260e": [
+      {
+        "field_name": "subject",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "level",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "aacf952e-3404-5a0d-a3f6-305dee92c2ea": [
+      {
+        "field_name": "genre",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "language",
+        "field_type": "select",
+        "options": [
+          "English",
+          "Swahili",
+          "Other"
+        ]
+      }
+    ],
+    "025e501a-8bfc-5413-b1cf-932ed59a4ee9": [
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "type",
+        "field_type": "select",
+        "options": [
+          "Acoustic",
+          "Electric",
+          "Bass",
+          "Classical"
+        ]
+      }
+    ],
+    "6beed856-073e-5412-b381-7ae213105335": [
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "type",
+        "field_type": "select",
+        "options": [
+          "Digital",
+          "Acoustic",
+          "Keyboard",
+          "Synth"
+        ]
+      }
+    ],
+    "6afd2232-b9f0-5fb9-adb4-ac2b61144f3a": [
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "type",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "e8c1b546-fb57-5107-981d-7c121eacd037": [
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "type",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "00be16e9-0892-5726-b625-bb37a4c5a0bd": [],
+    "aeb53da2-238c-5213-8a6a-17a36a610335": [
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "type",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "e502bf24-e477-5fe8-971d-6c27ea947c89": [],
+    "2937d133-5d17-5bfb-a359-e190c7bf0eb0": [
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "compatible_with",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "2fdee684-cdd6-58dc-ad8c-61d0bec78406": [
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "cd7beb2e-f3a0-5766-8598-f3f8be363163": [
+      {
+        "field_name": "medium",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "size",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "f4d02fee-1d8f-5da4-94ba-6c30d85a8349": [
+      {
+        "field_name": "material",
+        "field_type": "select",
+        "options": [
+          "Wood",
+          "Soapstone",
+          "Metal",
+          "Other"
+        ]
+      }
+    ],
+    "f9cb2b08-197c-5ed5-9e6f-85cde682e9b9": [
+      {
+        "field_name": "type",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "702c8530-da7b-56be-9f5b-dcc263f0f3ec": [],
+    "174c2783-4df4-5082-8db1-7a8518a2591f": [],
+    "5f92cd3b-53ca-5c14-8c5b-2ad47d5e72ff": [],
+    "c0c75184-3e88-5de7-ab2f-027ce31e12c7": [
+      {
+        "field_name": "material",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "handmade",
+        "field_type": "select",
+        "options": [
+          "Yes",
+          "No"
+        ]
+      }
+    ],
+    "5b98db15-2f50-5bac-a2cf-dbb55dea7a38": [
+      {
+        "field_name": "product_type",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "14ac5594-56cb-5aa7-98ae-a742de1defbd": [
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "type",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "bc187257-5f2f-5a9a-a9fb-6cf810694ab4": [
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "power_source",
+        "field_type": "select",
+        "options": [
+          "Electric",
+          "Diesel",
+          "Petrol",
+          "Manual"
+        ]
+      }
+    ],
+    "f67d0895-75a2-5a08-b6c9-b99fd411658d": [
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "power_source",
+        "field_type": "select",
+        "options": [
+          "Electric",
+          "Gas",
+          "Manual"
+        ]
+      }
+    ],
+    "5126efdc-b1bc-5e86-a080-8019c0cf3931": [
+      {
+        "field_name": "material",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "type",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "08678d3a-91f5-575d-a0e8-3559ef0bd766": [
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "type",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "34bf4c66-ae32-5cf8-87ad-7753682587ee": [],
+    "5da3a475-7119-5f4a-9898-88b831be442d": [
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "type",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "1051406c-deec-53c2-be56-4d65757e0ce6": [
+      {
+        "field_name": "material",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "size",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "bea146f6-2d65-5ece-b2b6-95cf2082758e": [
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "equipment_type",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "044e9733-6f26-5806-98da-274fec3c256f": [
+      {
+        "field_name": "breed",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "age",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "vaccinated",
+        "field_type": "select",
+        "options": [
+          "Yes",
+          "No"
+        ]
+      }
+    ],
+    "c03fe54f-bf84-52f8-9ed8-20e389a2c6de": [
+      {
+        "field_name": "breed",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "age",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "vaccinated",
+        "field_type": "select",
+        "options": [
+          "Yes",
+          "No"
+        ]
+      }
+    ],
+    "737a4cec-40a8-5196-8c40-a0244a1eb29f": [
+      {
+        "field_name": "species",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "age",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "f1a71bfa-93f6-53ee-94d9-af3faf6beb0d": [
+      {
+        "field_name": "species",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "tank_size",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "509bfd82-72c4-5f88-a911-ede4eec1dd14": [],
+    "e1c896c7-c84e-5249-8f83-3b88d05f64bd": [
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "pet_type",
+        "field_type": "select",
+        "options": [
+          "Dog",
+          "Cat",
+          "Bird",
+          "Fish",
+          "Other"
+        ]
+      }
+    ],
+    "5f0af5db-58d2-5fc2-80f7-3d1f5967a2a2": [
+      {
+        "field_name": "brand",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "type",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "5450ece2-1a14-56f3-b6a7-d29399a51985": [
+      {
+        "field_name": "species",
+        "field_type": "select",
+        "options": [
+          "Dog",
+          "Cat",
+          "Bird",
+          "Fish",
+          "Other"
+        ]
+      },
+      {
+        "field_name": "breed",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "0d9a9f95-f663-51d4-9d4b-239f8c16c35e": [
+      {
+        "field_name": "service_type",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "experience_years",
+        "field_type": "number_range",
+        "options": null
+      }
+    ],
+    "960579cb-d19e-58fb-889f-76d43c2e5c21": [
+      {
+        "field_name": "service_type",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "c90d1cb8-9057-5a9e-ab30-2c8eed18513f": [
+      {
+        "field_name": "service_type",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "experience_years",
+        "field_type": "number_range",
+        "options": null
+      }
+    ],
+    "67f55b67-e238-5ab7-bec1-3766f3d1289d": [],
+    "f7f5cbc7-36a9-5982-ab26-a4c81d5287cd": [
+      {
+        "field_name": "vehicle",
+        "field_type": "select",
+        "options": [
+          "Pickup",
+          "Lorry",
+          "Van",
+          "Motorbike"
+        ]
+      }
+    ],
+    "b5c4a80a-a5a2-571b-974b-ac08f18f1252": [
+      {
+        "field_name": "service_type",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "experience_years",
+        "field_type": "number_range",
+        "options": null
+      }
+    ],
+    "f22c0f3e-3807-58b1-8b6e-20a88bc9f8fb": [],
+    "3cf78979-1b61-5b88-b396-7ca78a2c9bb8": [
+      {
+        "field_name": "service_type",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "906df08e-a482-5da7-8fe5-864dd5ccedda": [
+      {
+        "field_name": "service_type",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "363d8dcb-09b9-5b58-8fb4-987d3d399338": [
+      {
+        "field_name": "service_type",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "d9bf1afc-c042-5e4c-9b37-73dd55fa26d3": [
+      {
+        "field_name": "subject",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "level",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "fbab6e42-366c-593b-b5da-172da6387250": [
+      {
+        "field_name": "service_type",
+        "field_type": "text",
+        "options": null
+      },
+      {
+        "field_name": "experience_years",
+        "field_type": "number_range",
+        "options": null
+      }
+    ],
+    "5d86e735-0245-560a-b611-d59f655c6bd8": [
+      {
+        "field_name": "service_type",
+        "field_type": "text",
+        "options": null
+      }
+    ],
+    "dc2bfed0-cf33-5189-ad5c-a53733e51570": []
+  }
+}
