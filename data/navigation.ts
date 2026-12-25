@@ -54,6 +54,7 @@ export const navLinks: NavGroup[] = [
 
 /** Pages that belong in the footer and the mobile menu but not the top bar. */
 export const navUtility: NavLink[] = [
+  { label: "Sign in / Account", href: "/account" },
   { label: "Get the app", href: "/download" },
   { label: "FAQ", href: "/faq" },
   { label: "Contact", href: "/contact" },
@@ -94,6 +95,7 @@ export const footerNav: { title: string; links: NavLink[] }[] = [
   {
     title: "Get started",
     links: [
+      { label: "Account & sign in", href: "/account" },
       { label: "Get the app", href: "/download" },
       { label: "Sell on BROKA", href: "/sell" },
       { label: "Contact us", href: "/contact" },
