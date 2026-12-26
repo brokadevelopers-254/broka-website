@@ -30,3 +30,19 @@ export function canonicalSubcounty(county?: string | null, value?: string | null
   }
   return null;
 }
+
+/** Mirrors KenyaLocations.guessCounty: county substring first, then subcounty keys >= 5 chars. */
+export function guessCounty(text?: string | null): string | null {
+  const words = key(text);
+  if (!words) return null;
+  for (const c of counties) {
+    if (words.includes(key(c))) return c;
+  }
+  for (const c of counties) {
+    for (const s of subcountiesOf(c)) {
+      const k = key(s);
+      if (k.length >= 5 && words.includes(k)) return c;
+    }
+  }
+  return null;
+}

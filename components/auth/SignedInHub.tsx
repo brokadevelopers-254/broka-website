@@ -187,7 +187,8 @@ export function SignedInHub({
       {nextPath && nextPath !== "/account" ? (
         <div className="account-hub-primary-cta">
           <Link href={nextPath} className="btn btn-primary btn-lg">
-            Continue to listing setup <ArrowRight size={18} aria-hidden="true" />
+            {nextPath.startsWith("/sell") ? "Continue to listing setup" : "Continue to store setup"}{" "}
+            <ArrowRight size={18} aria-hidden="true" />
           </Link>
         </div>
       ) : null}
@@ -204,6 +205,12 @@ export function SignedInHub({
           <h3>Browse marketplace</h3>
           <p>Explore products and deals from sellers across Kenya.</p>
           <span className="preview-link">Explore products <ArrowRight size={14} aria-hidden="true" /></span>
+        </Link>
+        <Link href="/store-entry" className="account-hub-tile" data-testid="account-open-my-store">
+          <Store size={21} aria-hidden="true" />
+          <h3>My Store</h3>
+          <p>Open your own online store, or manage your shop link, photos and details.</p>
+          <span className="preview-link">Open My Store <ArrowRight size={14} aria-hidden="true" /></span>
         </Link>
         <Link href="/stores" className="account-hub-tile">
           <Heart size={21} aria-hidden="true" />
