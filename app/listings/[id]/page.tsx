@@ -1,30 +1,56 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { cache } from "react";
+import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
-import { Handshake, MapPin, Truck, Eye, Tag, ChevronLeft, Home } from "lucide-react";
+import { ACCESS_COOKIE, apiBaseUrl } from "@/lib/auth/session";
+import { readSessionUserFromAccessToken } from "@/lib/auth/page-user";
 import { getListing } from "@/lib/api/listings";
+import type { Listing } from "@/lib/api/types";
 import { coverImage, galleryImages } from "@/lib/api/images";
-import { categoryVisual } from "@/lib/categories";
-import { clip, conditionLabel, formatUnitPrice, placeLine } from "@/lib/format";
-import { SITE_URL, storeWebsiteUrl } from "@/lib/site";
+import { clip, formatUnitPrice } from "@/lib/format";
+import { SITE_URL } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
-import { AppCta } from "@/components/marketplace/AppCta";
-import { AttributeTable, Breadcrumbs, Description, Facts, SellerCard } from "@/components/marketplace/DetailParts";
-import { Gallery } from "@/components/marketplace/Gallery";
-import { Media } from "@/components/marketplace/Media";
 import { JsonLd } from "@/components/ui/JsonLd";
+import { ListingDetailView } from "@/components/listing-detail/ListingDetailView";
+import type { DetailListing, ListingDetailUser } from "@/lib/listing-detail/types";
 
-type Props = { params: Promise<{ id: string }> };
+export const dynamic = "force-dynamic";
 
-async function load(id: string) {
-  const l = await getListing(id);
-  if (!l || l.listing_type !== "direct") return null;
-  return l;
+type Props = {
+  params: Promise<{ id: string }>;
+  searchParams: Promise<{ chat?: string; report?: string; lat?: string; lng?: string }>;
+};
+
+async function loadListingById(id: string): Promise<DetailListing | null> {
+  if (!/^[A-Za-z0-9-]{1,64}$/.test(id)) return null;
+  try {
+    const res = await fetch(`${apiBaseUrl()}/listings/${encodeURIComponent(id)}`, {
+      headers: { Accept: "application/json" },
+      cache: "no-store",
+      signal: AbortSignal.timeout(15_000),
+    });
+    if (res.ok) {
+      const data = (await res.json()) as DetailListing | null;
+      if (data && typeof data.id === "string") return data;
+    } else if (res.status === 404) {
+      return null;
+    }
+  } catch {
+    // Fall back to the cached public reader below.
+  }
+  try {
+    const fallback = await getListing(id);
+    return fallback ? (fallback as unknown as DetailListing) : null;
+  } catch {
+    return null;
+  }
 }
+
+const loadListing = cache(loadListingById);
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
-  const l = await load(id).catch(() => null);
+  const l = await loadListing(id);
   if (!l) {
     return pageMetadata({
       title: "BROKA marketplace listing not found",
@@ -33,7 +59,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       noIndex: true,
     });
   }
-  const image = coverImage(l)?.large;
+  const images = galleryImages(l as unknown as Listing);
   const description = clip(
     `${l.name} — ${formatUnitPrice(l.price, l.price_unit)}${l.store_name ? ` from ${l.store_name}` : ""}. ${l.description ?? ""}`,
   );
@@ -41,19 +67,31 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${l.name} — ${l.category} in Kenya`,
     description,
     path: `/listings/${l.id}`,
-    image,
+    image: coverImage(l as unknown as Listing)?.large ?? images[0]?.large,
   });
 }
 
-export default async function ListingPage({ params }: Props) {
+export default async function ListingPage({ params, searchParams }: Props) {
   const { id } = await params;
-  const l = await load(id);
+  const query = await searchParams;
+  const l = await loadListing(id);
   if (!l) notFound();
 
-  const images = galleryImages(l);
-  const cat = categoryVisual(l.category);
-  const condition = conditionLabel(l.condition);
-  const place = placeLine(l.location_name, l.location_county);
+  const store = await cookies();
+  const sessionUser = await readSessionUserFromAccessToken(store.get(ACCESS_COOKIE)?.value);
+  const user: ListingDetailUser | null = sessionUser
+    ? {
+        id: sessionUser.id,
+        name: sessionUser.nickname || sessionUser.name || "Buyer",
+        nickname: sessionUser.nickname,
+        business_name: sessionUser.business_name ?? null,
+      }
+    : null;
+
+  const lat = query.lat != null && query.lat.trim() !== "" ? Number(query.lat) : null;
+  const lng = query.lng != null && query.lng.trim() !== "" ? Number(query.lng) : null;
+
+  const images = galleryImages(l as unknown as Listing);
   const jsonImages = images.map((i) => i.large).filter((u) => /^https?:/.test(u));
 
   return (
@@ -82,107 +120,16 @@ export default async function ListingPage({ params }: Props) {
           },
         }}
       />
-      <section className="detail-top detail-app-shell mk-detail" aria-labelledby="listing-h">
-        <div className="wrap">
-          <Breadcrumbs
-            items={[
-              { label: "Home", href: "/" },
-              { label: "Browse", href: "/browse" },
-              ...(l.store_name && l.store_slug ? [{ label: l.store_name, href: storeWebsiteUrl(l.store_slug) }] : []),
-              { label: l.name },
-            ]}
-          />
-          <div className="detail-app-toolbar">
-            <nav className="mk-detail-nav" aria-label="Listing navigation">
-              <Link href="/" className="detail-app-back mk-home-link"><Home size={15} aria-hidden="true" /> <span>Home</span></Link>
-              <Link href="/browse" className="detail-app-back mk-back-link"><ChevronLeft size={16} aria-hidden="true" /> <span>Browse marketplace</span></Link>
-            </nav>
-            <span className="detail-app-kicker">BROKA <i>/</i> LISTING DETAIL</span>
-            <span className="detail-app-sale-badge">MARKETPLACE LISTING</span>
-          </div>
-          <div className="detail-grid">
-            <div className="mk-gallery-frame">
-              <Gallery images={images} alt={l.name} fallback={<Media image={null} category={l.category} alt={l.name} />} />
-            </div>
-
-            <div className="detail-side">
-              <div className="detail-tags">
-                <span className="lcard-cat">
-                  <span aria-hidden="true">{cat.emoji}</span> {l.category}
-                </span>
-                {condition && <span className="lcard-cat">{condition}</span>}
-              </div>
-              <h1 className="detail-title" id="listing-h">
-                {l.name}
-              </h1>
-              {place && (
-                <p className="lcard-place detail-place">
-                  <MapPin size={14} aria-hidden="true" /> {place}
-                </p>
-              )}
-
-              <div className="mk-price-deck">
-                <span className="mk-price-label">Asking price</span>
-                <strong className="mk-price">{formatUnitPrice(l.price, l.price_unit)}</strong>
-              </div>
-
-              <div className="detail-terms-block">
-                <p className="detail-section-label">DEAL TERMS</p>
-                <div className="detail-terms-grid">
-                  <div className="detail-term detail-term-price">
-                    <span className="detail-term-label"><Handshake size={15} aria-hidden="true" /> PRICE</span>
-                    <strong>{l.price_negotiable ? "Negotiable" : "Fixed price"}</strong>
-                    <p>{l.price_negotiable ? "Contact the seller to discuss price" : "Seller's asking price"}</p>
-                  </div>
-                  <div className="detail-term detail-term-delivery">
-                    <span className="detail-term-label"><Truck size={15} aria-hidden="true" /> DELIVERY</span>
-                    <strong>{l.delivery_available ? "Seller delivers" : "Pickup only"}</strong>
-                    <p>{l.delivery_available ? (l.delivery_note || "The seller can arrange delivery") : "Collect it from the seller"}</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="detail-meta-facts">
-                <Facts
-                  items={[
-                    ...(l.quantity && l.quantity > 1 ? [{ label: "Available", value: `${l.quantity}${l.price_unit ? ` ${l.price_unit}s` : ""}` }] : []),
-                    ...(condition ? [{ label: "Condition", value: condition }] : []),
-                    { label: "Category", value: <><Tag size={13} aria-hidden="true" /> {l.category}</> },
-                  ]}
-                />
-              </div>
-
-              <AppCta kind="product" />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="detail-more mk-detail-more">
-        <div className="wrap detail-more-grid">
-          <div className="detail-col">
-            <Description text={l.description} />
-            <AttributeTable attributes={l.attributes} />
-          </div>
-          <aside className="detail-col">
-            <SellerCard
-              name={l.seller_name}
-              verified={l.seller_verified}
-              rating={l.seller_standing?.overall_rating ?? l.seller_rating}
-              deals={l.seller_completed_deals}
-              dcr={l.seller_dcr}
-              dcrProvisional={l.seller_dcr_provisional}
-              responseMinutes={l.seller_response_minutes}
-              dealTimeMinutes={l.seller_avg_deal_time_minutes}
-              timedDeals={l.seller_timed_deals}
-              store={l.store_slug && l.store_name ? { slug: l.store_slug, name: l.store_name } : null}
-            />
-            <p className="t-sm views">
-              <Eye size={13} aria-hidden="true" /> {l.views.toLocaleString("en-KE")} views
-            </p>
-          </aside>
-        </div>
-      </section>
+      <div className="ld-page">
+        <ListingDetailView
+          initialListing={l}
+          user={user}
+          autoChat={query.chat === "1"}
+          autoReport={query.report === "1"}
+          initialLat={lat != null && Number.isFinite(lat) ? lat : null}
+          initialLng={lng != null && Number.isFinite(lng) ? lng : null}
+        />
+      </div>
     </>
   );
 }
