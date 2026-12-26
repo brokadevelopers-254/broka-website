@@ -20,6 +20,7 @@ import "./web-first.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
+import { RouteProgress } from "@/components/layout/RouteProgress";
 import { VideoBackground } from "@/components/background/VideoBackground";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { Spotlight } from "@/components/ui/Spotlight";
@@ -151,6 +152,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <a href="#main" className="skip-link">
           Skip to content
         </a>
+        <RouteProgress />
         <SmoothScroll />
         <Spotlight />
         <VideoBackground />

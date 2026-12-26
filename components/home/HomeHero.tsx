@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { ArrowUpRight, Check, Download, Store, UserPlus, PlusCircle } from "lucide-react";
-import { useSessionUser } from "@/lib/auth/use-session-user";
+import { useMyStore } from "@/lib/store-setup/use-my-store";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { HeroSearch } from "./HeroSearch";
 import { HeroAppPreview } from "./HeroAppPreview";
@@ -42,8 +42,10 @@ const POPULAR = ["Phones", "Laptops", "Cars", "Apartments", "Land", "Furniture"]
  * instead of a description of it.
  */
 export function HomeHero() {
-  const { ready, user } = useSessionUser(null);
+  const { ready, user, hasStore } = useMyStore(null);
   const offerSignup = ready && !user;
+  const storeHref = hasStore ? "/store-manage" : "/store-entry";
+  const storeLabel = hasStore ? "Open my store" : "Open online store";
   return (
     <section className="hp-hero" aria-labelledby="hp-hero-title">
       <div className="hp-hero-sky" aria-hidden="true">
@@ -90,8 +92,8 @@ export function HomeHero() {
             </Link>
           </Magnetic>
           <Magnetic>
-            <Link href="/store-entry" className="btn btn-ghost btn-lg">
-              <Store size={17} aria-hidden="true" /> Open online store
+            <Link href={storeHref} className="btn btn-ghost btn-lg" data-testid="hero-store-cta">
+              <Store size={17} aria-hidden="true" /> {storeLabel}
             </Link>
           </Magnetic>
           <Link href="/download" className="hp-textlink">

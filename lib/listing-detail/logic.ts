@@ -269,6 +269,8 @@ export function stockInfo(l: DetailListing): StockInfo | null {
 
 export interface StandingData {
   overallRating: number | null;
+  /** Which identity the headline rating belongs to: the shop or the seller. */
+  ratingKind?: "store" | "seller";
   dcr: number | null;
   dcrProvisional: boolean;
   responseMinutes: number | null;
@@ -295,6 +297,7 @@ export function standingFromProfile(profile: SellerProfile): StandingData {
   const s = fromStandingJson(profile.seller_standing);
   return {
     ...s,
+    ratingKind: "seller",
     dealTimeMinutes: numOrNull(profile.avg_deal_time_minutes),
     timedDeals: typeof profile.timed_deals === "number" ? profile.timed_deals : 0,
   };
@@ -303,8 +306,14 @@ export function standingFromProfile(profile: SellerProfile): StandingData {
 /** Fallback map passed to SellerStanding.fromListing in `_standing`. */
 export function standingFromListing(l: DetailListing): StandingData {
   const nested = fromStandingJson(l.seller_standing);
+  const storeRating = numOrNull(l.store_rating);
+  // The headline is the shop's rating whenever the listing carries one
+  // (its own store, or the seller's sole shop), the same number its card
+  // shows; otherwise the seller's composite.
+  const overallRating = storeRating ?? nested.overallRating ?? numOrNull(l.seller_overall_rating);
   return {
-    overallRating: nested.overallRating,
+    overallRating,
+    ratingKind: storeRating != null ? "store" : "seller",
     dcr: numOrNull(l.seller_dcr) ?? nested.dcr,
     dcrProvisional: l.seller_dcr_provisional === true || nested.dcrProvisional,
     responseMinutes: numOrNull(l.seller_response_minutes) ?? nested.responseMinutes,

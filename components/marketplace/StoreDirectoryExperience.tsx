@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight, ChevronDown, MapPin, Navigation, Search, Store as StoreIcon } from "lucide-react";
 import type { Store } from "@/lib/api/types";
+import { useMyStore } from "@/lib/store-setup/use-my-store";
 import { categoryArtSmall, categoryVisual } from "@/lib/categories";
 import { StoreDirectoryCard } from "./StoreDirectoryCard";
 import styles from "./StoreDirectory.module.css";
@@ -68,6 +69,7 @@ export function StoreDirectoryExperience({
   footer,
 }: Props) {
   const router = useRouter();
+  const { hasStore } = useMyStore(null);
   const [search, setSearch] = useState(q);
   // Follow the address: after "Browse all" or Back the box kept the old
   // query, and the category tiles (built from it) put it back in the URL.
@@ -197,11 +199,17 @@ export function StoreDirectoryExperience({
 
         <div className={styles.ownStoreBar}>
           <div className={styles.ownStoreCopy}>
-            <p className={styles.ownStoreTitle}>Want your own online store?</p>
-            <p className={styles.ownStoreSub}>Create and share your shop link right here on the web.</p>
+            <p className={styles.ownStoreTitle}>
+              {hasStore ? "Your online store is live" : "Want your own online store?"}
+            </p>
+            <p className={styles.ownStoreSub}>
+              {hasStore
+                ? "Manage your shop link, products, photos and details."
+                : "Create and share your shop link right here on the web."}
+            </p>
           </div>
-          <Link className={styles.ownStoreBtn} href="/store-entry">
-            <StoreIcon size={16} aria-hidden="true" /> Open online store
+          <Link className={styles.ownStoreBtn} href={hasStore ? "/store-manage" : "/store-entry"} data-testid="directory-store-cta">
+            <StoreIcon size={16} aria-hidden="true" /> {hasStore ? "Manage my store" : "Open online store"}
           </Link>
         </div>
       </section>

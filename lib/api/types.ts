@@ -66,8 +66,12 @@ export interface Listing {
   store_id: string | null;
   store_name: string | null;
   store_slug: string | null;
-  /** Composite store score out of 10 when this listing belongs to a store. */
+  /** Composite shop score out of 10: this listing's store, or the seller's sole shop. */
   store_rating?: number | null;
+  /** Composite seller score out of 10 (the card's fallback for personal listings). */
+  seller_overall_rating?: number | null;
+  seller_review_count?: number;
+  store_review_count?: number;
 }
 
 export interface StoreOwner {

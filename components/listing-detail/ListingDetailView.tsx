@@ -372,7 +372,14 @@ export function ListingDetailView({
   const online = sellerInfo?.is_online === true;
   const lastSeenLabel = online ? "Online now" : sellerInfo?.last_seen_label ?? "Unknown";
   const sellerPhone = ((sellerInfo?.phone ?? l.seller_phone) ?? "").trim();
-  const standing = sellerInfo?.seller_standing ? standingFromProfile(sellerInfo) : standingFromListing(l);
+  const listingStanding = sellerInfo?.seller_standing ? standingFromProfile(sellerInfo) : standingFromListing(l);
+  // The headline is the shop's composite whenever the listing carries one
+  // (a store listing, or a personal listing by a one-shop seller), so the
+  // same seller never shows two different ratings on two screens.
+  const storeRating = typeof l.store_rating === "number" && Number.isFinite(l.store_rating) ? l.store_rating : null;
+  const standing = storeRating != null
+    ? { ...listingStanding, overallRating: storeRating, ratingKind: "store" as const }
+    : listingStanding;
   const hasMapData = l.seller_lat != null && l.seller_lng != null;
 
   const termColors: Record<string, string> = {

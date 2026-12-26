@@ -669,3 +669,33 @@ body:has(.hp-hero) .ftr-cta { display: none; }
   from { opacity: .01; }
   to { opacity: 1; }
 }
+
+/* ─── Route progress (components/layout/RouteProgress.tsx) ───
+   Appears the instant an internal link is followed and fills as the next
+   route's payload arrives, so a slow server render never reads as a dead
+   click. Sits above the header; the scroll-progress line stays beneath it. */
+.route-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 130;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .18s ease;
+}
+.route-progress.is-active { opacity: 1; }
+.route-progress > span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, #a77bff, #5d8bff 60%, #8ce6f2);
+  box-shadow: 0 0 12px rgba(139, 117, 255, .9);
+  transition: transform .26s cubic-bezier(.22, 1, .36, 1);
+}
+.route-progress.is-done > span { transition-duration: .16s; }
+@media (prefers-reduced-motion: reduce) {
+  .route-progress > span { transition: none; }
+}

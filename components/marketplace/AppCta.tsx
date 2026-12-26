@@ -1,6 +1,9 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, Smartphone, Store } from "lucide-react";
+import { useMyStore } from "@/lib/store-setup/use-my-store";
 
 type Kind = "store" | "product" | "general";
 
@@ -34,6 +37,8 @@ export function AppCta({
   className?: string;
 }) {
   const c = COPY[kind];
+  const { hasStore } = useMyStore(null);
+  const storeHref = kind === "store" && hasStore ? "/store-manage" : "/store-entry";
   return (
     <aside className={`appcta appcta-${variant} ${className}`.trim()} aria-label="Open an online store or join BROKA on the web">
       <Image src="/assets/zeno-icon.png" alt="" width={56} height={56} className="appcta-zeno" />
@@ -47,8 +52,8 @@ export function AppCta({
         </ul>
       </div>
       <div className="appcta-actions">
-        <Link href={kind === "product" ? "/account?mode=login" : kind === "store" ? "/store-entry" : "/account?mode=register"} className="btn btn-primary">
-          <Store size={16} aria-hidden="true" /> {kind === "product" ? "Sign in" : kind === "store" ? "Open your online store" : "Create account"}
+        <Link href={kind === "product" ? "/account?mode=login" : kind === "store" ? storeHref : "/account?mode=register"} className="btn btn-primary">
+          <Store size={16} aria-hidden="true" /> {kind === "product" ? "Sign in" : kind === "store" ? (hasStore ? "Open my store" : "Open your online store") : "Create account"}
         </Link>
         <Link href="/download" className="btn btn-ghost appcta-app-link">
           <Smartphone size={15} aria-hidden="true" /> Get the app <ArrowUpRight size={14} aria-hidden="true" />

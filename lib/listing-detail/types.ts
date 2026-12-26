@@ -63,6 +63,8 @@ export interface DetailListing {
   store_id: string | null;
   store_name: string | null;
   store_slug: string | null;
+  store_rating?: number | null;
+  seller_overall_rating?: number | null;
   [key: string]: unknown;
 }
 

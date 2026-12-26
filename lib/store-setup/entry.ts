@@ -2,6 +2,7 @@
 // explainer; everyone else goes to My Store.
 
 import { storeFetch } from "./api";
+import { storeFromJson } from "./types";
 
 export const EXPLAINER_SEEN_KEY = "store_explainer_seen";
 
@@ -26,7 +27,9 @@ export async function openStoreEntry(push: (url: string) => void): Promise<void>
     let hasStore = false;
     try {
       const mine = await storeFetch<unknown>("stores/mine");
-      hasStore = mine != null && typeof mine === "object" && Object.keys(mine as object).length > 0;
+      // storeFromJson knows what an empty answer looks like (null, {}, an
+      // object without an id), so "no store" cannot be mistaken for a shop.
+      hasStore = storeFromJson(mine) != null;
     } catch {
       hasStore = false;
     }

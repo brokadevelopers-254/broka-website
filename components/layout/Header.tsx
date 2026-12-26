@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
-import { useSessionUser } from "@/lib/auth/use-session-user";
+import { useMyStore } from "@/lib/store-setup/use-my-store";
 import { navLinks, navUtility } from "@/data/navigation";
 import {
   ChevronDown,
@@ -54,7 +54,7 @@ const MENU_ICONS: Record<string, LucideIcon> = {
  */
 export function Header() {
   const pathname = usePathname();
-  const { ready, user } = useSessionUser(null);
+  const { ready, user, hasStore } = useMyStore(null);
   const offerSignup = ready && !user;
   const reduceMotion = useReducedMotion() ?? false;
   const [menuOpen, setMenuOpen] = useState(false);
@@ -116,6 +116,8 @@ export function Header() {
 
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+  const storeHref = hasStore ? "/store-manage" : "/store-entry";
+  const storeActive = ["/store-entry", "/store-setup", "/store-manage", "/store-explainer", "/create-store"].some((p) => isActive(p));
   // A group is current when the page is one of its children. Its own link is
   // one of those children, so a group never double-marks with a sibling entry.
   const isGroupActive = (item: { href: string; children?: { href: string }[] }) =>
@@ -203,12 +205,12 @@ export function Header() {
               ) : (
                 <Link
                   key={item.href}
-                  href={item.href}
-                  className={`hdr-link${item.href === "/store-entry" ? " hdr-store-link" : ""}${isActive(item.href) || (item.href === "/store-entry" && ["/store-setup", "/store-manage", "/store-explainer", "/create-store"].some((p) => isActive(p))) ? " active" : ""}`}
-                  aria-current={isActive(item.href) || (item.href === "/store-entry" && ["/store-setup", "/store-manage", "/store-explainer", "/create-store"].some((p) => isActive(p))) ? "page" : undefined}
+                  href={item.href === "/store-entry" ? storeHref : item.href}
+                  className={`hdr-link${item.href === "/store-entry" ? " hdr-store-link" : ""}${isActive(item.href) || (item.href === "/store-entry" && storeActive) ? " active" : ""}`}
+                  aria-current={isActive(item.href) || (item.href === "/store-entry" && storeActive) ? "page" : undefined}
                 >
                   {item.href === "/store-entry" && <Store size={15} aria-hidden="true" />}
-                  {item.label}
+                  {item.href === "/store-entry" && hasStore ? "My store" : item.label}
                 </Link>
               )
             )}
@@ -272,13 +274,13 @@ export function Header() {
               <UserRound size={17} aria-hidden="true" /> {user ? "Account" : "Sign in"}
             </Link>
           </div>
-          <Link href="/store-entry" className="mobile-nav-store" onClick={closeMenu}>
+          <Link href={storeHref} className="mobile-nav-store" onClick={closeMenu}>
             <span className="mobile-nav-store-icon" aria-hidden="true">
               <Store size={20} />
             </span>
             <span className="mobile-nav-store-copy">
-              <strong>Open your online store</strong>
-              <small>Create a store link, or manage your shop</small>
+              <strong>{hasStore ? "My store" : "Open your online store"}</strong>
+              <small>{hasStore ? "Manage your shop link, products and details" : "Create a store link, or manage your shop"}</small>
             </span>
             <ChevronRight size={18} aria-hidden="true" className="mobile-nav-store-chevron" />
           </Link>

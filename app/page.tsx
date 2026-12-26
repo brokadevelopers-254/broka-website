@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { Search, Store, Tag } from "lucide-react";
+import { HomeDock } from "@/components/home/HomeDock";
 import { HomeHero } from "@/components/home/HomeHero";
 import { HomeMarquee } from "@/components/home/HomeMarquee";
 import { HomeCategories } from "@/components/home/HomeCategories";
@@ -32,11 +31,7 @@ export default function Home() {
       <HomeTrust />
       <HomeFaq />
       <HomeFinale />
-      <nav className="hp-dock" aria-label="Quick actions">
-        <Link href="/browse" className="hp-dock-browse"><Search size={17} aria-hidden="true" /> Browse marketplace</Link>
-        <Link href="/store-entry" className="hp-dock-store"><Store size={16} aria-hidden="true" /> Open store</Link>
-        <Link href="/sell" className="hp-dock-sell"><Tag size={16} aria-hidden="true" /> Sell</Link>
-      </nav>
+      <HomeDock />
     </>
   );
 }

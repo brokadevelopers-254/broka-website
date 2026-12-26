@@ -1,5 +1,6 @@
 "use client";
 
+import { notifyStoreChanged } from "@/lib/store-setup/use-my-store";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { CloudOff, Store as StoreIcon, X } from "lucide-react";
@@ -97,6 +98,7 @@ export function StoreSetupWizard({ user }: { user: SessionUser }) {
     setError(null);
     const { store, problem } = await c.launch();
     if (store) {
+      notifyStoreChanged();
       if (store.billing != null && !store.billing.active) {
         setSubView({ kind: "billing", store });
       } else {

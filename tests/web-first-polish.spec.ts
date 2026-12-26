@@ -285,6 +285,26 @@ test.describe("web-first navigation and account polish", () => {
   });
 });
 
+test("following an internal link shows the route progress bar until the next page lands", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+
+  // Hold the next route's response so the waiting state can be observed.
+  await page.route("**/privacy*", async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 900));
+    await route.continue();
+  });
+
+  const progress = page.getByTestId("route-progress");
+  await expect(progress).toHaveAttribute("data-phase", "idle");
+
+  await page.locator('footer a[href="/privacy"]').first().click();
+  await expect(progress).toHaveAttribute("data-phase", "loading", { timeout: 5000 });
+  await expect(page).toHaveURL(/\/privacy$/);
+  // Finishes and clears itself once the new route has committed.
+  await expect(progress).toHaveAttribute("data-phase", "idle", { timeout: 5000 });
+});
+
 async function reviewScreenshot(page: Page, name: string, selector?: string) {
   const dir = process.env.BROKA_REVIEW_SCREENSHOTS;
   if (!dir) return;

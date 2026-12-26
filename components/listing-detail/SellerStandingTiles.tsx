@@ -54,7 +54,7 @@ export function SellerStandingTiles({ standing }: { standing: StandingData }) {
           label="RATING"
           value={s.overallRating == null ? "—" : s.overallRating.toFixed(1)}
           suffix={s.overallRating == null ? undefined : "/10"}
-          sub={s.overallRating == null ? "Not rated yet" : "BROKA rating"}
+          sub={s.overallRating == null ? "Not rated yet" : s.ratingKind === "store" ? "Store rating" : "BROKA rating"}
           band={b.rating}
         />
         <Tile
