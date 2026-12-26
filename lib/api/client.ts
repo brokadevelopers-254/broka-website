@@ -8,13 +8,16 @@
 // the server, where the cache lives and the API's address is not exposed.
 
 /**
- * The BROKA API server (`https://broka-api-development.up.railway.app`).
+ * The BROKA API server (`https://api.production.broka.co.ke`, the address the
+ * mobile app uses by default). The old Railway development URL now answers
+ * with Railway's edge 404 ("Application not found").
  * Keep the URL environment-driven so staging and local API instances can be
  * swapped in without changing the storefront code.
  */
 export const API_URL = (
   process.env.BROKA_API_URL?.trim() ||
-  "https://broka-api-development.up.railway.app"
+  process.env.NEXT_PUBLIC_API_BASE_URL?.trim() ||
+  "https://api.production.broka.co.ke"
 ).replace(/\/+$/, "");
 
 /** The API answered with an error, or did not answer at all. */

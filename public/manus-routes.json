@@ -1,1 +1,124 @@
-{"routes":[{"path":"/","title":"BROKA \u2014 Intelligent commerce"},{"path":"/account","title":"Account"},{"path":"/app-preview","title":"App preview"},{"path":"/browse","title":"Browse the marketplace"},{"path":"/browse/:category","title":"Browse category"},{"path":"/browse/automobiles/:subcategory","title":"Browse automobiles"},{"path":"/browse/electronics/:subcategory","title":"Browse electronics"},{"path":"/browse/subcategories/:category","title":"Browse subcategories"},{"path":"/categories","title":"Categories"},{"path":"/contact","title":"Contact BROKA"},{"path":"/download","title":"Get the BROKA app"},{"path":"/faq","title":"FAQ"},{"path":"/founders","title":"Founders"},{"path":"/how-it-works","title":"How BROKA works"},{"path":"/listings/:id","title":"Listing"},{"path":"/privacy","title":"Privacy"},{"path":"/roadmap","title":"Roadmap"},{"path":"/search","title":"Search"},{"path":"/sell","title":"Sell on BROKA"},{"path":"/sell/listing","title":"Create a listing"},{"path":"/stores","title":"Online stores"},{"path":"/stores/:slug","title":"Store"},{"path":"/technology","title":"Technology"},{"path":"/terms","title":"Terms"},{"path":"/vision","title":"Vision"},{"path":"/what-is-broka","title":"What is BROKA"},{"path":"/zeno","title":"Meet Zeno"}]}
+{
+  "routes": [
+    {
+      "path": "/",
+      "title": "BROKA — Intelligent commerce"
+    },
+    {
+      "path": "/account",
+      "title": "Account"
+    },
+    {
+      "path": "/app-preview",
+      "title": "App preview"
+    },
+    {
+      "path": "/browse",
+      "title": "Browse the marketplace"
+    },
+    {
+      "path": "/browse/:category",
+      "title": "Browse category"
+    },
+    {
+      "path": "/browse/automobiles/:subcategory",
+      "title": "Browse automobiles"
+    },
+    {
+      "path": "/browse/electronics/:subcategory",
+      "title": "Browse electronics"
+    },
+    {
+      "path": "/browse/subcategories/:category",
+      "title": "Browse subcategories"
+    },
+    {
+      "path": "/categories",
+      "title": "Categories"
+    },
+    {
+      "path": "/contact",
+      "title": "Contact BROKA"
+    },
+    {
+      "path": "/download",
+      "title": "Get the BROKA app"
+    },
+    {
+      "path": "/faq",
+      "title": "FAQ"
+    },
+    {
+      "path": "/founders",
+      "title": "Founders"
+    },
+    {
+      "path": "/how-it-works",
+      "title": "How BROKA works"
+    },
+    {
+      "path": "/listings/:id",
+      "title": "Listing"
+    },
+    {
+      "path": "/negotiate",
+      "title": "Chat with seller"
+    },
+    {
+      "path": "/privacy",
+      "title": "Privacy"
+    },
+    {
+      "path": "/roadmap",
+      "title": "Roadmap"
+    },
+    {
+      "path": "/search",
+      "title": "Search"
+    },
+    {
+      "path": "/sell",
+      "title": "Sell on BROKA"
+    },
+    {
+      "path": "/sell/listing",
+      "title": "Create a listing"
+    },
+    {
+      "path": "/stores",
+      "title": "Online stores"
+    },
+    {
+      "path": "/stores/:slug",
+      "title": "Store"
+    },
+    {
+      "path": "/technology",
+      "title": "Technology"
+    },
+    {
+      "path": "/terms",
+      "title": "Terms"
+    },
+    {
+      "path": "/user-profile",
+      "title": "Seller profile"
+    },
+    {
+      "path": "/users/:id",
+      "title": "Seller profile"
+    },
+    {
+      "path": "/vision",
+      "title": "Vision"
+    },
+    {
+      "path": "/what-is-broka",
+      "title": "What is BROKA"
+    },
+    {
+      "path": "/zeno",
+      "title": "Meet Zeno"
+    }
+  ]
+}

@@ -18,6 +18,7 @@ import {
   Search,
   Store,
   Telescope,
+  UserRound,
   Users,
   X,
   type LucideIcon,
@@ -211,6 +212,14 @@ export function Header() {
             <Link href="/browse" className="hdr-search" aria-label="Search BROKA">
               <Search size={17} aria-hidden="true" />
               <span className="hdr-search-text">Search</span>
+            </Link>
+            <Link
+              href="/account"
+              className={`hdr-account${isActive("/account") ? " active" : ""}`}
+              aria-label="Sign in or manage your BROKA account"
+            >
+              <UserRound size={17} aria-hidden="true" />
+              <span className="hdr-account-text">Sign in</span>
             </Link>
             <Link href="/download" className="hdr-cta">
               <Download size={16} aria-hidden="true" /> Get the app

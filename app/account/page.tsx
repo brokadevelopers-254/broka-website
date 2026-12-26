@@ -1,48 +1,61 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight, Heart, MessageCircle, Search, Store, UserRound } from "lucide-react";
-import { PageHero } from "@/components/sections/PageHero";
+import { cookies } from "next/headers";
 import { pageMetadata } from "@/lib/seo";
+import { safeNextPath } from "@/lib/auth/shared";
+import {
+  ACCESS_COOKIE,
+  apiBaseUrl,
+  sessionUserFromMe,
+} from "@/lib/auth/session";
+import { AccountExperience } from "@/components/auth/AccountExperience";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Manage your BROKA account",
-  description: "Manage saved listings, seller conversations and selling activity on BROKA.",
+  title: "Sign in or create your BROKA account",
+  description:
+    "Sign in to your BROKA account or create one with your phone number, OTP verification, selfie and preferred name — the same account as the BROKA app.",
   path: "/account",
   noIndex: true,
 });
 
-const areas = [
-  { icon: Heart, title: "Saved products", body: "Keep the listings you want to compare later in one place." },
-  { icon: MessageCircle, title: "Seller conversations", body: "Return to questions and conversations with sellers." },
-  { icon: Search, title: "Marketplace context", body: "Keep listing details close while you compare options." },
-  { icon: Store, title: "Seller workspace", body: "Manage your storefront, listings, and buyer interest as the account grows." },
-];
+async function readInitialUser(accessToken: string | undefined) {
+  if (!accessToken) return null;
+  try {
+    const res = await fetch(`${apiBaseUrl()}/auth/me`, {
+      headers: { Authorization: `Bearer ${accessToken}`, Accept: "application/json" },
+      cache: "no-store",
+      signal: AbortSignal.timeout(6000),
+    });
+    if (!res.ok) return null;
+    return sessionUserFromMe(await res.json());
+  } catch {
+    return null;
+  }
+}
 
-export default function AccountPage() {
+export default async function AccountPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ mode?: string; next?: string; phone?: string }>;
+}) {
+  const params = await searchParams;
+  const store = await cookies();
+  const accessToken = store.get(ACCESS_COOKIE)?.value;
+  const initialUser = await readInitialUser(accessToken);
+
+  const modeParam = params.mode?.toLowerCase();
+  const initialMode: "login" | "register" =
+    modeParam === "register" || modeParam === "signup" ? "register" : "login";
+  const nextPath = safeNextPath(params.next);
+  const initialPhone = typeof params.phone === "string" ? params.phone : undefined;
+
   return (
-    <>
-      <PageHero eyebrow="Your space on BROKA" headline="Commerce that remembers what matters." sub="Sign in to keep your saved listings, seller conversations and seller activity together." />
-      <section className="sec-sm" aria-labelledby="account-options">
-        <div className="wrap">
-          <div className="account-gate card">
-            <span className="account-avatar"><UserRound size={25} /></span>
-            <div>
-              <h2 className="t-h3" id="account-options">Sign in to your BROKA account</h2>
-              <p className="t-body">Authentication and session refresh use the BROKA API shared with the mobile app. Your account hub is ready for saved listings, seller conversations and selling activity.</p>
-            </div>
-            <Link href="/download" className="btn btn-primary">Open the BROKA app <ArrowRight size={17} /></Link>
-          </div>
-          <div className="account-grid">
-            {areas.map(({ icon: Icon, title, body }) => (
-              <article key={title} className="card account-card">
-                <Icon size={20} className="account-card-icon" />
-                <h3 className="t-h4">{title}</h3>
-                <p className="t-body">{body}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-    </>
+    <AccountExperience
+      initialUser={initialUser}
+      initialMode={initialMode}
+      nextPath={nextPath}
+      initialPhone={initialPhone}
+    />
   );
 }

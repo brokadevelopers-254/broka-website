@@ -7,7 +7,11 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint app components data hooks lib tests app.config.ts next.config.ts middleware.ts",
-    "test:a11y": "playwright test"
+    "test:a11y": "playwright test",
+    "test:auth": "playwright test -c playwright.auth.config.ts",
+    "test:sell": "playwright test -c playwright.sell.config.ts",
+    "test:store": "playwright test -c playwright.store.config.ts",
+    "test:listing": "playwright test -c playwright.listing.config.ts"
   },
   "dependencies": {
     "clsx": "^2.1.1",
@@ -17,7 +21,8 @@
     "next": "^15.5.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
-    "tailwind-merge": "^2.5.5"
+    "tailwind-merge": "^2.5.5",
+    "uqr": "^0.1.3"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.13.0",

@@ -1,0 +1,722 @@
+"use client";
+
+// Direct buyer-seller conversation with a seller/store from a listing, modelled
+// on the BROKA web storefront's EnquiryThread (broka/web/src/components/EnquiryThread.tsx):
+// - Direct messages only (the API proxy also strips Zeno/broker rows server-side).
+// - Store products send through POST /stores/{storeId}/enquiries, exactly like
+//   the web storefront; personal listings send through /negotiate/direct-message
+//   (the same direct_message engine with no AI reply).
+// - Optimistic bubbles with client_msg_id dedupe, Sending… / Sent / Seen from
+//   API watermarks only, safe Retry with the same id, Edit back into composer.
+// - 20s polling while visible + immediate refresh on returning to the tab,
+//   bounded read watermark (up_to_message_id, never "now"), sessionStorage drafts.
+import {
+  ArrowLeft,
+  BadgeCheck,
+  ChevronRight,
+  Clock,
+  Expand,
+  MessageSquare,
+  RefreshCw,
+  X,
+} from "lucide-react";
+import Link from "next/link";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { ListingApiError, listingFetch } from "@/lib/listing-detail/client";
+import {
+  MAX_MESSAGE_LENGTH,
+  MIN_MESSAGE_LENGTH,
+  newClientMsgId,
+  replyTimeLabel,
+  sendFailure,
+  threadFromDirect,
+  type Side,
+  type ThreadMessage,
+} from "@/lib/messaging/messages";
+import { MessageComposer } from "./MessageComposer";
+import { AvatarCircle, MessageHistory, type ShownMessage } from "./MessageHistory";
+
+const POLL_MS = 20_000;
+const PRESENCE_MS = 30_000;
+const NEAR_LATEST_PX = 140;
+
+interface Pending {
+  id: string;
+  content: string;
+  status: "sending" | "sent" | "failed";
+  at: string;
+  serverId?: string | null;
+  error?: string;
+  retryable?: boolean;
+}
+
+export interface ChatProductContext {
+  id: string;
+  name: string;
+  image: string | null;
+  emoji: string;
+  priceLabel: string | null;
+  href: string;
+}
+
+const STARTERS = {
+  product: ["Is it still available?", "How much is delivery to my area?", "When could I get it?"],
+  general: ["Do you deliver to my area?", "When are you open?", "Can you help me find something?"],
+};
+
+const draftKey = (userId: string, listingId: string, me: Side, buyerId?: string) =>
+  `broka_direct_draft:${userId}:${me}:${listingId}:${buyerId ?? "self"}`;
+
+function readDraft(key: string): string {
+  try {
+    return (sessionStorage.getItem(key) ?? "").slice(0, MAX_MESSAGE_LENGTH);
+  } catch {
+    return "";
+  }
+}
+
+function writeDraft(key: string, text: string) {
+  try {
+    if (text) sessionStorage.setItem(key, text);
+    else sessionStorage.removeItem(key);
+  } catch {
+    // Private mode: kept on this page only.
+  }
+}
+
+const media = (query: string) => typeof window.matchMedia === "function" && window.matchMedia(query).matches;
+const smoothly = (): ScrollBehavior => (media("(prefers-reduced-motion: reduce)") ? "auto" : "smooth");
+
+const keyOf = (m: ShownMessage, i: number) =>
+  m.client_msg_id ? `c:${m.client_msg_id}` : m.id ? `m:${m.id}` : `i:${i}`;
+
+function sameThread(a: ThreadMessage[] | null, b: ThreadMessage[]): boolean {
+  if (!a || a.length !== b.length) return false;
+  return a.every((m, i) => {
+    const n = b[i]!;
+    return (
+      m.id === n.id &&
+      m.content === n.content &&
+      m.kind === n.kind &&
+      m.created_at === n.created_at &&
+      (m.store_order_id ?? null) === (n.store_order_id ?? null) &&
+      (m.client_msg_id ?? null) === (n.client_msg_id ?? null)
+    );
+  });
+}
+
+function shownMessages(messages: ThreadMessage[] | null, pending: Pending[], me: Side): ShownMessage[] {
+  const shown: ShownMessage[] = [...(messages ?? [])];
+  const ids = new Set(shown.map((m) => m.id).filter(Boolean));
+  const clientIds = new Set(shown.map((m) => m.client_msg_id).filter(Boolean));
+  for (const p of pending) {
+    if (clientIds.has(p.id) || (p.serverId && ids.has(p.serverId))) continue;
+    shown.push({
+      id: null,
+      role: me,
+      content: p.content,
+      kind: "text",
+      created_at: p.at,
+      client_msg_id: p.id,
+      local: { status: p.status, error: p.error, retryable: p.retryable },
+    });
+  }
+  return shown;
+}
+
+export function MessagingThread({
+  listingId,
+  storeId = null,
+  otherName,
+  otherAvatar = null,
+  sellerId = null,
+  verified = false,
+  initialOnline = false,
+  initialLastSeenLabel = null,
+  responseMinutes = null,
+  product,
+  backHref,
+  onClose,
+  fullPageHref,
+  titleId,
+  asPageHeading = false,
+  user,
+  me = "buyer",
+  buyerId,
+  onRequireAuth,
+}: {
+  listingId: string;
+  storeId?: string | null;
+  otherName: string;
+  otherAvatar?: string | null;
+  sellerId?: string | null;
+  verified?: boolean;
+  initialOnline?: boolean;
+  initialLastSeenLabel?: string | null;
+  responseMinutes?: number | null;
+  product?: ChatProductContext | null;
+  /** Standalone page back link (used when onClose is not provided). */
+  backHref?: string;
+  onClose?: () => void;
+  fullPageHref?: string;
+  titleId?: string;
+  /** Standalone page mode: thread heading is the page's single <h1>. */
+  asPageHeading?: boolean;
+  user: { id: string; name: string };
+  me?: Side;
+  /** For seller mode: which buyer's thread this is. */
+  buyerId?: string;
+  onRequireAuth: () => void;
+}) {
+  const them: Side = me === "buyer" ? "seller" : "buyer";
+  const activeBuyerId = me === "seller" ? buyerId : undefined;
+  const [messages, setMessages] = useState<ThreadMessage[] | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [pending, setPending] = useState<Pending[]>([]);
+  const [counterpartLastRead, setCounterpartLastRead] = useState<string | null>(null);
+  const [online, setOnline] = useState(initialOnline);
+  const [lastSeenLabel, setLastSeenLabel] = useState<string | null>(initialLastSeenLabel);
+  const [refreshing, setRefreshing] = useState(false);
+
+  const draftAt = draftKey(user.id, listingId, me, activeBuyerId);
+  const [text, setText] = useState(() => readDraft(draftAt));
+  const [unseen, setUnseen] = useState(false);
+
+  const historyRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
+  const nearLatest = useRef(true);
+  const typing = useRef(false);
+  const reading = useRef(false);
+  const readAgain = useRef(false);
+  const lastRead = useRef(0);
+  const sending = useRef(false);
+  const nextId = useRef<string>(newClientMsgId());
+  const latestKey = useRef<string | null>(null);
+  const follow = useRef<ScrollBehavior | null>("auto");
+  const mounted = useRef(true);
+  const requireAuthRef = useRef(onRequireAuth);
+  requireAuthRef.current = onRequireAuth;
+
+  const qs = activeBuyerId ? `?buyer_id=${encodeURIComponent(activeBuyerId)}` : "";
+  const historyPath = `negotiate/${encodeURIComponent(listingId)}/history${qs}`;
+  const readStatusPath = `negotiate/${encodeURIComponent(listingId)}/read-status${qs}`;
+
+  const isNearLatest = useCallback((): boolean => {
+    const el = historyRef.current;
+    if (!el) return true;
+    return el.scrollHeight - el.scrollTop - el.clientHeight <= NEAR_LATEST_PX;
+  }, []);
+
+  const scrollToLatest = useCallback((behavior: ScrollBehavior) => {
+    const el = historyRef.current;
+    if (!el) return;
+    if (typeof el.scrollTo === "function") el.scrollTo({ top: el.scrollHeight, behavior });
+    else el.scrollTop = el.scrollHeight;
+    nearLatest.current = true;
+  }, []);
+
+  const read = useCallback(
+    async (manual = false) => {
+      if (reading.current) {
+        readAgain.current = true;
+        return;
+      }
+      reading.current = true;
+      if (manual) setRefreshing(true);
+      try {
+        do {
+          readAgain.current = false;
+          try {
+            const [hist, statusRes] = await Promise.all([
+              listingFetch<unknown>(historyPath, { timeoutMs: 40_000 }),
+              listingFetch<{ buyer_last_read?: string | null; seller_last_read?: string | null }>(readStatusPath).catch(
+                () => null,
+              ),
+            ]);
+            if (!mounted.current) return;
+            lastRead.current = Date.now();
+            const next = threadFromDirect(hist, me);
+            setLoadError(null);
+            setMessages((prev) => (sameThread(prev, next) ? prev : next));
+            if (statusRes) {
+              setCounterpartLastRead(
+                me === "buyer" ? (statusRes.seller_last_read ?? null) : (statusRes.buyer_last_read ?? null),
+              );
+            }
+          } catch (err) {
+            if (!mounted.current) return;
+            if (err instanceof ListingApiError && err.status === 401) {
+              requireAuthRef.current();
+              return;
+            }
+            setLoadError((err as Error).message || "Couldn't load this conversation.");
+          }
+        } while (readAgain.current && mounted.current);
+      } finally {
+        reading.current = false;
+        if (mounted.current) setRefreshing(false);
+      }
+    },
+    [historyPath, me, readStatusPath],
+  );
+
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    void read();
+    const t = setInterval(() => {
+      if (document.visibilityState === "visible") void read();
+    }, POLL_MS);
+    const onVisible = () => {
+      if (document.visibilityState === "visible" && Date.now() - lastRead.current > 5_000) void read();
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      clearInterval(t);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
+  }, [read]);
+
+  // Refresh presence periodically (same 30s cadence as the Flutter chat header).
+  useEffect(() => {
+    if (!sellerId) return;
+    let cancelled = false;
+    const fetchPresence = async () => {
+      if (document.visibilityState !== "visible") return;
+      try {
+        const p = await listingFetch<{ is_online?: boolean; last_seen_label?: string | null }>(
+          `auth/user/${encodeURIComponent(sellerId)}/presence`,
+        );
+        if (!cancelled && p && typeof p === "object") {
+          setOnline(p.is_online === true);
+          if (p.last_seen_label) setLastSeenLabel(p.last_seen_label);
+        }
+      } catch {
+        // Presence is supplementary: keep the last known label on failure.
+      }
+    };
+    const t = setInterval(() => void fetchPresence(), PRESENCE_MS);
+    return () => {
+      cancelled = true;
+      clearInterval(t);
+    };
+  }, [sellerId]);
+
+  useEffect(() => {
+    writeDraft(draftAt, text);
+  }, [draftAt, text]);
+
+  useEffect(() => {
+    const el = historyRef.current;
+    const onScroll = () => {
+      nearLatest.current = isNearLatest();
+      if (nearLatest.current) setUnseen(false);
+    };
+    el?.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      el?.removeEventListener("scroll", onScroll);
+    };
+  }, [isNearLatest]);
+
+  useEffect(() => {
+    const viewport = window.visualViewport;
+    if (!viewport) return;
+    const onResize = () => {
+      if (typing.current && nearLatest.current) scrollToLatest("auto");
+    };
+    viewport.addEventListener("resize", onResize);
+    return () => viewport.removeEventListener("resize", onResize);
+  }, [scrollToLatest]);
+
+  const shown = useMemo(() => shownMessages(messages, pending, me), [messages, pending, me]);
+  const last = shown.at(-1);
+  const lastKey = last ? keyOf(last, shown.length - 1) : null;
+
+  // Bounded read watermark: only the newest of the other side's messages on screen.
+  const newestTheirs = useMemo(() => {
+    for (let i = (messages?.length ?? 0) - 1; i >= 0; i--) {
+      const m = messages![i]!;
+      if (m.role === them && m.id) return m.id;
+    }
+    return null;
+  }, [messages, them]);
+
+  const marked = useRef<string | null>(null);
+  const markTarget = useRef<string | null>(null);
+  const marking = useRef(false);
+  useEffect(() => {
+    if (!newestTheirs) return;
+    markTarget.current = newestTheirs;
+    const mark = async () => {
+      while (
+        document.visibilityState === "visible" &&
+        !marking.current &&
+        markTarget.current &&
+        marked.current !== markTarget.current
+      ) {
+        marking.current = true;
+        const upTo = markTarget.current;
+        try {
+          await listingFetch(`negotiate/${encodeURIComponent(listingId)}/mark-read`, {
+            method: "POST",
+            body: { up_to_message_id: upTo, ...(activeBuyerId ? { buyer_id: activeBuyerId } : {}) },
+          });
+          marked.current = upTo;
+        } catch (err) {
+          marking.current = false;
+          if (err instanceof ListingApiError && err.status === 401) requireAuthRef.current();
+          return;
+        }
+        marking.current = false;
+      }
+    };
+    void mark();
+    const onVisible = () => void mark();
+    document.addEventListener("visibilitychange", onVisible);
+    return () => document.removeEventListener("visibilitychange", onVisible);
+  }, [activeBuyerId, listingId, newestTheirs]);
+
+  useEffect(() => {
+    if (!lastKey || lastKey === latestKey.current) return;
+    const first = latestKey.current === null;
+    latestKey.current = lastKey;
+    const behavior = follow.current;
+    follow.current = null;
+    if (behavior || nearLatest.current) {
+      scrollToLatest(behavior ?? (first ? "auto" : smoothly()));
+      return;
+    }
+    const t = setTimeout(() => setUnseen(true), 0);
+    return () => clearTimeout(t);
+  }, [lastKey, scrollToLatest]);
+
+  const deliver = useCallback(
+    async (id: string, content: string) => {
+      sending.current = true;
+      setPending((list) => list.map((p) => (p.id === id ? { ...p, status: "sending", error: undefined } : p)));
+      try {
+        let reply: unknown;
+        if (storeId) {
+          reply = await listingFetch<unknown>(`stores/${encodeURIComponent(storeId)}/enquiries`, {
+            method: "POST",
+            timeoutMs: 30_000,
+            body: { content, listing_id: listingId, client_msg_id: id },
+          });
+        } else {
+          reply = await listingFetch<unknown>("negotiate/direct-message", {
+            method: "POST",
+            timeoutMs: 30_000,
+            body: {
+              listing_id: listingId,
+              sender_role: me,
+              sender_id: user.id,
+              content,
+              client_msg_id: id,
+              ...(activeBuyerId ? { buyer_id: activeBuyerId } : {}),
+            },
+          });
+        }
+        sending.current = false;
+        if (!mounted.current) return;
+        const serverMsg =
+          reply && typeof reply === "object" && "message" in reply
+            ? ((reply as { message?: { id?: unknown } }).message ?? null)
+            : null;
+        const serverId = serverMsg && typeof serverMsg.id === "string" ? serverMsg.id : null;
+        setPending((list) => list.map((p) => (p.id === id ? { ...p, status: "sent", serverId } : p)));
+        await read();
+      } catch (err) {
+        sending.current = false;
+        if (!mounted.current) return;
+        if (err instanceof ListingApiError && err.status === 401) {
+          setPending((list) => list.filter((p) => p.id !== id));
+          setText((t) => (t.trim() ? t : content));
+          requireAuthRef.current();
+          return;
+        }
+        const status = err instanceof ListingApiError ? err.status : 0;
+        const code = err instanceof ListingApiError ? err.code : undefined;
+        const failure = sendFailure(status, { code, message: (err as Error).message });
+        setPending((list) =>
+          list.map((p) =>
+            p.id === id ? { ...p, status: "failed", error: failure.message, retryable: failure.retryable } : p,
+          ),
+        );
+      }
+    },
+    [activeBuyerId, listingId, me, read, storeId, user.id],
+  );
+
+  const busy = pending.some((p) => p.status === "sending");
+
+  const failures = pending.filter((p) => p.status === "failed").length;
+  useEffect(() => {
+    if (failures && nearLatest.current) scrollToLatest(smoothly());
+  }, [failures, scrollToLatest]);
+
+  const submit = useCallback(() => {
+    const content = text.trim();
+    if (sending.current || content.length < MIN_MESSAGE_LENGTH) return;
+    const id = nextId.current;
+    nextId.current = newClientMsgId();
+    setPending((list) => [...list, { id, content, status: "sending", at: new Date().toISOString() }]);
+    setText("");
+    follow.current = smoothly();
+    void deliver(id, content);
+  }, [deliver, text]);
+
+  const retry = useCallback(
+    (id: string) => {
+      const p = pending.find((x) => x.id === id);
+      if (!p || sending.current) return;
+      follow.current = smoothly();
+      void deliver(id, p.content);
+    },
+    [deliver, pending],
+  );
+
+  const edit = useCallback((id: string) => {
+    const p = pending.find((x) => x.id === id);
+    if (!p) return;
+    setPending((list) => list.filter((x) => x.id !== id));
+    setText((t) => (t.trim() ? `${t.trimEnd()}\n${p.content}` : p.content));
+    inputRef.current?.focus();
+  }, [pending]);
+
+  const replyLabel = replyTimeLabel(responseMinutes);
+  const presenceText = online ? "Online now" : lastSeenLabel || replyLabel || (product ? "Seller on BROKA" : "On BROKA");
+  const profileHref = sellerId ? `/users/${encodeURIComponent(sellerId)}` : null;
+
+  const headingText = product ? otherName : `Message ${otherName}`;
+
+  return (
+    <section className="msg-thread" data-testid="messaging-thread" aria-label={`Conversation with ${otherName}`}>
+      {asPageHeading ? (
+        <h1 id={titleId} className="ld-sr-only">
+          {product ? `Chat with ${otherName} about ${product.name}` : `Conversation with ${otherName}`}
+        </h1>
+      ) : (
+        <h2 id={titleId} className="ld-sr-only">
+          {product ? `Chat with ${otherName} about ${product.name}` : `Conversation with ${otherName}`}
+        </h2>
+      )}
+
+      <div className="msg-chat-top">
+        <header className="msg-chat-head">
+          {onClose ? (
+            <button
+              type="button"
+              className="msg-icon-btn msg-back-btn"
+              onClick={onClose}
+              aria-label="Close chat"
+              data-testid="chat-close"
+            >
+              <ArrowLeft size={19} aria-hidden="true" />
+            </button>
+          ) : (
+            <Link href={backHref ?? "/browse"} className="msg-icon-btn msg-back-btn" aria-label="Back to listing" data-testid="chat-back">
+              <ArrowLeft size={19} aria-hidden="true" />
+            </Link>
+          )}
+
+          {profileHref ? (
+            <Link href={profileHref} className="msg-identity" data-testid="chat-seller-link">
+              <AvatarCircle name={otherName} image={otherAvatar} size={38} />
+              <span className="msg-identity-text">
+                <strong>
+                  {headingText}
+                  {verified && <BadgeCheck size={14} aria-label="Verified seller" className="msg-verified" />}
+                </strong>
+                <small className={online ? "msg-online" : undefined}>
+                  {online && <span className="msg-online-dot" aria-hidden="true" />}
+                  {presenceText}
+                </small>
+              </span>
+            </Link>
+          ) : (
+            <div className="msg-identity">
+              <AvatarCircle name={otherName} image={otherAvatar} size={38} />
+              <span className="msg-identity-text">
+                <strong>{headingText}</strong>
+                <small>{presenceText}</small>
+              </span>
+            </div>
+          )}
+
+          <div className="msg-head-actions">
+            {fullPageHref && onClose && (
+              <Link
+                href={fullPageHref}
+                className="msg-icon-btn msg-head-link"
+                aria-label="Open chat in full page"
+                title="Open in full page"
+              >
+                <Expand size={16} aria-hidden="true" />
+              </Link>
+            )}
+            <button
+              type="button"
+              className="msg-icon-btn msg-head-link"
+              onClick={() => void read(true)}
+              aria-label="Refresh conversation"
+              title="Refresh conversation"
+              data-testid="chat-refresh"
+            >
+              <RefreshCw size={16} aria-hidden="true" className={refreshing ? "msg-spin" : undefined} />
+            </button>
+            {onClose && (
+              <button
+                type="button"
+                className="msg-icon-btn msg-head-link"
+                onClick={onClose}
+                aria-label="Close"
+                data-testid="chat-close-x"
+              >
+                <X size={18} aria-hidden="true" />
+              </button>
+            )}
+          </div>
+        </header>
+
+        {product && (
+          <Link href={product.href} className="msg-product-context" data-testid="chat-product">
+            <span className="msg-product-thumb" aria-hidden="true">
+              {product.image ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={product.image} alt="" loading="lazy" decoding="async" />
+              ) : (
+                product.emoji
+              )}
+            </span>
+            <span className="msg-product-text">
+              <small>About this product</small>
+              <strong>{product.name}</strong>
+              {product.priceLabel && <span>{product.priceLabel}</span>}
+            </span>
+            <span className="msg-product-go">
+              View <ChevronRight size={15} aria-hidden="true" />
+            </span>
+          </Link>
+        )}
+      </div>
+
+      <div
+        ref={historyRef}
+        className="msg-history"
+        role="log"
+        aria-label={`Messages with ${otherName}`}
+        aria-busy={messages === null}
+        data-testid="negotiation-messages"
+      >
+        {messages === null && !loadError && <HistoryPlaceholder />}
+        {messages === null && loadError && (
+          <div className="msg-load-error" role="alert">
+            <p>{loadError}</p>
+            <button type="button" className="ld-outline-btn ld-btn-sm" onClick={() => void read(true)} data-testid="chat-load-retry">
+              Try again
+            </button>
+          </div>
+        )}
+        {messages !== null && shown.length === 0 && (
+          <div className="msg-empty">
+            <span className="msg-empty-icon" aria-hidden="true">
+              <MessageSquare size={26} />
+            </span>
+            <p className="msg-empty-title">
+              {product ? `Ask ${otherName} about ${product.name}` : `Start a conversation with ${otherName}`}
+            </p>
+            <p className="msg-empty-text">
+              No messages yet. Ask about stock, delivery or your offer - {otherName} replies here and in the BROKA app.
+            </p>
+            <div className="msg-starters" role="group" aria-label="Start with">
+              {STARTERS[product ? "product" : "general"].map((s) => (
+                <button
+                  key={s}
+                  type="button"
+                  onClick={() => {
+                    setText(s);
+                    inputRef.current?.focus();
+                  }}
+                  data-testid="chat-starter"
+                >
+                  {s}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+        {shown.length > 0 && (
+          <MessageHistory
+            messages={shown}
+            otherName={otherName}
+            otherAvatar={otherAvatar}
+            onRetry={retry}
+            onEdit={edit}
+            me={me}
+            counterpartLastRead={counterpartLastRead}
+          />
+        )}
+        {messages !== null && loadError && (
+          <p className="msg-refresh-note" role="status">
+            Couldn&apos;t check for new messages just now - trying again shortly.
+          </p>
+        )}
+        {shown.some((m) => m.role === me) && (
+          <p className="msg-reply-expectation" role="status" data-testid="reply-expectation">
+            <Clock size={14} aria-hidden="true" />
+            <span>
+              {responseMinutes && responseMinutes > 0
+                ? responseMinutes < 60
+                  ? `${otherName} usually replies within ${Math.round(responseMinutes)} min. We'll text you when they reply.`
+                  : `${otherName} usually replies within ~${Math.round(responseMinutes / 60)}h. We'll text you when they reply.`
+                : `We'll text you when ${otherName} replies. The conversation also stays in your BROKA app.`}
+            </span>
+          </p>
+        )}
+      </div>
+
+      <div className="msg-composer-dock">
+        {unseen && (
+          <button
+            type="button"
+            className="msg-unseen"
+            onClick={() => {
+              scrollToLatest(smoothly());
+              setUnseen(false);
+            }}
+            data-testid="chat-new-messages"
+          >
+            New messages
+          </button>
+        )}
+        <MessageComposer
+          value={text}
+          onChange={setText}
+          onSend={submit}
+          sending={busy}
+          recipientName={otherName}
+          inputRef={inputRef}
+          onFocusChange={(focused) => {
+            typing.current = focused;
+          }}
+        />
+      </div>
+    </section>
+  );
+}
+
+function HistoryPlaceholder() {
+  return (
+    <div className="msg-placeholder" data-testid="chat-history-loading">
+      <span className="ld-sr-only">Loading the conversation…</span>
+      <span className="msg-skel msg-skel-theirs" />
+      <span className="msg-skel msg-skel-mine" />
+      <span className="msg-skel msg-skel-theirs" />
+    </div>
+  );
+}
