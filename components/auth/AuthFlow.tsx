@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
@@ -537,18 +536,6 @@ export function AuthFlow({
 
   return (
     <div ref={cardTopRef} className="auth-card" data-mode={view === "reset" ? "reset" : isLogin ? "login" : "register"}>
-      <div className="auth-card-glow" aria-hidden="true" />
-
-      {/* Logo — same lockup as auth_screen.dart */}
-      <div className="auth-logo-row">
-        <span className="auth-logo-mark">
-          <Image src="/assets/broka-mark.png" alt="" width={44} height={44} priority />
-        </span>
-        <span className="auth-logo-copy">
-          <span className="auth-logo-word">BROKA</span>
-          <span className="auth-logo-tag">INTELLIGENT COMMERCE</span>
-        </span>
-      </div>
 
       {view === "reset" ? (
         <PasswordResetFlow

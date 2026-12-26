@@ -6,7 +6,7 @@
  * Roadmap under Product and Vision under Company. The same page could be
  * reached by two labels, and two labels pointed at the same page.
  *
- * Now there is one grouping — Marketplace, Product, Company, Get started —
+ * Now there is one shared taxonomy for navigation — Marketplace, Open a store,
  * and the header, the mobile menu and the footer all read from it. A page is
  * added or moved in exactly one place.
  */
@@ -25,16 +25,17 @@ export interface NavGroup {
   children?: NavLink[];
 }
 
-/** The header's primary navigation. Four entries, no page listed twice. */
+/** The header's primary navigation: browsing, opening your own store, Zeno, selling and company info. */
 export const navLinks: NavGroup[] = [
   {
     label: "Marketplace",
     href: "/browse",
     children: [
       { label: "Browse all products", href: "/browse", description: "Every listing on BROKA, by category" },
-      { label: "Online stores", href: "/stores", description: "Seller storefronts and what they sell" },
+      { label: "Online stores", href: "/stores", description: "Explore storefronts opened by BROKA sellers" },
     ],
   },
+  { label: "Open a store", href: "/store-entry" },
   { label: "Zeno", href: "/zeno" },
   { label: "Sell", href: "/sell" },
   {
@@ -54,10 +55,9 @@ export const navLinks: NavGroup[] = [
 
 /** Pages that belong in the footer and the mobile menu but not the top bar. */
 export const navUtility: NavLink[] = [
-  { label: "Sign in / Account", href: "/account" },
-  { label: "Get the app", href: "/download" },
   { label: "FAQ", href: "/faq" },
   { label: "Contact", href: "/contact" },
+  { label: "Get the app", href: "/download" },
 ];
 
 /**
@@ -71,6 +71,8 @@ export const footerNav: { title: string; links: NavLink[] }[] = [
     links: [
       { label: "Browse all products", href: "/browse" },
       { label: "Online stores", href: "/stores" },
+      { label: "Open your online store", href: "/store-entry" },
+      { label: "Create a listing", href: "/sell/listing" },
     ],
   },
   {
@@ -95,9 +97,11 @@ export const footerNav: { title: string; links: NavLink[] }[] = [
   {
     title: "Get started",
     links: [
-      { label: "Account & sign in", href: "/account" },
-      { label: "Get the app", href: "/download" },
+      { label: "Create an account", href: "/account?mode=register" },
+      { label: "Sign in", href: "/account?mode=login" },
+      { label: "Open an online store", href: "/store-entry" },
       { label: "Sell on BROKA", href: "/sell" },
+      { label: "Get the app", href: "/download" },
       { label: "Contact us", href: "/contact" },
     ],
   },

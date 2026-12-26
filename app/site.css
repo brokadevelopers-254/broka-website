@@ -28,8 +28,8 @@
 }
 .netbg-video, .netbg-poster img { object-fit: cover; object-position: center; }
 .netbg-video { z-index: 0; opacity: 0.94; }
-.netbg-particles { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; display: block; pointer-events: none; opacity: 0.72; }
-.netbg-poster { z-index: 2; display: block; }
+.netbg-particles { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; display: block; pointer-events: none; opacity: 0.88; }
+.netbg-poster { z-index: 0; display: block; }
 
 /* Everything that is not background sits above the fixed network layer. */
 main, .ftr { position: relative; z-index: 1; }

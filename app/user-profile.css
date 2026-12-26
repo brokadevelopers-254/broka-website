@@ -31,7 +31,9 @@
   align-items: center;
   gap: 10px;
   padding: 10px 16px;
-  background: rgba(3, 4, 10, 0.92);
+  background: rgba(8, 11, 24, 0.76);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid rgba(30, 45, 71, 0.7);

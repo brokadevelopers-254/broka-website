@@ -105,7 +105,7 @@ body { background-color: #05060d; }
 /* Keep the same animated BROKA field; tune its contrast so it supports copy. */
 .netbg { background: #030518; }
 .netbg-video { opacity: .64; }
-.netbg-particles { opacity: .64; }
+.netbg-particles { opacity: .88; }
 /* A dark veil over the whole field. The network video has pale violet mist in
    its middle; this deepens everything a little (stars and nodes included) and
    the area behind the headline most. */

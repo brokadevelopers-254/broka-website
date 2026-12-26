@@ -16,6 +16,7 @@ import "./store-setup.css";
 import "./listing-detail.css";
 import "./messaging.css";
 import "./user-profile.css";
+import "./web-first.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";

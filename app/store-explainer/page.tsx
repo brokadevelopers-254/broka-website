@@ -10,8 +10,8 @@ export const metadata: Metadata = pageMetadata({
 
 export default function StoreExplainerPage() {
   return (
-    <main className="ss-page" aria-label="Your online store">
+    <div className="ss-page">
       <StoreExplainer />
-    </main>
+    </div>
   );
 }

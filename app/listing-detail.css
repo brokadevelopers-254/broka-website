@@ -17,9 +17,10 @@
   --ld-text: #E3D9F7;
   --ld-mid: #8A9BBF;
   --ld-border: #1E2D47;
-  background: #03040A;
+  background: transparent;
   color: var(--ld-text);
   min-height: 100vh;
+  padding-top: 76px;
   position: relative;
   overflow-x: clip;
   font-family: var(--font-inter, system-ui, -apple-system, sans-serif);
@@ -28,6 +29,7 @@
 .ld-screen { position: relative; isolation: isolate; min-height: calc(100vh - 84px); }
 
 .ld-constellation {
+  display: none;
   position: fixed;
   inset: 0;
   z-index: -2;
@@ -53,11 +55,11 @@
 /* App header */
 .ld-app-header {
   position: sticky;
-  top: 74px;
+  top: 76px;
   z-index: 40;
-  background: rgba(3, 4, 10, 0.88);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(8, 11, 24, 0.74);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
   border-bottom: 1px solid rgba(30, 45, 71, 0.55);
 }
 .ld-header-inner {
@@ -353,7 +355,7 @@ html:has(.ld-screen) { scroll-behavior: auto; }
 /* Fixed bottom CTA and state bars */
 .ld-cta-bar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 70;
-  background: linear-gradient(180deg, rgba(3, 4, 10, 0) 0%, rgba(3, 4, 10, 0.94) 45%, rgba(3, 4, 10, 0.98) 100%);
+  background: linear-gradient(180deg, rgba(6, 8, 20, 0) 0%, rgba(6, 8, 20, 0.88) 40%, rgba(6, 8, 20, 0.95) 100%);
 }
 .ld-cta-inner {
   max-width: 720px; margin: 0 auto;
@@ -383,7 +385,7 @@ html:has(.ld-screen) { scroll-behavior: auto; }
 
 .ld-bottom-state {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 70;
-  background: #070B16; border-top: 1px solid #1E2D47;
+  background: rgba(8, 11, 24, 0.88); backdrop-filter: blur(16px); border-top: 1px solid rgba(139, 92, 246, 0.28);
   display: flex; align-items: center; gap: 12px;
   padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
 }
@@ -534,4 +536,9 @@ html:has(.ld-screen) { scroll-behavior: auto; }
   .ld-header-inner { gap: 7px; }
   .ld-cta-btn { padding: 14px 16px; font-size: 14px; }
   .ld-detail-key { width: 92px; }
+}
+
+@media (max-width: 700px) {
+  .ld-page { padding-top: 68px; }
+  .ld-app-header { top: 68px; }
 }

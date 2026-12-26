@@ -21,8 +21,8 @@ export default async function StoreSetupPage() {
   if (!initialUser) redirect("/account?next=/store-setup");
 
   return (
-    <main className="ss-page" aria-label="Set up your online store">
+    <div className="ss-page">
       <StoreSetupWizard user={initialUser} />
-    </main>
+    </div>
   );
 }

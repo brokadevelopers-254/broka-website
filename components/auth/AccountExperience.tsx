@@ -28,22 +28,22 @@ const perks = [
   {
     icon: Heart,
     title: "Saved listings that follow you",
-    body: "Keep the items you are comparing close, on the web and in the app.",
+    body: "Keep items you're comparing and the chats about them on one account.",
   },
   {
     icon: MessageCircle,
-    title: "One identity with sellers",
-    body: "Sign in with the same phone number and password you use on BROKA.",
+    title: "Direct buyer-seller chat",
+    body: "Message sellers and buyers right here in your browser.",
   },
   {
     icon: Store,
-    title: "Built for sellers too",
-    body: "Choose to buy or buy and sell from your very first step — Zeno gets to know your name.",
+    title: "Built for opening a store",
+    body: "Open your own storefront link and manage it on the web — no app required.",
   },
   {
     icon: Fingerprint,
     title: "Verified, human trust",
-    body: "Phone verification and a real selfie show traders they're dealing with a real person.",
+    body: "Phone verification and a real selfie show traders you're a real person.",
   },
 ];
 
@@ -58,6 +58,12 @@ export function AccountExperience({
   const [user, setUser] = useState<SessionUser | null>(initialUser);
   const [flowMode, setFlowMode] = useState<"login" | "register">(initialMode);
   const [justRegistered, setJustRegistered] = useState(false);
+
+  // Keep the card tab in sync when a link such as /account?mode=register is
+  // followed while already on /account (client-side navigation reuses state).
+  useEffect(() => {
+    setFlowMode(initialMode);
+  }, [initialMode]);
 
   // Sync session on mount so a refreshed access token / cookie state is settled.
   useEffect(() => {
@@ -89,15 +95,9 @@ export function AccountExperience({
   return (
     <section
       className={`account-auth-section${user ? " signed-in" : ""}`}
-      aria-labelledby={user ? "account-page-title" : "account-page-title"}
+      aria-labelledby="account-page-title"
       data-testid="account-page"
     >
-      <div className="account-auth-ambient" aria-hidden="true">
-        <span className="account-orb account-orb-a" />
-        <span className="account-orb account-orb-b" />
-        <span className="account-grid-floor" />
-      </div>
-
       <div className="wrap account-auth-wrap">
         {user ? (
           <motion.div
@@ -125,22 +125,39 @@ export function AccountExperience({
           </motion.div>
         ) : (
           <div className="account-auth-grid">
+            {/* The form comes first in the DOM: on phones and tablets it sits
+                immediately under the page heading, above the fold. */}
+            <div className="auth-card-col">
+              <div className="account-form-intro">
+                <span className="account-form-kicker">BROKA ACCOUNT</span>
+                <h1 id="account-page-title" className="account-form-title">
+                  Sign in or create your account
+                </h1>
+                {nextPath ? (
+                  <p className="account-form-next">
+                    You&apos;re almost there — we&apos;ll take you straight back to what you were doing once you&apos;re signed in.
+                  </p>
+                ) : null}
+              </div>
+              <AuthFlow
+                key={flowMode}
+                initialMode={flowMode}
+                initialPhoneE164={initialPhone}
+                onAuthenticated={handleAuthenticated}
+              />
+            </div>
+
             <div className="auth-showcase">
               <div className="auth-showcase-badge">
                 <Sparkles size={14} aria-hidden="true" />
-                <span>BROKA IDENTITY · ONE ACCOUNT</span>
+                <span>ONE BROKA ACCOUNT · WEB &amp; APP</span>
               </div>
-              <h1 id="account-page-title" className="auth-showcase-headline">
-                {nextPath?.includes("sell")
-                  ? "Sign in to put what you sell in front of Kenya."
-                  : "Commerce that remembers what matters."}
-              </h1>
+              <h2 className="auth-showcase-headline">
+                Commerce that remembers what matters.
+              </h2>
               <p className="auth-showcase-sub">
-                {initialMode === "login" && nextPath
-                  ? "Sign in and we'll take you straight back to where you were headed."
-                  : flowMode === "register"
-                    ? "Create your BROKA account with the same phone number you use on the app — verify your number, pick a selfie and you're in."
-                    : "Sign in to keep your saved listings, seller conversations and selling activity together — with the same account you use in the BROKA app."}
+                Create an account right here in your browser. Your phone number works for both the
+                BROKA website and the Android app — no separate registration needed.
               </p>
 
               <ul className="auth-perk-list">
@@ -150,7 +167,7 @@ export function AccountExperience({
                       <Icon size={20} />
                     </span>
                     <div>
-                      <h2>{title}</h2>
+                      <h3>{title}</h3>
                       <p>{body}</p>
                     </div>
                   </li>
@@ -162,27 +179,10 @@ export function AccountExperience({
                 <div>
                   <p className="auth-trust-title">Protected session</p>
                   <p className="auth-trust-body">
-                    <Lock size={12} aria-hidden="true" /> Tokens stay in secure httpOnly cookies. The browser never sees them.
+                    <Lock size={12} aria-hidden="true" /> Your session is encrypted and kept secure on this device.
                   </p>
                 </div>
               </div>
-
-              <div className="auth-orbit-deco" aria-hidden="true">
-                <span className="auth-orbit-ring r1" />
-                <span className="auth-orbit-ring r2" />
-                <span className="auth-orbit-ring r3" />
-                <span className="auth-orbit-core">
-                  <span>B</span>
-                </span>
-              </div>
-            </div>
-
-            <div className="auth-card-col">
-              <AuthFlow
-                initialMode={flowMode}
-                initialPhoneE164={initialPhone}
-                onAuthenticated={handleAuthenticated}
-              />
             </div>
           </div>
         )}

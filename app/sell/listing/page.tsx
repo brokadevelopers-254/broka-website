@@ -51,8 +51,8 @@ export default async function CreateListingPage({
   const presetStoreId = typeof params.store === "string" && params.store.trim() ? params.store.trim() : null;
 
   return (
-    <main className="sl-page" aria-label="Create a listing">
+    <div className="sl-page">
       <SellWizard user={initialUser} presetStoreId={presetStoreId} />
-    </main>
+    </div>
   );
 }

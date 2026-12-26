@@ -11,7 +11,8 @@
     "test:auth": "playwright test -c playwright.auth.config.ts",
     "test:sell": "playwright test -c playwright.sell.config.ts",
     "test:store": "playwright test -c playwright.store.config.ts",
-    "test:listing": "playwright test -c playwright.listing.config.ts"
+    "test:listing": "playwright test -c playwright.listing.config.ts",
+    "test:polish": "playwright test -c playwright.polish.config.ts"
   },
   "dependencies": {
     "clsx": "^2.1.1",

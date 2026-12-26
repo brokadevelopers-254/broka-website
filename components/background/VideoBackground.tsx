@@ -19,7 +19,7 @@ type Particle = {
  * Responsive BROKA background animation.
  * Desktop and mobile use separate generated loops so particle density can adapt
  * instead of relying on a cropped desktop video on narrow screens. The canvas
- * adds a very restrained pointer-reactive layer above the video.
+ * adds a glowing particle and constellation layer above the poster or video.
  */
 export function VideoBackground() {
   const reduced = usePrefersReducedMotion();
@@ -52,7 +52,7 @@ export function VideoBackground() {
       canvas.height = Math.round(height * dpr);
       context.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const count = Math.round(Math.min(105, Math.max(34, (width * height) / 18500)));
+      const count = Math.round(Math.min(120, Math.max(46, (width * height) / 15000)));
       particles.length = 0;
       for (let i = 0; i < count; i += 1) {
         particles.push({
@@ -60,8 +60,8 @@ export function VideoBackground() {
           y: random(0, height),
           vx: random(-0.08, 0.08),
           vy: random(-0.07, 0.07),
-          radius: random(0.7, 1.8),
-          alpha: random(0.18, 0.55),
+          radius: random(1.0, 2.3),
+          alpha: random(0.3, 0.68),
           hue: Math.random() > 0.62 ? 205 : 260,
           phase: random(0, Math.PI * 2),
         });
@@ -114,18 +114,18 @@ export function VideoBackground() {
         if (particle.y > height + 8) particle.y = -8;
 
         const pulse = 0.82 + Math.sin(seconds * 0.55 + particle.phase) * 0.18;
-        const alpha = Math.min(0.85, particle.alpha * pulse + glow * 0.28);
+        const alpha = Math.min(0.92, particle.alpha * pulse + glow * 0.28);
         const radius = particle.radius + glow * 1.6;
         const hue = particle.hue + (hoverHue - particle.hue) * glow * 0.82;
         const saturation = 88 + glow * 12;
         const lightness = 62 + glow * 12;
-        const gradient = context.createRadialGradient(particle.x, particle.y, 0, particle.x, particle.y, radius * 5.5);
+        const gradient = context.createRadialGradient(particle.x, particle.y, 0, particle.x, particle.y, radius * 6.5);
         gradient.addColorStop(0, `hsla(${hue}, ${saturation}%, ${lightness + 16}%, ${alpha})`);
         gradient.addColorStop(0.28, `hsla(${hue}, ${saturation}%, ${lightness}%, ${alpha * 0.42})`);
         gradient.addColorStop(1, `hsla(${hue}, ${saturation}%, ${lightness - 2}%, 0)`);
         context.fillStyle = gradient;
         context.beginPath();
-        context.arc(particle.x, particle.y, radius * 5.5, 0, Math.PI * 2);
+        context.arc(particle.x, particle.y, radius * 6.5, 0, Math.PI * 2);
         context.fill();
       }
 

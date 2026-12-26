@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Handshake, ShieldCheck, Store } from "lucide-react";
+import { ArrowRight, MessageCircle, Store, Tag } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
 import { pageMetadata } from "@/lib/seo";
 
@@ -11,9 +11,9 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const paths = [
-  { index: "01", icon: Store, title: "Open your storefront", body: "Build a clear presence for your products and let buyers discover your business in one place.", href: "/sell/listing", label: "Create a listing" },
-  { index: "02", icon: Handshake, title: "Answer buyer questions directly", body: "Use clear listing details and seller context to support a useful conversation. Buyers and sellers discuss offers and final terms themselves.", href: "/zeno", label: "See how Zeno helps" },
-  { index: "03", icon: ShieldCheck, title: "Build buyer confidence", body: "Show location, seller history, delivery options and verification signals where they matter most.", href: "/how-it-works", label: "See how trust works" },
+  { index: "01", icon: Store, title: "Open your online store", body: "Your own shop link, logo, photos and catalogue in one place. Set it up right here on the web — no app download needed.", href: "/store-entry", label: "Open your online store" },
+  { index: "02", icon: Tag, title: "Create a listing", body: "Photograph what you sell, add a clear price and location, and publish it to buyers across Kenya.", href: "/sell/listing", label: "Create a listing" },
+  { index: "03", icon: MessageCircle, title: "Answer buyer questions directly", body: "Chat with buyers right here on BROKA. Agree the price, handover and payment directly with each buyer.", href: "/account?next=/browse", label: "Sign in to message buyers" },
 ];
 
 export default function SellPage() {
@@ -21,11 +21,11 @@ export default function SellPage() {
     <>
       <PageHero
         eyebrow="For sellers / BROKA marketplace"
-        headline="Put your context to work."
-        sub="BROKA gives sellers a polished storefront, a wider audience and useful marketplace context. Buyers and sellers handle any sale and payment directly; BROKA does not process or hold funds."
+        headline="Sell more, with a shop of your own."
+        sub="Create your account, open your online store and list your products right here on BROKA. Message buyers directly and agree sales and payments together — BROKA does not process or hold funds."
       >
-        <Link href="/sell/listing" className="btn btn-primary">Create a listing <ArrowRight size={17} /></Link>
-        <Link href="/download" className="btn btn-ghost">Get the app →</Link>
+        <Link href="/store-entry" className="btn btn-primary"><Store size={17} /> Open your online store <ArrowRight size={17} /></Link>
+        <Link href="/sell/listing" className="btn btn-ghost">Create a listing</Link>
       </PageHero>
 
       <section className="sec sell-route-intro" aria-labelledby="sell-route-title">

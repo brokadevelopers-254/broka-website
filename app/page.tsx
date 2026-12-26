@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Download, Search, Store } from "lucide-react";
+import { Search, Store, Tag } from "lucide-react";
 import { HomeHero } from "@/components/home/HomeHero";
 import { HomeMarquee } from "@/components/home/HomeMarquee";
 import { HomeCategories } from "@/components/home/HomeCategories";
@@ -34,8 +34,8 @@ export default function Home() {
       <HomeFinale />
       <nav className="hp-dock" aria-label="Quick actions">
         <Link href="/browse" className="hp-dock-browse"><Search size={17} aria-hidden="true" /> Browse marketplace</Link>
-        <Link href="/sell" className="hp-dock-sell"><Store size={16} aria-hidden="true" /> Sell</Link>
-        <Link href="/download" className="hp-dock-app" aria-label="Get the BROKA app"><Download size={18} aria-hidden="true" /></Link>
+        <Link href="/store-entry" className="hp-dock-store"><Store size={16} aria-hidden="true" /> Open store</Link>
+        <Link href="/sell" className="hp-dock-sell"><Tag size={16} aria-hidden="true" /> Sell</Link>
       </nav>
     </>
   );

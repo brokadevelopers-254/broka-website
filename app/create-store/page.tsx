@@ -21,8 +21,8 @@ export default async function CreateStoreAliasPage() {
   if (!initialUser) redirect("/account?next=/create-store");
 
   return (
-    <main className="ss-page" aria-label="Set up your online store">
+    <div className="ss-page">
       <StoreSetupWizard user={initialUser} />
-    </main>
+    </div>
   );
 }

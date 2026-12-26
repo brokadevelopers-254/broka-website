@@ -15,7 +15,7 @@
   isolation: isolate;
   width: min(100%, 1040px);
   margin: 0 auto;
-  padding: 22px 28px 72px;
+  padding: 100px 28px 72px;
   color: var(--c-text-1);
 }
 
@@ -34,6 +34,43 @@
     radial-gradient(ellipse 58% 72% at 15% 2%, rgba(124, 92, 255, .17), transparent 72%),
     radial-gradient(ellipse 45% 60% at 92% 35%, rgba(34, 201, 240, .08), transparent 75%);
 }
+
+
+.ownStoreBar {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  padding: 14px 16px;
+  border: 1px solid rgba(168, 149, 255, .28);
+  border-radius: 18px;
+  background: linear-gradient(120deg, rgba(139, 92, 246, .14), rgba(10, 14, 30, .62));
+}
+
+.ownStoreCopy { display: grid; gap: 4px; min-width: 0; }
+.ownStoreTitle { margin: 0; color: #fff; font: 700 15px/1.25 var(--f-display); }
+.ownStoreSub { margin: 0; color: #c2c8e2; font: 400 12.5px/1.4 var(--f-body); }
+
+.ownStoreBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 999px;
+  color: #fff;
+  text-decoration: none;
+  background: linear-gradient(110deg, #9959f4, #3c82ff);
+  box-shadow: 0 8px 22px -10px rgba(124, 92, 255, .8), inset 0 1px 0 rgba(255, 255, 255, .22);
+  font: 700 14px/1 var(--f-body);
+  white-space: nowrap;
+}
+
+.ownStoreBtn:hover { filter: brightness(1.1); }
+.ownStoreBtn:focus-visible { outline: 2px solid #c7bcff; outline-offset: 3px; }
 
 .topLine {
   display: flex;
@@ -534,7 +571,7 @@
 .visitButton:hover { filter: brightness(1.12); transform: translateY(-1px); }
 
 @media (max-width: 720px) {
-  .directory { padding: 17px 18px 54px; }
+  .directory { padding: 82px 18px 54px; }
   .topLine { margin-bottom: 20px; }
   .searchBox { height: 54px; padding: 0 15px; }
   .categoryTile { flex-basis: min(32vw, 168px); padding: 10px 11px; border-radius: 17px; }

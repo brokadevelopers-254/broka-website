@@ -82,7 +82,7 @@ export default async function StoresPage({ searchParams }: { searchParams: Searc
           ? [{ label: "Clear filters", href: "/stores" }]
           : [
               { label: "Browse all products", href: "/browse" },
-              { label: "Get the app", href: "/download" },
+              { label: "Open your online store", href: "/store-entry" },
             ]
       }
     >
