@@ -18,6 +18,13 @@
   pointer-events: none;
   overflow: hidden;
   background: #030518;
+  /* Own compositor layer, painted once: without this, mobile Chrome can
+     leave a tile unpainted (garbage stripes) when the page scrolls over
+     the fixed poster. */
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  contain: strict;
+  isolation: isolate;
 }
 .netbg-video, .netbg-poster, .netbg-poster img {
   position: absolute;

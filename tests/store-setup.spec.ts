@@ -205,6 +205,56 @@ test.describe("online store setup", () => {
     await expect(page.getByTestId("open-store-setup")).toHaveText("Set up my store");
   });
 
+  test("an existing store owner is offered their store, never a second one", async ({ page, context, request }) => {
+    // Image 2 (2026-12-27): a signed-in seller who already runs a shop was
+    // still shown "Open online store" everywhere. Every entry point must
+    // read "My store" and go to /store-manage instead.
+    await resetMock(request, {
+      store: {
+        id: "store-owner-1",
+        name: "Clanix Electronics",
+        slug: "clanix-electronics",
+        url: "https://broka.co.ke/store/clanix-electronics",
+        category: "Electronics",
+        categories: ["Electronics"],
+        listing_count: 12,
+        is_active: true,
+        billing: { active: false, plan_id: null, listings: null, monthly_price: null, paid_until: null, setup_fee_paid: false },
+      },
+    });
+    await signIn(context);
+
+    await page.goto("/", { waitUntil: "networkidle" });
+    const hero = page.getByTestId("hero-store-cta");
+    await expect(hero).toHaveText(/Open my store/);
+    await expect(hero).toHaveAttribute("href", "/store-manage");
+
+    const dockStore = page.locator(".hp-dock-store");
+    await expect(dockStore).toHaveText(/My store/);
+    await expect(dockStore).toHaveAttribute("href", "/store-manage");
+
+    await page.getByRole("button", { name: "Open menu" }).click();
+    const drawerStore = page.locator("#mobile-nav .mobile-nav-store");
+    await expect(drawerStore).toContainText("My store");
+    await expect(drawerStore).toHaveAttribute("href", "/store-manage");
+
+    // The home page hides the footer CTA (its own hero carries it); /browse shows it.
+    await page.goto("/browse", { waitUntil: "networkidle" });
+    const footerLink = page.locator(".ftr-cta-actions").getByRole("link", { name: "Open my store" });
+    await expect(footerLink).toHaveAttribute("href", "/store-manage");
+    await expect(page.locator(".ftr-cta-title")).toHaveText("Post a listing. Grow your online store.");
+
+    await page.goto("/account");
+    const tile = page.getByTestId("account-open-my-store");
+    await expect(tile).toContainText("Manage my store");
+    await expect(tile).toHaveAttribute("href", "/store-manage");
+
+    await page.goto("/stores", { waitUntil: "networkidle" });
+    const directoryCta = page.getByTestId("directory-store-cta");
+    await expect(directoryCta).toHaveText(/Manage my store/);
+    await expect(directoryCta).toHaveAttribute("href", "/store-manage");
+  });
+
   test("needsBusiness gate and 5-step business setup with validations and prefill", async ({ page, context, request }) => {
     await resetMock(request, {
       storeOffer: null,

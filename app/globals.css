@@ -117,12 +117,14 @@ body {
   background-image:
     radial-gradient(ellipse 70% 50% at 10% 0%, rgba(110, 70, 255, 0.12), transparent 70%),
     radial-gradient(ellipse 60% 50% at 95% 90%, rgba(40, 90, 255, 0.10), transparent 70%);
-  background-attachment: fixed;
   color: var(--c-text-1);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   line-height: 1.6;
-  overflow-x: hidden;
+  /* clip, not hidden: hidden makes body a scroll container, which breaks
+     position: fixed/sticky compositing on mobile Chrome (the fixed
+     background layer could leave unpainted bands while scrolling). */
+  overflow-x: clip;
 }
 h1,h2,h3,h4,h5,h6 { font-family: var(--f-display); line-height: 1.1; letter-spacing: -0.025em; }
 button,input,textarea,select { font: inherit; color: inherit; }

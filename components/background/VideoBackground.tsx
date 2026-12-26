@@ -79,6 +79,12 @@ export function VideoBackground() {
       pointer.active = false;
     };
 
+    // Only the home page animates the constellation: it sits over the video
+    // there. Secondary routes draw the same constellation ONCE over the
+    // still poster - no per-frame repaint under scroll on long pages, which
+    // is what left Android Chrome compositor tiles showing stale/garbled
+    // bands (image 1, account page).
+    const animate = isHome;
     const draw = (now: number) => {
       const delta = Math.min(32, now - last);
       last = now;
@@ -148,22 +154,31 @@ export function VideoBackground() {
         }
       }
 
-      frame = requestAnimationFrame(draw);
+      if (animate) frame = requestAnimationFrame(draw);
+    };
+
+    const onResize = () => {
+      resize();
+      if (!animate) draw(performance.now());
     };
 
     resize();
-    window.addEventListener("resize", resize);
-    window.addEventListener("pointermove", onPointerMove, { passive: true });
-    window.addEventListener("pointerleave", onPointerLeave, { passive: true });
-    frame = requestAnimationFrame(draw);
+    window.addEventListener("resize", onResize);
+    if (animate) {
+      window.addEventListener("pointermove", onPointerMove, { passive: true });
+      window.addEventListener("pointerleave", onPointerLeave, { passive: true });
+      frame = requestAnimationFrame(draw);
+    } else {
+      draw(performance.now());
+    }
 
     return () => {
       cancelAnimationFrame(frame);
-      window.removeEventListener("resize", resize);
+      window.removeEventListener("resize", onResize);
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerleave", onPointerLeave);
     };
-  }, [reduced]);
+  }, [isHome, reduced]);
 
   return (
     <div className="netbg" aria-hidden="true">
@@ -186,7 +201,7 @@ export function VideoBackground() {
           <img src="/broka-bg-mobile-poster.webp" alt="" />
         </picture>
       )}
-      <canvas ref={canvasRef} className="netbg-particles" />
+      {!reduced ? <canvas ref={canvasRef} className="netbg-particles" /> : null}
     </div>
   );
 }

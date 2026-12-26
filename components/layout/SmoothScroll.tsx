@@ -13,6 +13,10 @@ export function SmoothScroll() {
 
   useEffect(() => {
     if (reduced) return;
+    // Touch scrolling is already native momentum; hijacking it costs a rAF
+    // loop on every phone and buys nothing. Only fine-pointer desktops get
+    // the smoothed wheel.
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
 
     let frame = 0;
     let destroy: (() => void) | null = null;

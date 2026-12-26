@@ -254,24 +254,31 @@ export const signedOutCookies: CookieChange[] = [
   { name: REFRESH_COOKIE, value: null },
 ];
 
-async function refreshSession(
-  req: Request,
-  refreshToken: string,
-): Promise<{ accessToken: string; cookies: CookieChange[] } | null> {
+type RefreshResult =
+  | { ok: true; accessToken: string; cookies: CookieChange[] }
+  | { ok: false; definitive: boolean };
+
+async function refreshSession(req: Request, refreshToken: string): Promise<RefreshResult> {
   try {
     const r = await send(req, "/auth/token/refresh", {
       method: "POST",
       body: { refresh_token: refreshToken },
     });
-    if (r.status !== 200) return null;
+    // Only a rejected refresh credential (401/403) ends the session. A 5xx
+    // or rate limit is the API having a bad moment: keep the cookies so the
+    // next request can try again instead of signing the visitor out.
+    if (r.status !== 200) {
+      return { ok: false, definitive: r.status === 401 || r.status === 403 };
+    }
     const d = (r.data ?? {}) as { access_token?: string; refresh_token?: string };
-    if (!d.access_token) return null;
+    if (!d.access_token) return { ok: false, definitive: false };
     return {
+      ok: true,
       accessToken: d.access_token,
       cookies: sessionCookies(d.access_token, d.refresh_token),
     };
   } catch {
-    return null;
+    return { ok: false, definitive: false };
   }
 }
 
@@ -297,11 +304,18 @@ export async function callApi(
     if (auth && !token && refreshToken) {
       const fresh = await refreshSession(req, refreshToken);
       renewed = true;
-      if (!fresh) {
+      if (!fresh.ok) {
+        if (fresh.definitive) {
+          return {
+            status: 401,
+            data: { detail: { code: "SIGNED_OUT", message: "Sign in to continue." } },
+            cookies: signedOutCookies,
+          };
+        }
         return {
-          status: 401,
-          data: { detail: { code: "SIGNED_OUT", message: "Sign in to continue." } },
-          cookies: signedOutCookies,
+          status: 503,
+          data: { detail: { code: "API_UNREACHABLE", message: "Couldn't reach BROKA right now. Check your connection and try again." } },
+          cookies,
         };
       }
       cookies.push(...fresh.cookies);
@@ -324,7 +338,14 @@ export async function callApi(
     });
     if (auth && result.status === 401 && refreshToken && !renewed) {
       const fresh = await refreshSession(req, refreshToken);
-      if (!fresh) return { ...result, cookies: [...cookies, ...signedOutCookies] };
+      if (!fresh.ok) {
+        if (fresh.definitive) return { ...result, cookies: [...cookies, ...signedOutCookies] };
+        return {
+          status: 503,
+          data: { detail: { code: "API_UNREACHABLE", message: "Couldn't reach BROKA right now. Check your connection and try again." } },
+          cookies,
+        };
+      }
       cookies.push(...fresh.cookies);
       result = await send(req, path, {
         method,

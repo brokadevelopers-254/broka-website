@@ -11,9 +11,25 @@ export function ProductCard({ listing: l, headingLevel = 2 }: { listing: Listing
   const place = placeLine(l.location_name, l.location_county);
   const sellerName = l.store_name?.trim() || l.seller_name?.trim() || null;
   const sellerPhoto = resolveLegacy(l.seller_avatar_url) ?? resolveLegacy(l.seller_profile_photo);
-  const sellerRating = l.store_name
-    ? l.store_rating ?? l.seller_standing?.overall_rating ?? l.seller_rating
-    : l.seller_standing?.overall_rating ?? l.seller_rating;
+  // Mirrors the Flutter card (product_card.dart `_overallRating`): the
+  // shop's composite /10 when the listing carries one, else the seller's
+  // composite /10. `seller_rating` is the raw 1-5 review average and must
+  // never be rendered as a /10 score - that made one 5-star review read as
+  // a perfect "5.0/10" beside the same seller's 7.5 store rating.
+  //
+  // The API sends `store_rating` for a personal listing too when its seller
+  // runs one shop, so every card under one seller shows one number instead
+  // of the shop's /10 on one card and the seller's /10 on the next.
+  const storeRating = typeof l.store_rating === "number" && Number.isFinite(l.store_rating)
+    ? l.store_rating
+    : null;
+  const sellerOverall = typeof l.seller_overall_rating === "number" && Number.isFinite(l.seller_overall_rating)
+    ? l.seller_overall_rating
+    : typeof l.seller_standing?.overall_rating === "number" && Number.isFinite(l.seller_standing.overall_rating)
+      ? l.seller_standing.overall_rating
+      : null;
+  const sellerRating = storeRating ?? sellerOverall;
+  const ratingKind = storeRating != null ? "Store" : "Seller";
   const sellerRatingLabel = typeof sellerRating === "number" && Number.isFinite(sellerRating)
     ? `${sellerRating.toFixed(1)}/10`
     : null;
@@ -77,7 +93,7 @@ export function ProductCard({ listing: l, headingLevel = 2 }: { listing: Listing
             </span>
             {sellerName && <span className="lcard-seller-name">{sellerName}</span>}
             {sellerRatingLabel && (
-              <span className="lcard-seller-rating" role="img" aria-label={`Seller rating ${sellerRatingLabel}`}>
+              <span className="lcard-seller-rating" role="img" aria-label={`${ratingKind} rating ${sellerRatingLabel}`} title={`${ratingKind} rating`}>
                 <span aria-hidden="true">★</span>{sellerRatingLabel}
               </span>
             )}

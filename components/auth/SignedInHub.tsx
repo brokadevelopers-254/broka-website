@@ -22,6 +22,7 @@ import {
   Tag,
 } from "lucide-react";
 import { authFetch } from "@/lib/auth/client";
+import { useMyStore } from "@/lib/store-setup/use-my-store";
 import { displayPhone, type SessionUser } from "@/lib/auth/shared";
 
 interface SignedInHubProps {
@@ -39,6 +40,7 @@ export function SignedInHub({
   onSignedOut,
 }: SignedInHubProps) {
   const router = useRouter();
+  const { hasStore } = useMyStore(user);
   const [avatarFailed, setAvatarFailed] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -206,11 +208,21 @@ export function SignedInHub({
           <p>Explore products and deals from sellers across Kenya.</p>
           <span className="preview-link">Explore products <ArrowRight size={14} aria-hidden="true" /></span>
         </Link>
-        <Link href="/store-entry" className="account-hub-tile" data-testid="account-open-my-store">
+        <Link
+          href={hasStore ? "/store-manage" : "/store-entry"}
+          className="account-hub-tile"
+          data-testid="account-open-my-store"
+        >
           <Store size={21} aria-hidden="true" />
           <h3>My Store</h3>
-          <p>Open your own online store, or manage your shop link, photos and details.</p>
-          <span className="preview-link">Open My Store <ArrowRight size={14} aria-hidden="true" /></span>
+          <p>
+            {hasStore
+              ? "Your online store is live. Manage your shop link, products and details."
+              : "Open your own online store, or manage your shop link, photos and details."}
+          </p>
+          <span className="preview-link">
+            {hasStore ? "Manage my store" : "Open My Store"} <ArrowRight size={14} aria-hidden="true" />
+          </span>
         </Link>
         <Link href="/stores" className="account-hub-tile">
           <Heart size={21} aria-hidden="true" />

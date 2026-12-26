@@ -1,5 +1,6 @@
 "use client";
 
+import { notifyStoreChanged } from "@/lib/store-setup/use-my-store";
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -394,6 +395,7 @@ export function MyStoreHub({ user }: { user: SessionUser }) {
                   const count = Number(res.archived_listings || 0);
                   setDeleteOpen(false);
                   setStore(null);
+                  notifyStoreChanged();
                   setToast(count > 0 ? `Store deleted. ${count} product${count === 1 ? "" : "s"} archived.` : "Store deleted.");
                 } catch (err) {
                   setToast(friendlyStoreError(err, "Couldn't delete the store."));

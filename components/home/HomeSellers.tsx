@@ -1,5 +1,8 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { useMyStore } from "@/lib/store-setup/use-my-store";
 import { ArrowUpRight, Camera, Check, Link2, MapPin, MessageCircle, Sparkles } from "lucide-react";
 
 /**
@@ -28,6 +31,7 @@ const POINTS = [
 ];
 
 export function HomeSellers() {
+  const { hasStore } = useMyStore(null);
   return (
     <section className="sec hp-sellers" aria-labelledby="hp-sellers-title">
       <div className="wrap hp-sellers-grid">
@@ -95,8 +99,8 @@ export function HomeSellers() {
             <span>Every store gets its own link: <b>broka.co.ke/store/your-shop</b></span>
           </p>
           <div className="hp-actions">
-            <Link href="/store-entry" className="btn btn-primary btn-sm">
-              Open your online store <ArrowUpRight size={15} aria-hidden="true" className="btn-arrow" />
+            <Link href={hasStore ? "/store-manage" : "/store-entry"} className="btn btn-primary btn-sm">
+              {hasStore ? "Open my store" : "Open your online store"} <ArrowUpRight size={15} aria-hidden="true" className="btn-arrow" />
             </Link>
             <Link href="/sell" className="btn btn-ghost btn-sm">
               Create a listing
