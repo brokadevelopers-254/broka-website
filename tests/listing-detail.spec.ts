@@ -269,10 +269,12 @@ test("seller standing, business identity, phone copy, distance/map preview and m
   await expect(page.getByTestId("product-description")).toContainText("45-hour battery life");
 
   await page.getByRole("button", { name: "View seller Sound Hub Kenya" }).click();
-  await expect(page.getByTestId("seller-profile-sheet")).toBeVisible();
-  await expect(page.getByTestId("seller-profile-sheet")).toContainText("Sound Hub Kenya");
-  await page.keyboard.press("Escape");
-  await expect(page.getByTestId("seller-profile-sheet")).toHaveCount(0);
+  await expect(page).toHaveURL(/\/users\/seller-1$/);
+  await expect(page.getByTestId("user-profile-screen")).toBeVisible();
+  await expect(page.getByTestId("profile-display-name")).toHaveText("Peter");
+  await expect(page.getByTestId("profile-business-name")).toContainText("Sound Hub Kenya");
+  await page.goBack();
+  await expect(page.getByTestId("product-screen")).toBeVisible();
 });
 
 test("Report a problem validates, sanitizes and forwards the payload and shows #reference; ?report=1 auto-opens", async ({ page, request }) => {
@@ -322,7 +324,7 @@ test("Report a problem validates, sanitizes and forwards the payload and shows #
   await expect(page.getByTestId("report-problem-modal")).toBeVisible();
 });
 
-test("Start Negotiation opens a working broker thread (filters non-viaAi messages) and ?chat=1 auto-opens", async ({ page, request }) => {
+test("Start Negotiation opens a direct buyer-seller thread (no Zeno broker) and ?chat=1 auto-opens", async ({ page, request }) => {
   await resetMock(request);
   await signIn(page);
   await page.goto("/listings/listing-1");
@@ -330,17 +332,35 @@ test("Start Negotiation opens a working broker thread (filters non-viaAi message
   await page.getByTestId("product-cta").click();
   const sheet = page.getByTestId("negotiation-sheet");
   await expect(sheet).toBeVisible();
-  await expect(sheet.getByRole("heading", { name: "Start Negotiation" })).toBeVisible();
-  await expect(page.getByTestId("negotiation-messages")).toContainText("Tell me your offer");
-  await expect(page.getByText("HIDDEN_NON_VIA_AI_MESSAGE")).toHaveCount(0);
+  await expect(sheet.getByTestId("messaging-thread")).toBeVisible();
+  const historyLog = page.getByTestId("negotiation-messages");
+  await expect(historyLog).toContainText("Yes, it is available.");
+  await expect(historyLog).toContainText("A photo - open the BROKA app to see it.");
+  await expect(page.getByText("ZENO_BROKER_LINE", { exact: false })).toHaveCount(0);
+  await expect(page.getByText("HIDDEN_VIA_AI_MESSAGE", { exact: false })).toHaveCount(0);
+  await expect(page.getByText("DELETED_MESSAGE_SHOULD_NOT_APPEAR", { exact: false })).toHaveCount(0);
 
-  await page.locator("#ld-neg-input").fill("Can I get it for KES 2,100?");
-  await sheet.getByRole("button", { name: "Send message" }).click();
-  await expect(page.getByTestId("negotiation-messages")).toContainText("Can I get it for KES 2,100?");
-  await expect(page.getByTestId("negotiation-messages")).toContainText("I have passed your offer to Mwangi Peter");
+  // Server-side proxy shapes history: broker/AI rows and media URLs never reach browser JSON.
+  const histRes = await page.request.get("/api/listing/negotiate/listing-1/history");
+  expect(histRes.status()).toBe(200);
+  const histBody = await histRes.text();
+  expect(histBody).not.toContain("ZENO_BROKER_LINE");
+  expect(histBody).not.toContain("HIDDEN_VIA_AI_MESSAGE");
+  expect(histBody).not.toContain("media_url");
+  expect(histBody).not.toContain("private-photo.jpg");
 
-  const sent = (await mockState(request)).requests.filter((r: { path: string }) => r.path === "/negotiate/message");
-  expect(sent).toHaveLength(1);
+  await page.getByTestId("chat-input").fill("Can I get it for KES 2,100?");
+  await sheet.getByTestId("chat-send").click();
+  await expect(historyLog).toContainText("Can I get it for KES 2,100?");
+  // No Zeno reply appears; the message is persisted as a direct message.
+  await expect.poll(async () => {
+    const st = await mockState(request);
+    return st.requests.filter((r: { path: string }) => r.path === "/negotiate/direct-message").length;
+  }).toBe(1);
+
+  const st = await mockState(request);
+  expect(st.requests.filter((r: { path: string }) => r.path === "/negotiate/message")).toHaveLength(0);
+  const sent = st.requests.filter((r: { path: string }) => r.path === "/negotiate/direct-message");
   expect(sent[0].body).toMatchObject({
     listing_id: "listing-1",
     sender_role: "buyer",
@@ -348,6 +368,7 @@ test("Start Negotiation opens a working broker thread (filters non-viaAi message
     content: "Can I get it for KES 2,100?",
   });
   expect(typeof sent[0].body.client_msg_id).toBe("string");
+  expect(st.requests.filter((r: { path: string }) => r.path === "/stores/store-1/enquiries")).toHaveLength(0);
 
   await page.keyboard.press("Escape");
   await expect(sheet).toHaveCount(0);
@@ -373,7 +394,8 @@ test("stock, land in-place terms, fixed-price Contact Seller and live auction va
   await expect(page.getByTestId("deal-term-delivery")).toContainText("Pickup only");
   await expect(page.getByTestId("product-cta")).toHaveText("Contact Seller");
   await page.getByTestId("product-cta").click();
-  await expect(page.getByTestId("negotiation-sheet").getByRole("heading", { name: "Contact Seller" })).toBeVisible();
+  await expect(page.getByTestId("negotiation-sheet").getByTestId("messaging-thread")).toBeVisible();
+  await expect(page.getByTestId("chat-input")).toBeVisible();
   await page.keyboard.press("Escape");
 
   // Land: Viewed on site, land size chip and Size row, acreage hidden from Details.

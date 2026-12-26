@@ -10,7 +10,7 @@ const isCI = Boolean(process.env.CI);
  */
 export default defineConfig({
   testDir: "./tests",
-  testMatch: "listing-detail.spec.ts",
+  testMatch: ["listing-detail.spec.ts", "direct-messaging.spec.ts", "user-profile.spec.ts"],
   fullyParallel: false,
   workers: 1,
   forbidOnly: isCI,

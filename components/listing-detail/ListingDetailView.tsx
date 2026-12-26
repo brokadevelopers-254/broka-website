@@ -719,7 +719,16 @@ export function ListingDetailView({
         <section className="ld-sec" aria-labelledby="ld-seller-heading" data-testid="seller-section">
           <h2 className="ld-sec-label" id="ld-seller-heading">SELLER</h2>
           <div className="ld-edged ld-seller-card" data-testid="seller-card">
-            <button type="button" className="ld-seller-main-btn" onClick={() => setShowSellerSheet(true)} aria-label={`View seller ${names.headline}`}>
+            <button
+              type="button"
+              className="ld-seller-main-btn"
+              onClick={() => {
+                if (l.seller_id) router.push(`/users/${encodeURIComponent(l.seller_id)}`);
+                else setShowSellerSheet(true);
+              }}
+              aria-label={`View seller ${names.headline}`}
+              data-testid="seller-profile-link"
+            >
               <span
                 className="ld-seller-avatar"
                 style={{ borderColor: verified ? "#A78BFA" : "rgba(139,92,246,0.4)" }}
@@ -914,6 +923,7 @@ export function ListingDetailView({
         <NegotiationSheet
           listing={l}
           user={user}
+          sellerInfo={sellerInfo}
           onClose={() => setShowNegotiation(false)}
           onRequireAuth={() => {
             setShowNegotiation(false);

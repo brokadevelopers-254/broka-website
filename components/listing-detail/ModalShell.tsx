@@ -15,7 +15,9 @@ export function ModalShell({
   children,
   testId,
   className = "",
+  backdropClassName = "",
   closeOnBackdrop = true,
+  hideTopbar = false,
 }: {
   titleId?: string;
   label?: string;
@@ -23,7 +25,9 @@ export function ModalShell({
   children: ReactNode;
   testId?: string;
   className?: string;
+  backdropClassName?: string;
   closeOnBackdrop?: boolean;
+  hideTopbar?: boolean;
 }) {
   const [mounted, setMounted] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -88,7 +92,7 @@ export function ModalShell({
 
   return createPortal(
     <div
-      className="ld-modal-backdrop"
+      className={`ld-modal-backdrop ${backdropClassName}`.trim()}
       onMouseDown={(e) => {
         if (closeOnBackdrop && e.target === e.currentTarget) onClose();
       }}
@@ -103,17 +107,19 @@ export function ModalShell({
         className={`ld-modal-sheet ${className}`.trim()}
         data-testid={testId}
       >
-        <div className="ld-modal-topbar">
-          <span className="ld-modal-handle" aria-hidden="true" />
-          <button
-            type="button"
-            className="ld-icon-btn ld-modal-close"
-            onClick={onClose}
-            aria-label="Close"
-          >
-            <X size={19} aria-hidden="true" />
-          </button>
-        </div>
+        {!hideTopbar && (
+          <div className="ld-modal-topbar">
+            <span className="ld-modal-handle" aria-hidden="true" />
+            <button
+              type="button"
+              className="ld-icon-btn ld-modal-close"
+              onClick={onClose}
+              aria-label="Close"
+            >
+              <X size={19} aria-hidden="true" />
+            </button>
+          </div>
+        )}
         {children}
       </div>
     </div>,

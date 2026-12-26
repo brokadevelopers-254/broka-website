@@ -69,6 +69,12 @@ export interface DetailListing {
 export interface SellerProfile {
   id?: string;
   name?: string | null;
+  nickname?: string | null;
+  business_display_name?: string | null;
+  account_type?: string | null;
+  distance_km?: number | null;
+  dispute_rate_pct?: number | null;
+  escrow_success_rate_pct?: number | null;
   business_name?: string | null;
   business_location?: string | null;
   location_name?: string | null;

@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
-import { cache } from "react";
 import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
-import { ACCESS_COOKIE, apiBaseUrl } from "@/lib/auth/session";
+import { ACCESS_COOKIE } from "@/lib/auth/session";
 import { readSessionUserFromAccessToken } from "@/lib/auth/page-user";
-import { getListing } from "@/lib/api/listings";
 import type { Listing } from "@/lib/api/types";
 import { coverImage, galleryImages } from "@/lib/api/images";
 import { clip, formatUnitPrice } from "@/lib/format";
@@ -12,7 +10,8 @@ import { SITE_URL } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { ListingDetailView } from "@/components/listing-detail/ListingDetailView";
-import type { DetailListing, ListingDetailUser } from "@/lib/listing-detail/types";
+import type { ListingDetailUser } from "@/lib/listing-detail/types";
+import { loadListing } from "@/lib/listing-detail/load";
 
 export const dynamic = "force-dynamic";
 
@@ -20,33 +19,6 @@ type Props = {
   params: Promise<{ id: string }>;
   searchParams: Promise<{ chat?: string; report?: string; lat?: string; lng?: string }>;
 };
-
-async function loadListingById(id: string): Promise<DetailListing | null> {
-  if (!/^[A-Za-z0-9-]{1,64}$/.test(id)) return null;
-  try {
-    const res = await fetch(`${apiBaseUrl()}/listings/${encodeURIComponent(id)}`, {
-      headers: { Accept: "application/json" },
-      cache: "no-store",
-      signal: AbortSignal.timeout(15_000),
-    });
-    if (res.ok) {
-      const data = (await res.json()) as DetailListing | null;
-      if (data && typeof data.id === "string") return data;
-    } else if (res.status === 404) {
-      return null;
-    }
-  } catch {
-    // Fall back to the cached public reader below.
-  }
-  try {
-    const fallback = await getListing(id);
-    return fallback ? (fallback as unknown as DetailListing) : null;
-  } catch {
-    return null;
-  }
-}
-
-const loadListing = cache(loadListingById);
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
