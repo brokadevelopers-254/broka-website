@@ -284,3 +284,91 @@ test.describe("web-first navigation and account polish", () => {
     expect(fits).toBe(true);
   });
 });
+
+async function reviewScreenshot(page: Page, name: string, selector?: string) {
+  const dir = process.env.BROKA_REVIEW_SCREENSHOTS;
+  if (!dir) return;
+  fs.mkdirSync(dir, { recursive: true });
+  await page.evaluate(() => document.fonts.ready);
+  if (selector) await page.locator(selector).screenshot({ path: path.join(dir, name) });
+  else await page.screenshot({ path: path.join(dir, name) });
+}
+
+test("browse removes the entire statistics rectangle and puts search directly below the intro", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/browse", { waitUntil: "networkidle" });
+  await expect(page.locator(".browse-hero .mk-hud")).toHaveCount(0);
+  await expect(page.getByRole("combobox", { name: "Search marketplace" })).toBeVisible();
+  const gap = await page.evaluate(() => {
+    const intro = document.querySelector(".mk-hero-intro")!.getBoundingClientRect();
+    const search = document.querySelector(".browse-v0-search-slot")!.getBoundingClientRect();
+    return search.top - intro.bottom;
+  });
+  expect(gap).toBeLessThan(50);
+  await expectNoAxe(page, "clean browse hero");
+  await reviewScreenshot(page, "mobile-marketplace-clean.png");
+});
+
+test("signed-in footer, homepage and drawer prioritize posting a listing instead of signing up", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await signIn(page);
+  await page.goto("/browse", { waitUntil: "networkidle" });
+  const footer = page.locator(".ftr");
+  await expect(footer.locator(".ftr-cta-title")).toHaveText("Post a listing. Open your online store.");
+  const links = footer.locator(".ftr-cta-actions a");
+  await expect(links.nth(0)).toHaveText("Post a listing");
+  await expect(links.nth(0)).toHaveAttribute("href", "/sell/listing");
+  await expect(links.nth(1)).toHaveText("Open an online store");
+  await expect(links.nth(1)).toHaveAttribute("href", "/store-entry");
+  await expect(footer.getByRole("link", { name: /Create.*account/i })).toHaveCount(0);
+  await reviewScreenshot(page, "mobile-signed-in-actions.png", ".ftr-cta");
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.getByRole("button", { name: "Open menu" }).click();
+  await expect(page.locator("#mobile-nav .mobile-nav-create")).toHaveText("Post a listing");
+  await expect(page.locator("#mobile-nav .mobile-nav-create")).toHaveAttribute("href", "/sell/listing");
+  await expect(page.locator("#mobile-nav .mobile-nav-signin")).toHaveText("Account");
+  await page.getByRole("button", { name: "Close menu" }).click();
+  await page.goto("/", { waitUntil: "networkidle" });
+  await expect(page.locator(".hp-hero-actions .btn-primary")).toHaveText(/Post a listing/);
+  await expect(page.locator(".hp-hero-actions .btn-primary")).toHaveAttribute("href", "/sell/listing");
+  // Signed-in desktop label is longer; it must still fit the header.
+  for (const width of [981, 1024, 1100, 1180, 1280, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await expect(page.locator(".hdr-cta")).toHaveText("Post a listing");
+    const fit = await page.evaluate(() => ({
+      right: document.querySelector(".hdr-actions")!.getBoundingClientRect().right,
+      bound: document.querySelector(".hdr-inner")!.getBoundingClientRect().right,
+    }));
+    expect(fit.right, `signed-in header at ${width}`).toBeLessThanOrEqual(fit.bound + 1);
+  }
+});
+
+test("enlarged sign-up card retains its phone margins and readable controls", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/account?mode=register", { waitUntil: "networkidle" });
+  await expect(page.getByTestId("register-wizard")).toBeVisible();
+  const metrics = await page.locator(".auth-card").evaluate((el) => ({
+    width: el.getBoundingClientRect().width,
+    padding: parseFloat(getComputedStyle(el).paddingLeft),
+    tabFont: parseFloat(getComputedStyle(el.querySelector(".auth-tab")!).fontSize),
+  }));
+  expect(metrics.width).toBeGreaterThanOrEqual(365);
+  expect(metrics.padding).toBe(18);
+  expect(metrics.tabFont).toBeGreaterThanOrEqual(15.5);
+  await expectNoAxe(page, "enlarged signup card");
+  await reviewScreenshot(page, "mobile-signup-larger.png");
+});
+
+
+test("an unavailable session check never advertises a new account as if the user were signed out", async ({ page }) => {
+  await page.route("**/api/auth/session", (route) => route.fulfill({
+    status: 200, contentType: "application/json",
+    body: JSON.stringify({ signed_in: false, error: { code: "API_UNREACHABLE" } }),
+  }));
+  await page.goto("/browse", { waitUntil: "networkidle" });
+  await expect(page.locator(".ftr-cta-actions .btn-primary")).toHaveText("Post a listing");
+  await expect(page.locator(".hdr-cta")).toHaveText("Post a listing");
+});

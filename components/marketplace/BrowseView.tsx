@@ -5,7 +5,7 @@ import { Pagination } from "./Pagination";
 import { ProductCard } from "./ProductCard";
 import { SearchForm } from "./SearchForm";
 import { ApiNotice, EmptyState } from "./StateMessage";
-import { CATEGORIES, canonicalCategory } from "@/lib/categories";
+import { canonicalCategory } from "@/lib/categories";
 import { withQuery } from "@/lib/params";
 import { LISTINGS_PAGE_SIZE, type ListingPage } from "@/lib/api/listings";
 import { CategoryLanding } from "./CategoryLanding";
@@ -59,7 +59,6 @@ export function BrowseView({
   const query = { q, category, sort: sortParam(sort), condition, min_price: minPrice?.toString(), max_price: maxPrice?.toString(), location };
   const pageCount = Math.max(1, Math.ceil(result.total / LISTINGS_PAGE_SIZE));
   const pageHref = (target: number) => withQuery("/browse", { ...query, page: target > 1 ? target : undefined });
-  const activeSortLabel = sortOptions.find((option) => option.key === sort)?.label ?? sortOptions[0].label;
 
   return (
     <>
@@ -78,31 +77,14 @@ export function BrowseView({
               <span><b>LIVE CATALOGUE</b><small>Listings update as sellers post</small></span>
             </div>
           </div>
-          <div className="mk-hero-head">
+          <div className="mk-hero-head browse-hero-head-clean">
             <div className="browse-v0-intro mk-hero-intro">
               <h1 className="mk-hero-title" id="browse-page-title">
                 <span className="mk-hero-title-lead">Broka</span> <span className="mk-hero-title-accent">Marketplace</span>
               </h1>
               <p className="mk-hero-sub">Real listings from Kenyan sellers, with price, place and seller context side by side.</p>
             </div>
-            <dl className="mk-hud">
-              <div>
-                <dt>Listings</dt>
-                <dd>{failed ? "—" : result.total.toLocaleString("en-KE")}</dd>
-              </div>
-              <div>
-                <dt>Categories</dt>
-                <dd>{CATEGORIES.length}</dd>
-              </div>
-              <div>
-                <dt>Sorted by</dt>
-                <dd>{activeSortLabel}</dd>
-              </div>
-              <div>
-                <dt>Page</dt>
-                <dd>{failed ? "—" : `${page} / ${pageCount}`}</dd>
-              </div>
-            </dl>
+
           </div>
           <div className="browse-v0-search-slot">
             <SearchForm

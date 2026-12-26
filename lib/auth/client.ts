@@ -62,5 +62,11 @@ export async function authFetch<T = Record<string, unknown>>(
     );
   }
 
+  // Persistent navigation/footer must update immediately after authentication,
+  // including when the account page stays mounted after registration/logout.
+  if (typeof window !== "undefined" && (["/login", "/register", "/logout"].includes(path) || (path === "/session" && method === "DELETE"))) {
+    const user = path === "/logout" || (path === "/session" && method === "DELETE") ? null : (data as { user?: unknown } | null)?.user;
+    window.dispatchEvent(new CustomEvent("broka:session-changed", { detail: { user: user ?? null } }));
+  }
   return data as T;
 }

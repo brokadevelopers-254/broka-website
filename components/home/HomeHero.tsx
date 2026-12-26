@@ -1,5 +1,8 @@
+"use client";
+
 import Link from "next/link";
-import { ArrowUpRight, Check, Download, Store, UserPlus } from "lucide-react";
+import { ArrowUpRight, Check, Download, Store, UserPlus, PlusCircle } from "lucide-react";
+import { useSessionUser } from "@/lib/auth/use-session-user";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { HeroSearch } from "./HeroSearch";
 import { HeroAppPreview } from "./HeroAppPreview";
@@ -33,12 +36,14 @@ const POPULAR = ["Phones", "Laptops", "Cars", "Apartments", "Land", "Furniture"]
 /**
  * The first screen. Most visitors arrive looking for something, so the
  * marketplace search sits right under the promise, with the most common
- * searches one tap away. The primary action installs the app, where the
- * conversations happen; selling and Zeno are the two other doors. The product
+ * searches one tap away. The primary action creates an account for guests or posts a listing for
+ * signed-in traders, with opening a store beside it. The product
  * stage below is the app itself (its home screen and a listing, playable)
  * instead of a description of it.
  */
 export function HomeHero() {
+  const { ready, user } = useSessionUser(null);
+  const offerSignup = ready && !user;
   return (
     <section className="hp-hero" aria-labelledby="hp-hero-title">
       <div className="hp-hero-sky" aria-hidden="true">
@@ -80,8 +85,8 @@ export function HomeHero() {
 
         <div className="hp-hero-actions">
           <Magnetic>
-            <Link href="/account?mode=register" className="btn btn-primary btn-lg hp-beam">
-              <UserPlus size={18} aria-hidden="true" /> Create your account <ArrowUpRight size={17} aria-hidden="true" className="btn-arrow" />
+            <Link href={offerSignup ? "/account?mode=register" : "/sell/listing"} className="btn btn-primary btn-lg hp-beam">
+              {offerSignup ? <UserPlus size={18} aria-hidden="true" /> : <PlusCircle size={18} aria-hidden="true" />} {offerSignup ? "Create your account" : "Post a listing"} <ArrowUpRight size={17} aria-hidden="true" className="btn-arrow" />
             </Link>
           </Magnetic>
           <Magnetic>

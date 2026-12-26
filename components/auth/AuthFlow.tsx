@@ -1165,14 +1165,14 @@ export function AuthFlow({
                               <Camera size={30} aria-hidden="true" />
                             </span>
                             <span className="auth-selfie-title">Take Profile Selfie</span>
-                            <span className="auth-selfie-sub">Front camera only - no uploads allowed</span>
+                            <span className="auth-selfie-sub">Use your front camera, or choose a photo</span>
                           </span>
                         )}
                       </button>
                       <div className="auth-info-box">
                         <Info size={17} aria-hidden="true" className="auth-cyan-icon" />
                         <p>
-                          Your selfie is stored securely and shown to other traders so they know they&apos;re dealing with a verified real person.
+                          This photo appears on your profile so buyers and sellers can recognise you. A profile photo is not identity verification.
                         </p>
                       </div>
                     </div>

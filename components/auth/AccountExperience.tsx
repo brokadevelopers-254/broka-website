@@ -12,7 +12,7 @@ import {
   Sparkles,
   Store,
 } from "lucide-react";
-import { authFetch } from "@/lib/auth/client";
+import { useSessionUser } from "@/lib/auth/use-session-user";
 import type { SessionUser } from "@/lib/auth/shared";
 import { AuthFlow } from "./AuthFlow";
 import { SignedInHub } from "./SignedInHub";
@@ -55,6 +55,7 @@ export function AccountExperience({
 }: AccountExperienceProps) {
   const router = useRouter();
   const reduceMotion = useReducedMotion() ?? false;
+  const { ready: sessionReady, user: sessionUser } = useSessionUser(initialUser);
   const [user, setUser] = useState<SessionUser | null>(initialUser);
   const [flowMode, setFlowMode] = useState<"login" | "register">(initialMode);
   const [justRegistered, setJustRegistered] = useState(false);
@@ -65,21 +66,11 @@ export function AccountExperience({
     setFlowMode(initialMode);
   }, [initialMode]);
 
-  // Sync session on mount so a refreshed access token / cookie state is settled.
+  // Share the same session request as the persistent header/footer. Separate
+  // requests can race a single-use refresh-token rotation and sign the user out.
   useEffect(() => {
-    let cancelled = false;
-    authFetch<{ signed_in: boolean; user?: SessionUser }>("/session")
-      .then((res) => {
-        if (cancelled) return;
-        if (res.signed_in && res.user) setUser(res.user);
-        else if (!initialUser) setUser(null);
-      })
-      .catch(() => undefined);
-    return () => {
-      cancelled = true;
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+    if (sessionReady) setUser(sessionUser);
+  }, [sessionReady, sessionUser]);
 
   function handleAuthenticated(nextUser: SessionUser, kind: "login" | "register") {
     setUser(nextUser);
