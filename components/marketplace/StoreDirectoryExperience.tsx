@@ -194,6 +194,16 @@ export function StoreDirectoryExperience({
             />
           </form>
         </div>
+
+        <div className={styles.ownStoreBar}>
+          <div className={styles.ownStoreCopy}>
+            <p className={styles.ownStoreTitle}>Want your own online store?</p>
+            <p className={styles.ownStoreSub}>Create and share your shop link right here on the web.</p>
+          </div>
+          <Link className={styles.ownStoreBtn} href="/store-entry">
+            <StoreIcon size={16} aria-hidden="true" /> Open online store
+          </Link>
+        </div>
       </section>
 
       <section className={styles.categorySection} aria-labelledby="shop-category-heading">

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, Download, Mail, MessageCircle, Phone, Search } from "lucide-react";
+import { ArrowUpRight, Mail, MessageCircle, Phone, Store, UserPlus } from "lucide-react";
 import { footerNav, navLegal } from "@/data/navigation";
 import { CONTACT, SITE_URL, SOCIAL, mailto } from "@/lib/site";
 import { QrCode } from "@/components/ui/QrCode";
@@ -11,8 +11,8 @@ import { QrCode } from "@/components/ui/QrCode";
  * with the top bar, and the social links no longer take a whole column of
  * their own away from the pages people are actually looking for.
  *
- * Above the columns sits one last way into the app (hidden on the homepage,
- * which closes on its own call to action), and under them the wordmark.
+ * Above the columns sits one clear way to create an account or open a store
+ * on the web (with app download as a side option), and under them the wordmark.
  */
 export function Footer() {
   const year = new Date().getFullYear();
@@ -26,20 +26,20 @@ export function Footer() {
       <div className="wrap">
         <section className="ftr-cta" aria-labelledby="ftr-cta-title">
           <div className="ftr-cta-copy">
-            <p className="ftr-cta-kicker"><i aria-hidden="true" /> BROKA for Android</p>
-            <h2 className="ftr-cta-title" id="ftr-cta-title">Your next deal is one tap away.</h2>
+            <p className="ftr-cta-kicker"><i aria-hidden="true" /> Right here on the web</p>
+            <h2 className="ftr-cta-title" id="ftr-cta-title">Create your account and open your online store.</h2>
             <div className="ftr-cta-actions">
-              <Link href="/download" className="btn btn-primary">
-                <Download size={17} aria-hidden="true" /> Get the app
+              <Link href="/account?mode=register" className="btn btn-primary">
+                <UserPlus size={17} aria-hidden="true" /> Create your account
               </Link>
-              <Link href="/browse" className="btn btn-ghost">
-                <Search size={16} aria-hidden="true" /> Browse the marketplace
+              <Link href="/store-entry" className="btn btn-ghost">
+                <Store size={16} aria-hidden="true" /> Open an online store
               </Link>
             </div>
           </div>
           <div className="ftr-cta-qr">
             <QrCode value={`${SITE_URL}/download`} title="QR code linking to the BROKA download page" className="ftr-qr" />
-            <p>Scan with your phone to open the download page.</p>
+            <p>Prefer the app? Scan to download, or <Link href="/download" className="ftr-app-link">get the Android app</Link>.</p>
           </div>
         </section>
 

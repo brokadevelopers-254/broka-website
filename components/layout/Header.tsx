@@ -6,11 +6,10 @@ import { usePathname } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
 import { navLinks, navUtility } from "@/data/navigation";
 import {
-  ArrowUpRight,
   ChevronDown,
+  ChevronRight,
   Compass,
   Cpu,
-  Download,
   LayoutGrid,
   Menu,
   Milestone,
@@ -18,6 +17,7 @@ import {
   Search,
   Store,
   Telescope,
+  UserPlus,
   UserRound,
   Users,
   X,
@@ -43,8 +43,9 @@ const MENU_ICONS: Record<string, LucideIcon> = {
  *  - Four primary entries. A page is never reachable from two labels, and no
  *    two labels point at the same page (the old "Browse" + "Explore > All
  *    products" pair did both).
- *  - One primary call to action: the app. "Sell" stays a nav entry, so the
- *    seller route is still one click away.
+ *  - Primary call to action: create an account on the web. Opening your own
+ *    online store is a first-class nav entry; downloading the app stays a
+ *    secondary option in the menu, footer and /download page.
  *  - Exactly one nav entry is marked current, and it is the most specific
  *    match — /browse used to light up two entries at once.
  *  - Menus open on hover as well as click, and every item says what it is.
@@ -199,9 +200,10 @@ export function Header() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`hdr-link${isActive(item.href) ? " active" : ""}`}
-                  aria-current={isActive(item.href) ? "page" : undefined}
+                  className={`hdr-link${item.href === "/store-entry" ? " hdr-store-link" : ""}${isActive(item.href) || (item.href === "/store-entry" && ["/store-setup", "/store-manage", "/store-explainer", "/create-store"].some((p) => isActive(p))) ? " active" : ""}`}
+                  aria-current={isActive(item.href) || (item.href === "/store-entry" && ["/store-setup", "/store-manage", "/store-explainer", "/create-store"].some((p) => isActive(p))) ? "page" : undefined}
                 >
+                  {item.href === "/store-entry" && <Store size={15} aria-hidden="true" />}
                   {item.label}
                 </Link>
               )
@@ -221,9 +223,11 @@ export function Header() {
               <UserRound size={17} aria-hidden="true" />
               <span className="hdr-account-text">Sign in</span>
             </Link>
-            <Link href="/download" className="hdr-cta">
-              <Download size={16} aria-hidden="true" /> Get the app
-            </Link>
+            {pathname !== "/account" && (
+              <Link href="/account?mode=register" className="hdr-cta" data-testid="hdr-signup">
+                <UserPlus size={16} aria-hidden="true" /> Sign up
+              </Link>
+            )}
             <button
               className="hdr-burger"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
@@ -253,25 +257,42 @@ export function Header() {
         aria-hidden={!menuOpen}
         data-lenis-prevent=""
       >
-        {navLinks.map((item) =>
-          item.children?.length ? (
-            /* A group shows its heading and its pages. The heading is not
-               itself a link — every page under it is listed, so a separate
-               "all of it" row would just repeat the first one. */
-            <div className="mobile-nav-group" key={item.label}>
-              <p className="mobile-nav-title">{item.label}</p>
-              {item.children.map((child) => (
-                <Link
-                  key={child.href}
-                  href={child.href}
-                  className={`mobile-nav-child${isActive(child.href) ? " active" : ""}`}
-                  onClick={closeMenu}
-                >
-                  {child.label}
-                </Link>
-              ))}
-            </div>
-          ) : (
+        {/* Account and online store come first: signing in/up and opening a
+            store are things visitors do right here on the web. */}
+        <div className="mobile-nav-quick">
+          <div className="mobile-nav-auth-row">
+            <Link href="/account?mode=register" className="btn btn-primary mobile-nav-create" onClick={closeMenu}>
+              <UserPlus size={17} aria-hidden="true" /> Create account
+            </Link>
+            <Link href="/account" className="mobile-nav-signin" aria-label="Sign in / Account" onClick={closeMenu}>
+              <UserRound size={17} aria-hidden="true" /> Sign in
+            </Link>
+          </div>
+          <Link href="/store-entry" className="mobile-nav-store" onClick={closeMenu}>
+            <span className="mobile-nav-store-icon" aria-hidden="true">
+              <Store size={20} />
+            </span>
+            <span className="mobile-nav-store-copy">
+              <strong>Open your online store</strong>
+              <small>Create a store link, or manage your shop</small>
+            </span>
+            <ChevronRight size={18} aria-hidden="true" className="mobile-nav-store-chevron" />
+          </Link>
+        </div>
+
+        <div className="mobile-nav-group">
+          <p className="mobile-nav-title">Marketplace</p>
+          <Link href="/browse" className={`mobile-nav-direct${isActive("/browse") ? " active" : ""}`} onClick={closeMenu}>
+            Browse all products
+          </Link>
+          <Link href="/stores" className={`mobile-nav-direct${isActive("/stores") ? " active" : ""}`} onClick={closeMenu}>
+            Online stores
+          </Link>
+        </div>
+
+        {navLinks
+          .filter((item) => !item.children && item.href !== "/store-entry")
+          .map((item) => (
             <div className="mobile-nav-group mobile-nav-single" key={item.label}>
               <Link
                 href={item.href}
@@ -281,20 +302,33 @@ export function Header() {
                 {item.label}
               </Link>
             </div>
-          )
-        )}
+          ))}
+
+        <details className="mobile-nav-about">
+          <summary>
+            <span>About BROKA</span>
+            <ChevronDown size={16} aria-hidden="true" />
+          </summary>
+          <div className="mobile-nav-about-links">
+            {(navLinks.find((item) => item.label === "About")?.children ?? []).map((child) => (
+              <Link
+                key={child.href}
+                href={child.href}
+                className={isActive(child.href) ? "active" : ""}
+                onClick={closeMenu}
+              >
+                {child.label}
+              </Link>
+            ))}
+          </div>
+        </details>
+
         <div className="mobile-nav-group mobile-nav-utility">
           {navUtility.map((link) => (
             <Link key={link.href} href={link.href} onClick={closeMenu}>
               {link.label}
             </Link>
           ))}
-        </div>
-        <div className="mobile-nav-cta">
-          <Link href="/download" className="btn btn-primary" onClick={closeMenu}>
-            <Download size={17} aria-hidden="true" /> Get the BROKA app <ArrowUpRight size={16} aria-hidden="true" />
-          </Link>
-          <p className="mobile-nav-note">Android — available now · iPhone — coming later</p>
         </div>
       </nav>
     </>

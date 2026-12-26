@@ -12,10 +12,10 @@ export default function StoreEntryPage() {
   }, [router]);
 
   return (
-    <main className="ss-page" aria-label="Opening My Store">
+    <div className="ss-page">
       <div className="ss-center-state" style={{ minHeight: "50vh" }}>
         <span className="ss-spinner ss-spinner-violet" style={{ width: 32, height: 32 }} role="status" aria-label="Opening My Store" />
       </div>
-    </main>
+    </div>
   );
 }

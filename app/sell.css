@@ -5,7 +5,7 @@
    every label meets WCAG AA (4.5:1) contrast on dark surfaces. */
 
 .sl-page {
-  background: #03040A;
+  background: transparent;
   min-height: 100vh;
   padding: 96px 0 32px;
   position: relative;
@@ -26,6 +26,7 @@
 }
 
 .sl-stars {
+  display: none;
   position: fixed;
   inset: 0;
   pointer-events: none;
@@ -155,7 +156,7 @@
   z-index: 20;
   margin: 26px -20px 0;
   padding: 18px 20px calc(16px + env(safe-area-inset-bottom, 0px));
-  background: linear-gradient(180deg, rgba(3, 4, 10, 0) 0%, rgba(3, 4, 10, 0.9) 24%, #03040A 100%);
+  background: linear-gradient(180deg, rgba(7, 9, 22, 0) 0%, rgba(7, 9, 22, 0.88) 30%, rgba(7, 9, 22, 0.95) 100%);
 }
 
 .sl-cta {

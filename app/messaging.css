@@ -770,7 +770,7 @@
 
 .neg-page {
   min-height: calc(100dvh - 68px);
-  background: radial-gradient(circle at 50% 0%, rgba(139, 92, 246, 0.14), transparent 55%), #05060d;
+  background: transparent;
   padding: 68px 0 0;
 }
 
@@ -781,6 +781,7 @@
 }
 
 .neg-page-wrap .neg-chat-frame {
+  background: rgba(8, 12, 26, 0.86);
   height: calc(100dvh - 68px);
   min-height: 480px;
   display: flex;
@@ -794,7 +795,8 @@
     height: clamp(560px, calc(100dvh - 130px), 900px);
     border: 1px solid rgba(139, 117, 255, 0.4);
     border-radius: 24px;
-    background: #0b1224;
+    background: rgba(11, 18, 36, 0.88);
+    backdrop-filter: blur(16px);
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
   }
 }

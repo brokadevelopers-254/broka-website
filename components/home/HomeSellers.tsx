@@ -95,8 +95,11 @@ export function HomeSellers() {
             <span>Every store gets its own link: <b>broka.co.ke/store/your-shop</b></span>
           </p>
           <div className="hp-actions">
-            <Link href="/sell" className="btn btn-primary btn-sm">
-              Create a listing <ArrowUpRight size={15} aria-hidden="true" className="btn-arrow" />
+            <Link href="/store-entry" className="btn btn-primary btn-sm">
+              Open your online store <ArrowUpRight size={15} aria-hidden="true" className="btn-arrow" />
+            </Link>
+            <Link href="/sell" className="btn btn-ghost btn-sm">
+              Create a listing
             </Link>
             <Link href="/stores" className="hp-textlink">
               See seller stores <ArrowUpRight size={15} aria-hidden="true" />

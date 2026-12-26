@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Check, Download, Store } from "lucide-react";
+import { ArrowUpRight, Check, Download, Store, UserPlus } from "lucide-react";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { HeroSearch } from "./HeroSearch";
 import { HeroAppPreview } from "./HeroAppPreview";
@@ -80,17 +80,17 @@ export function HomeHero() {
 
         <div className="hp-hero-actions">
           <Magnetic>
-            <Link href="/download" className="btn btn-primary btn-lg hp-beam">
-              <Download size={18} aria-hidden="true" /> Get the BROKA app <ArrowUpRight size={17} aria-hidden="true" className="btn-arrow" />
+            <Link href="/account?mode=register" className="btn btn-primary btn-lg hp-beam">
+              <UserPlus size={18} aria-hidden="true" /> Create your account <ArrowUpRight size={17} aria-hidden="true" className="btn-arrow" />
             </Link>
           </Magnetic>
           <Magnetic>
-            <Link href="/sell" className="btn btn-ghost btn-lg">
-              <Store size={17} aria-hidden="true" /> Sell on BROKA
+            <Link href="/store-entry" className="btn btn-ghost btn-lg">
+              <Store size={17} aria-hidden="true" /> Open online store
             </Link>
           </Magnetic>
-          <Link href="/zeno" className="hp-textlink">
-            Meet Zeno <ArrowUpRight size={15} aria-hidden="true" />
+          <Link href="/download" className="hp-textlink">
+            <Download size={14} aria-hidden="true" /> Get the app <ArrowUpRight size={15} aria-hidden="true" />
           </Link>
         </div>
 

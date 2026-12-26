@@ -1,0 +1,408 @@
+/* ==========================================================================
+   WEB-FIRST POLISH
+   Loaded last in app/layout.tsx. Two goals:
+   1. Make creating an account / signing in and opening an online store the
+      obvious, prominent actions across the header, drawer and footer.
+   2. Make sign-in / sign-up look and feel like a real web page — form first,
+      cohesive glass surfaces over the site's glowing constellation field,
+      and inner inputs that never paint their own box or focus rectangle.
+   ========================================================================== */
+
+/* ─── Header: store entry + sign-up CTA ─── */
+.hdr-link.hdr-store-link {
+  gap: 7px;
+  min-height: 40px;
+  padding: 7px 13px !important;
+  border-radius: 999px;
+  border: 1px solid rgba(168, 149, 255, .3);
+  background: rgba(139, 117, 255, .12);
+  color: #ece7ff;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.hdr-link.hdr-store-link svg { color: #c4b5fd; flex: none; }
+.hdr-link.hdr-store-link::after { display: none; }
+.hdr-link.hdr-store-link:hover {
+  background: rgba(139, 117, 255, .22);
+  border-color: rgba(196, 181, 255, .55);
+  color: #fff;
+}
+.hdr-link.hdr-store-link.active {
+  background: rgba(139, 117, 255, .26);
+  border-color: rgba(196, 181, 255, .65);
+}
+
+.hdr-brand { margin-right: 18px; }
+.hdr-status { flex: none; margin-right: 14px; }
+.hdr-nav { min-width: 0; }
+
+@media (max-width: 1340px) {
+  .hdr-search { width: 44px; padding: 0; justify-content: center; }
+  .hdr-search-text { display: none; }
+}
+@media (max-width: 1180px) {
+  .hdr-brand { margin-right: 12px; }
+  .hdr-status { margin-right: 10px; }
+  .hdr-link, .hdr-dropdown-btn { padding: 8px 10px; }
+  .hdr-link.hdr-store-link { padding: 7px 11px !important; }
+}
+@media (max-width: 1120px) and (min-width: 981px) {
+  .hdr-word-tag { display: none; }
+  .hdr-account { width: 44px; padding: 0; }
+  .hdr-account-text { display: none; }
+}
+@media (max-width: 640px) {
+  .hdr-cta { display: none; }
+}
+
+/* ─── Mobile drawer: account + store actions at the very top ─── */
+.mobile-nav {
+  left: 12px;
+  right: 12px;
+  top: 70px;
+  max-height: calc(100dvh - 82px);
+  padding: 14px 14px 16px;
+  border: 1px solid rgba(168, 149, 255, .22);
+  border-radius: 24px;
+  background: rgba(10, 12, 28, .94);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  overflow-y: auto;
+}
+
+.mobile-nav div.mobile-nav-quick {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 0 14px;
+  border-bottom: 1px solid rgba(168, 149, 255, .12);
+}
+.mobile-nav div.mobile-nav-auth-row {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 10px;
+}
+.mobile-nav a.mobile-nav-create {
+  flex: 1.35;
+  min-height: 48px;
+  padding: 0 10px;
+  border-radius: 14px;
+  gap: 6px;
+  font: 700 14.5px/1 var(--x-body);
+  white-space: nowrap;
+  justify-content: center;
+}
+.mobile-nav a.mobile-nav-signin {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 0 10px;
+  border-radius: 14px;
+  border: 1px solid rgba(168, 149, 255, .34);
+  background: rgba(139, 117, 255, .12);
+  color: #fff;
+  font: 600 14.5px/1 var(--x-body);
+  white-space: nowrap;
+}
+.mobile-nav a.mobile-nav-signin:hover { background: rgba(139, 117, 255, .22); }
+
+.mobile-nav a.mobile-nav-store {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  min-height: 72px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  border: 1px solid rgba(139, 117, 255, .42);
+  background: linear-gradient(120deg, rgba(124, 92, 255, .22), rgba(34, 211, 238, .07));
+  color: #fff;
+  text-align: left;
+}
+.mobile-nav-store-icon {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #8452f7, #5b8cff);
+  color: #fff;
+  box-shadow: 0 0 22px -6px rgba(124, 92, 255, .85);
+}
+.mobile-nav-store-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.mobile-nav-store-copy strong {
+  font: 700 15.5px/1.2 var(--x-display);
+  color: #fff;
+}
+.mobile-nav-store-copy small {
+  font: 400 12px/1.35 var(--x-body);
+  color: #cfd5f0;
+}
+.mobile-nav-store-chevron { color: #c4b5fd; flex: none; }
+
+.mobile-nav .mobile-nav-group {
+  padding: 8px 0 6px;
+  border-bottom: 1px solid rgba(168, 149, 255, .1);
+}
+.mobile-nav .mobile-nav-title {
+  padding: 4px 10px;
+  font-size: 10.5px;
+  color: #a9b4d6;
+}
+.mobile-nav a.mobile-nav-direct,
+.mobile-nav .mobile-nav-single a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 10px;
+  font: 600 15.5px/1.2 var(--x-display);
+  color: #f0eeff;
+}
+
+.mobile-nav .mobile-nav-about {
+  border-bottom: 1px solid rgba(168, 149, 255, .1);
+  padding: 4px 0;
+}
+.mobile-nav-about summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 46px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  color: #e6e2ff;
+  font: 600 15px/1.2 var(--x-body);
+}
+.mobile-nav-about summary::-webkit-details-marker { display: none; }
+.mobile-nav-about summary svg { color: #a993ff; transition: transform .2s ease; }
+.mobile-nav-about[open] summary svg { transform: rotate(180deg); }
+.mobile-nav-about-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px 10px;
+  padding: 2px 8px 10px;
+}
+.mobile-nav .mobile-nav-about-links a {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 6px 4px;
+  font: 500 13.5px/1.25 var(--x-body);
+  color: #c4cbe6;
+}
+
+.mobile-nav div.mobile-nav-utility {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 18px;
+  padding: 8px 10px 0;
+  border-bottom: 0;
+}
+.mobile-nav div.mobile-nav-utility a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 0;
+  font: 500 13.5px/1.2 var(--x-body);
+  color: #b8c1df;
+}
+
+/* ─── Footer and AppCta ─── */
+.ftr-app-link { color: #e0d6ff; text-decoration: underline; text-underline-offset: 3px; }
+.ftr-app-link:hover { color: #fff; }
+.appcta-actions { display: flex; flex-direction: column; gap: 10px; }
+.appcta-banner .appcta-actions { min-width: 220px; }
+.appcta-banner .appcta-actions .btn { width: 100%; white-space: nowrap; }
+.appcta-banner .appcta-points { grid-auto-flow: row; grid-auto-columns: auto; gap: 6px; }
+.appcta-app-link { font-size: 13.5px; min-height: 42px; }
+.appcta-banner { background: linear-gradient(140deg, rgba(24, 22, 58, .86), rgba(10, 13, 30, .9)); }
+
+@media (max-width: 1100px) {
+  .appcta-banner { grid-template-columns: auto minmax(0, 1fr); }
+  .appcta-banner .appcta-actions { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; }
+  .appcta-banner .appcta-actions .btn { flex: 1 1 200px; }
+}
+
+/* ─── Homepage mobile dock ─── */
+.hp-dock a { white-space: nowrap; }
+.hp-dock a.hp-dock-store {
+  padding: 0 14px;
+  border: 1px solid rgba(206, 198, 255, .2);
+  background: rgba(255, 255, 255, .05);
+}
+@media (max-width: 420px) {
+  .hp-dock { gap: 5px; }
+  .hp-dock a { font-size: 14px; }
+  .hp-dock a.hp-dock-browse { padding: 0 10px; }
+  .hp-dock a.hp-dock-sell, .hp-dock a.hp-dock-store { padding: 0 10px; gap: 6px; }
+}
+
+/* ─── Account sign-in / create-account page ─── */
+.account-auth-section {
+  background: radial-gradient(ellipse 65% 45% at 50% 0%, rgba(124, 92, 255, .1), transparent 72%);
+  padding: calc(76px + 28px) 0 72px;
+}
+.account-auth-wrap { max-width: 1140px; }
+.account-auth-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: center;
+}
+.auth-card-col {
+  grid-column: 2;
+  grid-row: 1;
+  width: 100%;
+  max-width: 480px;
+  justify-self: center;
+}
+.auth-showcase {
+  grid-column: 1;
+  grid-row: 1;
+  max-width: 480px;
+  padding: 0;
+}
+
+.account-form-intro { margin-bottom: 16px; }
+.account-form-kicker {
+  display: block;
+  margin-bottom: 8px;
+  font: 600 11px/1.2 var(--x-mono);
+  letter-spacing: .18em;
+  color: #b8a6ff;
+}
+.account-form-title {
+  margin: 0;
+  font: 700 clamp(24px, 3vw, 32px)/1.2 var(--x-display);
+  letter-spacing: -.025em;
+  color: #fff;
+}
+.account-form-next {
+  margin: 10px 0 0;
+  color: #c9cde6;
+  font: 400 14px/1.5 var(--x-body);
+}
+
+.auth-card {
+  padding: clamp(20px, 3vw, 28px);
+  border-radius: 26px;
+  background: linear-gradient(165deg, rgba(23, 24, 54, .8) 0%, rgba(9, 11, 26, .88) 100%);
+  border: 1px solid rgba(168, 149, 255, .26);
+  backdrop-filter: blur(20px) saturate(135%);
+  -webkit-backdrop-filter: blur(20px) saturate(135%);
+  box-shadow:
+    0 32px 80px -32px rgba(0, 0, 0, .88),
+    0 0 70px -34px rgba(124, 92, 255, .65);
+}
+.auth-card::before { display: none; }
+.auth-tabs { margin-top: 0; background: rgba(8, 10, 24, .72); border-color: rgba(168, 149, 255, .24); }
+.auth-tab { min-height: 48px; font-size: 15px; color: #c4c8e6; }
+.auth-welcome-title { margin-top: 20px; font-size: clamp(24px, 3vw, 30px); }
+.auth-welcome-sub { margin-top: 8px; font-size: 14.5px; color: #c2c7e4; }
+
+.auth-showcase-headline { font-size: clamp(28px, 3.2vw, 40px); margin-top: 18px; }
+.auth-perk-list { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 28px; }
+.auth-perk h3 {
+  margin: 0;
+  font-family: var(--x-display);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  color: #fff;
+}
+.auth-perk p { color: #b9c1df; font-size: 13.5px; }
+.auth-trust-strip { background: rgba(10, 13, 30, .68); backdrop-filter: blur(12px); }
+.auth-orbit-deco, .account-grid-floor, .account-auth-ambient { display: none; }
+
+/* Inner inputs: one continuous shell, never a pasted inner rectangle. */
+.auth-input,
+.auth-phone-input,
+.auth-otp-input {
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0;
+  -webkit-tap-highlight-color: transparent;
+  color-scheme: dark;
+}
+.auth-input:focus,
+.auth-input:focus-visible,
+.auth-phone-input:focus,
+.auth-phone-input:focus-visible,
+.auth-otp-input:focus,
+.auth-otp-input:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+.auth-input:-webkit-autofill,
+.auth-input:-webkit-autofill:hover,
+.auth-input:-webkit-autofill:focus,
+.auth-phone-input:-webkit-autofill,
+.auth-phone-input:-webkit-autofill:hover,
+.auth-phone-input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #0d1022 inset !important;
+  -webkit-text-fill-color: #f6f4ff !important;
+  caret-color: #f6f4ff;
+  transition: background-color 9999s ease-in-out 0s;
+}
+.auth-phone-field:focus-within,
+.auth-input-shell:focus-within {
+  border-color: rgba(139, 117, 255, .85);
+  box-shadow: 0 0 0 3px rgba(139, 117, 255, .2);
+}
+.auth-phone-field .auth-dial-btn:focus-visible {
+  outline: 2px solid #54d7e9;
+  outline-offset: -4px;
+  border-radius: 14px;
+}
+.auth-eye-btn:focus-visible {
+  outline: 2px solid #8b75ff;
+  outline-offset: -2px;
+  border-radius: 12px;
+}
+
+@media (max-width: 940px) {
+  .account-auth-section { padding: calc(68px + 14px) 0 56px; }
+  .account-auth-section.signed-in { padding-top: calc(68px + 24px); }
+  .account-auth-grid {
+    grid-template-columns: minmax(0, 520px);
+    justify-content: center;
+    gap: 32px;
+  }
+  .auth-card-col { grid-column: 1; grid-row: 1; max-width: 520px; }
+  .auth-showcase { grid-column: 1; grid-row: 2; max-width: 520px; }
+  .account-form-intro { margin-bottom: 12px; }
+  .account-form-title { font-size: clamp(21px, 5.6vw, 25px); }
+  .auth-showcase-headline { font-size: 26px; margin-top: 14px; }
+  .auth-perk-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 20px; }
+}
+
+@media (max-width: 600px) {
+  .account-auth-wrap { width: calc(100% - 28px); }
+  .auth-card { padding: 16px; border-radius: 22px; }
+  .auth-tabs { margin-top: 0; }
+  .auth-tab { font-size: 14.5px; min-height: 46px; }
+  .auth-welcome-title { margin-top: 18px; font-size: 23px; }
+  .auth-welcome-sub { font-size: 14px; }
+  .auth-phone-field { height: 56px; }
+  .auth-input-shell { min-height: 54px; }
+  .auth-perk-list { grid-template-columns: minmax(0, 1fr); }
+}

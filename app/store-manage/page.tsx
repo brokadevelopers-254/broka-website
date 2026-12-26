@@ -21,8 +21,8 @@ export default async function StoreManagePage() {
   if (!initialUser) redirect("/account?next=/store-manage");
 
   return (
-    <main className="ss-page" aria-label="My Store">
+    <div className="ss-page">
       <MyStoreHub user={initialUser} />
-    </main>
+    </div>
   );
 }
