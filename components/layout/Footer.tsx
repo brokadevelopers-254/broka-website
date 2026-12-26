@@ -1,8 +1,11 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, Mail, MessageCircle, Phone, Store, UserPlus } from "lucide-react";
+import { ArrowUpRight, Mail, MessageCircle, Phone, Store, UserPlus, PlusCircle } from "lucide-react";
 import { footerNav, navLegal } from "@/data/navigation";
 import { CONTACT, SITE_URL, SOCIAL, mailto } from "@/lib/site";
+import { useSessionUser } from "@/lib/auth/use-session-user";
 import { QrCode } from "@/components/ui/QrCode";
 
 /**
@@ -15,6 +18,8 @@ import { QrCode } from "@/components/ui/QrCode";
  * on the web (with app download as a side option), and under them the wordmark.
  */
 export function Footer() {
+  const { ready, user } = useSessionUser(null);
+  const offerSignup = ready && !user;
   const year = new Date().getFullYear();
   const social = [
     { label: "X / Twitter", href: SOCIAL.x },
@@ -27,10 +32,10 @@ export function Footer() {
         <section className="ftr-cta" aria-labelledby="ftr-cta-title">
           <div className="ftr-cta-copy">
             <p className="ftr-cta-kicker"><i aria-hidden="true" /> Right here on the web</p>
-            <h2 className="ftr-cta-title" id="ftr-cta-title">Create your account and open your online store.</h2>
+            <h2 className="ftr-cta-title" id="ftr-cta-title">{offerSignup ? "Create your account and open your online store." : "Post a listing. Open your online store."}</h2>
             <div className="ftr-cta-actions">
-              <Link href="/account?mode=register" className="btn btn-primary">
-                <UserPlus size={17} aria-hidden="true" /> Create your account
+              <Link href={offerSignup ? "/account?mode=register" : "/sell/listing"} className="btn btn-primary">
+                {offerSignup ? <UserPlus size={17} aria-hidden="true" /> : <PlusCircle size={17} aria-hidden="true" />} {offerSignup ? "Create your account" : "Post a listing"}
               </Link>
               <Link href="/store-entry" className="btn btn-ghost">
                 <Store size={16} aria-hidden="true" /> Open an online store
@@ -79,7 +84,7 @@ export function Footer() {
               <nav className="ftr-links" aria-label={`${group.title} links`}>
                 {group.links.map((link) => (
                   <Link key={link.href} href={link.href}>
-                    {link.label}
+                    {user && link.href.startsWith("/account") ? "Your account" : link.label}
                   </Link>
                 ))}
               </nav>

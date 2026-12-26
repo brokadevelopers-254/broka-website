@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
+import { useSessionUser } from "@/lib/auth/use-session-user";
 import { navLinks, navUtility } from "@/data/navigation";
 import {
   ChevronDown,
@@ -18,6 +19,7 @@ import {
   Store,
   Telescope,
   UserPlus,
+  PlusCircle,
   UserRound,
   Users,
   X,
@@ -52,6 +54,8 @@ const MENU_ICONS: Record<string, LucideIcon> = {
  */
 export function Header() {
   const pathname = usePathname();
+  const { ready, user } = useSessionUser(null);
+  const offerSignup = ready && !user;
   const reduceMotion = useReducedMotion() ?? false;
   const [menuOpen, setMenuOpen] = useState(false);
   // Which dropdown is open (by its label), if any. One at a time.
@@ -221,11 +225,11 @@ export function Header() {
               aria-label="Sign in or manage your BROKA account"
             >
               <UserRound size={17} aria-hidden="true" />
-              <span className="hdr-account-text">Sign in</span>
+              <span className="hdr-account-text">{user ? "Account" : "Sign in"}</span>
             </Link>
             {pathname !== "/account" && (
-              <Link href="/account?mode=register" className="hdr-cta" data-testid="hdr-signup">
-                <UserPlus size={16} aria-hidden="true" /> Sign up
+              <Link href={offerSignup ? "/account?mode=register" : "/sell/listing"} className="hdr-cta" data-testid={offerSignup ? "hdr-signup" : "hdr-post-listing"}>
+                {offerSignup ? <UserPlus size={16} aria-hidden="true" /> : <PlusCircle size={16} aria-hidden="true" />} {offerSignup ? "Sign up" : "Post a listing"}
               </Link>
             )}
             <button
@@ -261,11 +265,11 @@ export function Header() {
             store are things visitors do right here on the web. */}
         <div className="mobile-nav-quick">
           <div className="mobile-nav-auth-row">
-            <Link href="/account?mode=register" className="btn btn-primary mobile-nav-create" onClick={closeMenu}>
-              <UserPlus size={17} aria-hidden="true" /> Create account
+            <Link href={offerSignup ? "/account?mode=register" : "/sell/listing"} className="btn btn-primary mobile-nav-create" onClick={closeMenu}>
+              {offerSignup ? <UserPlus size={17} aria-hidden="true" /> : <PlusCircle size={17} aria-hidden="true" />} {offerSignup ? "Create account" : "Post a listing"}
             </Link>
-            <Link href="/account" className="mobile-nav-signin" aria-label="Sign in / Account" onClick={closeMenu}>
-              <UserRound size={17} aria-hidden="true" /> Sign in
+            <Link href="/account" className="mobile-nav-signin" aria-label={user ? "Your account" : "Sign in / Account"} onClick={closeMenu}>
+              <UserRound size={17} aria-hidden="true" /> {user ? "Account" : "Sign in"}
             </Link>
           </div>
           <Link href="/store-entry" className="mobile-nav-store" onClick={closeMenu}>

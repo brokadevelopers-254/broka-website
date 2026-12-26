@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import type { SessionUser } from "./shared";
 
 export interface SessionUserState {
@@ -8,16 +9,21 @@ export interface SessionUserState {
   user: SessionUser | null;
 }
 
-let inflight: Promise<SessionUser | null> | null = null;
+let inflight: Promise<SessionUser | null | undefined> | null = null;
 
-function readSession(): Promise<SessionUser | null> {
+function readSession(): Promise<SessionUser | null | undefined> {
   if (!inflight) {
     inflight = fetch("/api/auth/session", { credentials: "same-origin", cache: "no-store" })
-      .then((r) => (r.ok ? r.json() : { signed_in: false }))
-      .then((d: { signed_in?: boolean; user?: SessionUser | null }) =>
-        d.signed_in && d.user ? d.user : null,
-      )
-      .catch(() => null)
+      .then((r) => {
+        if (!r.ok) throw new Error("Session check failed");
+        return r.json();
+      })
+      .then((d: { signed_in?: boolean; user?: SessionUser | null; error?: unknown }) => {
+        if (d.error) throw new Error("Session check unavailable");
+        return d.signed_in && d.user ? d.user : null;
+      })
+      // An unavailable check isn't confirmation that this visitor is a guest.
+      .catch(() => undefined)
       .finally(() => {
         inflight = null;
       });
@@ -31,18 +37,32 @@ function readSession(): Promise<SessionUser | null> {
  * from the server component renders immediately while this confirms it.
  */
 export function useSessionUser(initialUser: SessionUser | null): SessionUserState {
+  const pathname = usePathname();
   const [state, setState] = useState<SessionUserState>({ ready: Boolean(initialUser), user: initialUser });
 
   useEffect(() => {
     let cancelled = false;
-    void readSession().then((user) => {
-      if (!cancelled) setState({ ready: true, user });
-    });
+    let revision = 0;
+    const refresh = () => {
+      const current = ++revision;
+      void readSession().then((user) => {
+        if (!cancelled && current === revision && user !== undefined) setState({ ready: true, user });
+      });
+    };
+    const onChanged = (event: Event) => {
+      const detail = (event as CustomEvent<{ user: SessionUser | null }>).detail;
+      ++revision;
+      inflight = null;
+      if (detail && "user" in detail) setState({ ready: true, user: detail.user });
+      else refresh();
+    };
+    window.addEventListener("broka:session-changed", onChanged);
+    refresh();
     return () => {
       cancelled = true;
+      window.removeEventListener("broka:session-changed", onChanged);
     };
-    // Only re-check when the server-provided user id changes.
-  }, [initialUser?.id]);
+  }, [initialUser?.id, pathname]);
 
   return state;
 }

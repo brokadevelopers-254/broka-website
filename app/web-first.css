@@ -259,7 +259,7 @@
 }
 .account-auth-wrap { max-width: 1140px; }
 .account-auth-grid {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
   gap: clamp(40px, 6vw, 96px);
   align-items: center;
 }
@@ -267,7 +267,7 @@
   grid-column: 2;
   grid-row: 1;
   width: 100%;
-  max-width: 480px;
+  max-width: 520px;
   justify-self: center;
 }
 .auth-showcase {
@@ -298,7 +298,7 @@
 }
 
 .auth-card {
-  padding: clamp(20px, 3vw, 28px);
+  padding: clamp(22px, 3vw, 30px);
   border-radius: 26px;
   background: linear-gradient(165deg, rgba(23, 24, 54, .8) 0%, rgba(9, 11, 26, .88) 100%);
   border: 1px solid rgba(168, 149, 255, .26);
@@ -396,13 +396,22 @@
 }
 
 @media (max-width: 600px) {
-  .account-auth-wrap { width: calc(100% - 28px); }
-  .auth-card { padding: 16px; border-radius: 22px; }
+  .account-auth-wrap { width: calc(100% - 20px); }
+  .auth-card { padding: 18px; border-radius: 24px; }
   .auth-tabs { margin-top: 0; }
-  .auth-tab { font-size: 14.5px; min-height: 46px; }
-  .auth-welcome-title { margin-top: 18px; font-size: 23px; }
-  .auth-welcome-sub { font-size: 14px; }
-  .auth-phone-field { height: 56px; }
-  .auth-input-shell { min-height: 54px; }
+  .auth-tab { font-size: 15.5px; min-height: 50px; }
+  .auth-welcome-title { margin-top: 18px; font-size: 25px; }
+  .auth-welcome-sub { font-size: 15px; }
+  .auth-phone-field { height: 58px; }
+  .auth-input-shell { min-height: 58px; }
   .auth-perk-list { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* The browse hero goes straight from the introduction to search. */
+.browse-hero-head-clean { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 600px) {
+  .auth-step-title { font-size: 25px; }
+  .auth-step-desc { font-size: 15px; }
+  .auth-choice-title { font-size: 16px; }
+  .auth-cta { font-size: 16px; }
 }

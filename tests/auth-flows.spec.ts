@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
@@ -366,7 +368,12 @@ test.describe("signup flows (screen by screen)", () => {
 
     await expect(page.getByTestId("signed-in-hub")).toBeVisible();
     await expect(page.getByTestId("account-created-banner")).toContainText("unverified for now");
+    await expect(page.locator(".ftr-cta-actions .btn-primary")).toHaveText("Post a listing");
+    await expect(page.locator(".ftr-cta-actions .btn-primary")).toHaveAttribute("href", "/sell/listing");
     await expect(page.locator(".account-badge").first()).toContainText("Buyer account");
+    await page.getByRole("button", { name: "Sign out", exact: true }).click();
+    await expect(page.getByTestId("login-form")).toBeVisible();
+    await expect(page.locator(".ftr-cta-actions .btn-primary")).toHaveText("Create your account");
 
     const mockState = await (await request.get(`${MOCK_API}/__test/state`)).json();
     const reg = mockState.registrations.find((r: { phone?: string }) => r.phone === localToE164(phoneLocal));
@@ -741,4 +748,121 @@ test.describe("header integration and accessibility across viewports", () => {
       await expectNoAxeAndNoOverflow(page, "signed-in hub");
     });
   }
+});
+
+async function reachProfilePhoto(page: Page) {
+  await page.goto("/account?mode=register");
+  await wizardNext(page).click();
+  await page.getByRole("textbox", { name: "Phone number" }).fill(uniqueLocalPhone());
+  await page.getByRole("button", { name: "Skip for now — verify later" }).click();
+  await page.getByLabel("Official Name").fill("Camera Test");
+  await wizardNext(page).click();
+  await page.getByRole("button", { name: "Skip — use my official name" }).click();
+  await wizardNext(page).click();
+  await page.getByLabel("Password", { exact: true }).fill("CameraPass7");
+  await page.getByLabel("Confirm Password", { exact: true }).fill("CameraPass7");
+  await wizardNext(page).click();
+  await expectStep(page, 14, "Your Photo");
+}
+
+for (const viewport of [{ width: 390, height: 740 }, { width: 375, height: 600 }]) {
+  test(`selfie camera has an undimmed whole-frame preview and reachable controls at ${viewport.width}x${viewport.height}`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await reachProfilePhoto(page);
+    await expect(page.locator(".auth-selfie-sub")).toContainText("Use your front camera, or choose a photo");
+    await page.locator(".auth-selfie-card").click();
+    const dialog = page.getByRole("dialog");
+    await expect(dialog.getByRole("heading", { name: "Take a quick selfie" })).toBeVisible();
+    await expect(dialog.getByRole("button", { name: "Take selfie", exact: true })).toBeEnabled();
+    const layout = await dialog.evaluate((el) => {
+      const media = el.querySelector("video")!;
+      const frame = el.querySelector(".selfie-camera-frame")!.getBoundingClientRect();
+      const title = el.querySelector(".selfie-instructions")!.getBoundingClientRect();
+      const controls = el.querySelector(".selfie-bottom-ui")!.getBoundingClientRect();
+      const style = getComputedStyle(media);
+      return { fit: style.objectFit, opacity: style.opacity, filter: style.filter,
+        frameTop: frame.top, frameBottom: frame.bottom, titleBottom: title.bottom,
+        controlsTop: controls.top, controlsBottom: controls.bottom, viewport: window.innerHeight,
+        masks: el.querySelectorAll("mask, .selfie-scrim-top, .selfie-scrim-bottom").length };
+    });
+    expect(layout.fit).toBe("contain");
+    expect(layout.opacity).toBe("1");
+    expect(layout.filter).toBe("none");
+    expect(layout.masks).toBe(0);
+    expect(layout.frameTop).toBeGreaterThan(layout.titleBottom);
+    expect(layout.controlsTop).toBeGreaterThan(layout.frameBottom);
+    expect(layout.controlsBottom).toBeLessThanOrEqual(layout.viewport);
+    await expectNoAxeAndNoOverflow(page, "new selfie camera");
+    if (process.env.BROKA_REVIEW_SCREENSHOTS && viewport.width === 390) {
+      fs.mkdirSync(process.env.BROKA_REVIEW_SCREENSHOTS, { recursive: true });
+      await page.screenshot({ path: path.join(process.env.BROKA_REVIEW_SCREENSHOTS, "mobile-selfie-camera-simulated.png") });
+    }
+    await page.getByRole("button", { name: "Take selfie", exact: true }).click();
+    await expect(dialog.getByRole("button", { name: /Use (Photo|Anyway)/ })).toBeVisible();
+    await expectNoAxeAndNoOverflow(page, "new selfie preview");
+    await page.getByRole("button", { name: /Use (Photo|Anyway)/ }).click();
+    await expect(dialog).toHaveCount(0);
+    await expect(page.locator(".auth-selfie-ok")).toBeVisible();
+    await expect(page.locator(".auth-selfie-card")).toBeFocused();
+  });
+}
+
+test("camera permission denial offers retry or photo selection and restores focus on close", async ({ page }) => {
+  await page.addInitScript(() => {
+    navigator.mediaDevices.getUserMedia = async () => { throw new DOMException("Permission denied", "NotAllowedError"); };
+  });
+  await reachProfilePhoto(page);
+  await page.locator(".auth-selfie-card").click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toContainText("Camera access was blocked");
+  await expect(dialog.getByRole("button", { name: "Try Again" })).toBeVisible();
+  await expect(dialog.getByRole("button", { name: "Choose a photo" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+  await expect(page.locator(".auth-selfie-card")).toBeFocused();
+});
+
+
+test("a dark preview gives gentle advice without disabling capture", async ({ page }) => {
+  await page.addInitScript(() => {
+    navigator.mediaDevices.getUserMedia = async () => {
+      const canvas = document.createElement("canvas");
+      canvas.width = 480; canvas.height = 640;
+      const ctx = canvas.getContext("2d")!;
+      ctx.fillStyle = "rgb(10, 10, 10)";
+      ctx.fillRect(0, 0, 480, 640);
+      return canvas.captureStream(20);
+    };
+  });
+  await page.setViewportSize({ width: 390, height: 740 });
+  await reachProfilePhoto(page);
+  await page.locator(".auth-selfie-card").click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.locator(".selfie-coach")).toHaveAttribute("data-lighting-level", "veryDark");
+  await expect(dialog).not.toContainText("Too dark to see you");
+  await expect(dialog.locator(".selfie-coach-title")).toHaveText("Try facing a light");
+  await expect(dialog.getByRole("button", { name: "Take selfie", exact: true })).toBeEnabled();
+  await dialog.getByRole("button", { name: "Take selfie", exact: true }).click();
+  await expect(dialog.getByRole("button", { name: "Use Anyway" })).toBeVisible();
+});
+
+test("closing while camera permission is pending stops a late-arriving stream", async ({ page }) => {
+  await page.addInitScript(() => {
+    const getMedia = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+    navigator.mediaDevices.getUserMedia = async (constraints) => {
+      const stream = await getMedia(constraints);
+      (window as Window & { __selfieTrack?: MediaStreamTrack }).__selfieTrack = stream.getTracks()[0];
+      await new Promise((resolve) => setTimeout(resolve, 500));
+      return stream;
+    };
+  });
+  await reachProfilePhoto(page);
+  await page.locator(".auth-selfie-card").click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.getByRole("button", { name: "Close selfie camera" }).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect.poll(() => page.evaluate(() =>
+    (window as Window & { __selfieTrack?: MediaStreamTrack }).__selfieTrack?.readyState,
+  )).toBe("ended");
 });
