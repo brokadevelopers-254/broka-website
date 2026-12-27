@@ -74,8 +74,11 @@ export function CategoryChips({
   const railRef = useRef<HTMLElement>(null);
   const activeIndexRef = useRef(0);
   const pointerStartXRef = useRef<number | null>(null);
+  const lastInteractionRef = useRef(0);
+  const hoveringRef = useRef(false);
+  const focusedRef = useRef(false);
   const isBrowseRail = className.includes("browse-category-rail");
-  const [autoScroll, setAutoScroll] = useState(!isBrowseRail);
+  const [autoScroll, setAutoScroll] = useState(true);
   const [activeIndex, setActiveIndex] = useState(0);
   const browseCategories = isBrowseRail
     ? CATEGORIES.map((category, index) => ({ category, index }))
@@ -103,40 +106,67 @@ export function CategoryChips({
     : categoryItems;
   const itemCount = items.length;
 
+  // Auto-advance the rail one card at a time, looping back to the start. It runs
+  // on the browse rail too (the image-led category cards), at every viewport
+  // width, and pauses while the visitor hovers, focuses, drags or scrolls so
+  // it never fights their own input. Reduced-motion users get a still rail.
   useEffect(() => {
     const rail = railRef.current;
-    if (!rail || isBrowseRail || !autoScroll || window.matchMedia("(prefers-reduced-motion: reduce)").matches || !window.matchMedia("(max-width: 620px)").matches) return;
+    if (!rail || !autoScroll) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    let timer: number | undefined;
-    const advanceToNextCard = () => {
-      const card = rail.querySelector<HTMLElement>(".category-card");
-      if (!card || rail.scrollWidth <= rail.clientWidth) return;
-      const gap = Number.parseFloat(getComputedStyle(rail).columnGap) || 0;
-      const nextIndex = activeIndexRef.current >= itemCount - 1 ? 0 : activeIndexRef.current + 1;
-      activeIndexRef.current = nextIndex;
-      setActiveIndex(nextIndex);
-      rail.scrollTo({ left: nextIndex * (card.offsetWidth + gap), behavior: "smooth" });
+    const STEP_MS = 3000;
+    const RESUME_AFTER_MS = 2600;
+    let lastAdvance = Date.now();
+
+    const advance = () => {
+      const cards = Array.from(rail.querySelectorAll<HTMLElement>(".category-card"));
+      if (cards.length < 2 || rail.scrollWidth <= rail.clientWidth + 1) return;
+      const first = cards[0]!;
+      const step = cards[1]!.offsetLeft - first.offsetLeft;
+      if (step <= 0) return;
+      const atEnd = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 6;
+      const current = Math.round(rail.scrollLeft / step);
+      const next = atEnd || current >= cards.length - 1 ? 0 : current + 1;
+      const target = cards[next]!.offsetLeft - first.offsetLeft;
+      activeIndexRef.current = next;
+      setActiveIndex(next);
+      rail.scrollTo({ left: target, behavior: "smooth" });
     };
-    const scheduleNext = () => {
-      timer = window.setTimeout(() => {
-        advanceToNextCard();
-        scheduleNext();
-      }, 3500);
-    };
-    scheduleNext();
-    return () => { if (timer) window.clearTimeout(timer); };
-  }, [autoScroll, isBrowseRail, itemCount]);
+
+    const timer = window.setInterval(() => {
+      const now = Date.now();
+      if (
+        document.visibilityState !== "visible" ||
+        hoveringRef.current ||
+        focusedRef.current ||
+        now - lastInteractionRef.current < RESUME_AFTER_MS
+      ) {
+        lastAdvance = now;
+        return;
+      }
+      if (now - lastAdvance < STEP_MS) return;
+      lastAdvance = now;
+      advance();
+    }, 250);
+
+    return () => window.clearInterval(timer);
+  }, [autoScroll, itemCount]);
+
+  const markInteraction = () => {
+    lastInteractionRef.current = Date.now();
+  };
 
   const moveByCard = (direction: -1 | 1) => {
     const rail = railRef.current;
-    const card = rail?.querySelector<HTMLElement>(".category-card");
-    if (!rail || !card) return;
-    const gap = Number.parseFloat(getComputedStyle(rail).columnGap) || 0;
-    const nextIndex = (activeIndex + direction + items.length) % items.length;
+    const cards = rail ? Array.from(rail.querySelectorAll<HTMLElement>(".category-card")) : [];
+    const first = cards[0];
+    if (!rail || !first || cards.length === 0) return;
+    const nextIndex = (activeIndex + direction + cards.length) % cards.length;
     activeIndexRef.current = nextIndex;
-    rail.scrollTo({ left: nextIndex * (card.offsetWidth + gap), behavior: "smooth" });
+    markInteraction();
+    rail.scrollTo({ left: cards[nextIndex]!.offsetLeft - first.offsetLeft, behavior: "smooth" });
     setActiveIndex(nextIndex);
-    setAutoScroll(false);
   };
 
   const browseChipHook = isBrowseRail ? " chip" : "";
@@ -152,31 +182,52 @@ export function CategoryChips({
         aria-label={isBrowseRail ? "Marketplace destinations and categories" : "Marketplace categories"}
         onScroll={(event) => {
           const rail = event.currentTarget;
-          const card = rail.querySelector<HTMLElement>(".category-card");
-          if (!card) return;
-          const gap = Number.parseFloat(getComputedStyle(rail).columnGap) || 0;
-          const nextIndex = Math.round(rail.scrollLeft / (card.offsetWidth + gap));
+          const cards = rail.querySelectorAll<HTMLElement>(".category-card");
+          if (cards.length < 2) return;
+          const step = cards[1]!.offsetLeft - cards[0]!.offsetLeft;
+          if (step <= 0) return;
+          const nextIndex = Math.min(cards.length - 1, Math.max(0, Math.round(rail.scrollLeft / step)));
           activeIndexRef.current = nextIndex;
           setActiveIndex(nextIndex);
         }}
         onPointerDown={(event) => {
+          markInteraction();
           if (!(event.target as HTMLElement).closest(".category-card-scroll-toggle")) pointerStartXRef.current = event.clientX;
         }}
         onPointerMove={(event) => {
           if (pointerStartXRef.current != null && Math.abs(event.clientX - pointerStartXRef.current) > 8) {
             pointerStartXRef.current = null;
-            setAutoScroll(false);
+            markInteraction();
           }
         }}
         onPointerUp={() => {
           pointerStartXRef.current = null;
+          markInteraction();
         }}
         onPointerCancel={() => {
           pointerStartXRef.current = null;
+          markInteraction();
         }}
-        onMouseEnter={() => setAutoScroll(false)}
+        onTouchStart={markInteraction}
+        onTouchMove={markInteraction}
+        onWheel={markInteraction}
+        onMouseEnter={() => {
+          hoveringRef.current = true;
+        }}
+        onMouseLeave={() => {
+          hoveringRef.current = false;
+          markInteraction();
+        }}
         onFocusCapture={(event) => {
-          if (!(event.target as HTMLElement).closest(".category-card-scroll-toggle")) setAutoScroll(false);
+          if ((event.target as HTMLElement).closest(".category-card-scroll-toggle")) return;
+          focusedRef.current = true;
+          markInteraction();
+        }}
+        onBlurCapture={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+            focusedRef.current = false;
+            markInteraction();
+          }
         }}
       >
       {items.map((item) => {
@@ -219,7 +270,10 @@ export function CategoryChips({
         aria-label={autoScroll ? "Pause automatic category scrolling" : "Resume automatic category scrolling"}
         aria-pressed={!autoScroll}
         onPointerDown={(event) => event.stopPropagation()}
-        onClick={() => setAutoScroll((current) => !current)}
+        onClick={() => {
+          markInteraction();
+          setAutoScroll((current) => !current);
+        }}
       >
         {autoScroll ? "Ⅱ" : "▶"}
       </button>
@@ -236,13 +290,14 @@ export function CategoryChips({
             aria-current={activeIndex === index ? "true" : undefined}
             onClick={() => {
               const rail = railRef.current;
-              const card = rail?.querySelector<HTMLElement>(".category-card");
-              if (!rail || !card) return;
-              const gap = Number.parseFloat(getComputedStyle(rail).columnGap) || 0;
-              activeIndexRef.current = index;
-              setActiveIndex(index);
-              setAutoScroll(false);
-              rail.scrollTo({ left: index * (card.offsetWidth + gap), behavior: "smooth" });
+              const cards = rail ? Array.from(rail.querySelectorAll<HTMLElement>(".category-card")) : [];
+              const first = cards[0];
+              if (!rail || !first || cards.length === 0) return;
+              const nextIndex = index % cards.length;
+              activeIndexRef.current = nextIndex;
+              setActiveIndex(nextIndex);
+              markInteraction();
+              rail.scrollTo({ left: cards[nextIndex]!.offsetLeft - first.offsetLeft, behavior: "smooth" });
             }}
           />
         ))}

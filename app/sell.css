@@ -756,7 +756,10 @@
   padding: 0 12px;
   margin-bottom: 14px;
 }
-.sl-search-box:focus-within { border-color: #8B5CF6; }
+.sl-search-box:focus-within {
+  border-color: #8B5CF6;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.22);
+}
 .sl-search-icon { color: #8A9BBF; flex-shrink: 0; }
 .sl-search-input {
   flex: 1;
@@ -924,6 +927,10 @@
   border-radius: 14px;
   background: rgba(11, 18, 36, 0.92);
   padding: 0 12px;
+}
+.sl-area-input-wrap:focus-within {
+  border-color: #8B5CF6;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.22);
 }
 .sl-area-pin { font-size: 16px; }
 .sl-area-input { flex: 1; min-width: 0; border: none; background: transparent; color: #fff; font-size: 14.5px; padding: 13px 10px; outline: none; }
@@ -1184,33 +1191,221 @@
 .sl-modal-topbar-title { font-size: 16px; font-weight: 800; color: #FFFFFF; }
 .sl-modal-topbar-sub { font-size: 12px; color: #A5B4D4; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-.sl-sheet-handle { width: 40px; height: 4px; border-radius: 2px; background: #273857; margin: 12px auto 0; }
-.sl-sheet-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px 8px; }
-.sl-sheet-title { font-size: 17px; font-weight: 800; color: #FFFFFF; }
-.sl-sheet-count { color: #A5B4D4; font-size: 12px; font-weight: 600; padding: 0 18px 10px; }
+/* List / location picker sheet: dark glass + violet accent so it reads as part
+   of the BROKA night field instead of a bare flat panel. */
+.sl-modal-sheet.sl-picker-sheet {
+  position: relative;
+  overflow: hidden;
+  max-height: min(88dvh, 780px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  border-color: rgba(139, 92, 246, 0.36);
+  background:
+    radial-gradient(120% 68% at 50% -12%, rgba(139, 92, 246, 0.24), transparent 62%),
+    radial-gradient(70% 40% at 100% 0%, rgba(34, 211, 238, 0.08), transparent 70%),
+    linear-gradient(180deg, #101A33 0%, #0A1122 100%);
+  box-shadow: 0 -22px 60px -28px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.sl-picker-sheet::before {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  content: "";
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 22%, rgba(196, 181, 253, 0.5), transparent 60%),
+    radial-gradient(1.5px 1.5px at 84% 14%, rgba(103, 232, 249, 0.4), transparent 60%),
+    radial-gradient(1.5px 1.5px at 62% 34%, rgba(196, 181, 253, 0.35), transparent 60%);
+  opacity: 0.7;
+}
+.sl-picker-sheet > * { position: relative; z-index: 1; }
 
-.sl-sheet-search-wrap { padding: 4px 18px 10px; }
-.sl-sheet-search { position: relative; display: flex; align-items: center; background: rgba(3, 4, 10, 0.7); border: 1px solid #273857; border-radius: 13px; padding: 0 12px; }
-.sl-sheet-search-icon { color: #8A9BBF; }
-.sl-sheet-search-input { flex: 1; min-width: 0; border: none; background: transparent; color: #fff; padding: 12px 10px; font-size: 14px; outline: none; }
-.sl-sheet-list { padding: 4px 14px 22px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
+.sl-sheet-handle {
+  flex-shrink: 0;
+  width: 42px;
+  height: 4px;
+  margin: 10px auto 0;
+  border-radius: 999px;
+  background: rgba(165, 180, 212, 0.4);
+}
+.sl-sheet-head {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px 12px 18px;
+}
+.sl-sheet-heading { display: flex; align-items: center; gap: 11px; min-width: 0; }
+.sl-sheet-heading-icon {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(139, 92, 246, 0.5);
+  border-radius: 12px;
+  color: #C4B5FD;
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.28), rgba(59, 130, 246, 0.16));
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.08);
+}
+.sl-sheet-heading-copy { min-width: 0; }
+.sl-sheet-kicker {
+  display: block;
+  margin-bottom: 2px;
+  color: #A78BFA;
+  font: 800 9.5px/1.2 var(--font-space-grotesk, var(--font-inter, sans-serif));
+  letter-spacing: 1.5px;
+}
+.sl-sheet-title {
+  margin: 0;
+  color: #FFFFFF;
+  font: 700 18px/1.15 var(--font-space-grotesk, var(--font-inter, sans-serif));
+  letter-spacing: -0.015em;
+}
+.sl-sheet-head-tools { display: flex; flex-shrink: 0; align-items: center; gap: 8px; }
+.sl-sheet-count {
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  height: 26px;
+  padding: 0 9px;
+  border: 1px solid rgba(139, 92, 246, 0.4);
+  border-radius: 999px;
+  color: #DDD6FE;
+  background: rgba(139, 92, 246, 0.14);
+  font: 700 12px/1 var(--font-inter, sans-serif);
+  font-variant-numeric: tabular-nums;
+}
+.sl-sheet-close {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #273857;
+  border-radius: 11px;
+  color: #C8D2E8;
+  background: rgba(17, 29, 53, 0.8);
+  cursor: pointer;
+  transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+}
+.sl-sheet-close:hover { border-color: rgba(139, 92, 246, 0.65); color: #fff; background: rgba(139, 92, 246, 0.18); }
+.sl-sheet-close:active { transform: scale(0.94); }
+
+.sl-sheet-search-wrap { flex-shrink: 0; padding: 0 16px 12px; }
+.sl-sheet-search {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 8px 0 12px;
+  border: 1px solid #273857;
+  border-radius: 14px;
+  background: rgba(3, 4, 10, 0.62);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+.sl-sheet-search:focus-within {
+  border-color: #8B5CF6;
+  background: rgba(11, 18, 36, 0.92);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.22);
+}
+.sl-sheet-search-icon { flex-shrink: 0; color: #8A9BBF; }
+.sl-sheet-search-input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 10px;
+  border: none;
+  outline: none;
+  color: #fff;
+  background: transparent;
+  font-size: 14px;
+}
+.sl-sheet-search-input::placeholder { color: #7E90B5; }
+.sl-sheet-search-input::-webkit-search-cancel-button { display: none; }
+.sl-sheet-search-clear {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  color: #A5B4D4;
+  background: rgba(39, 56, 87, 0.7);
+  cursor: pointer;
+}
+.sl-sheet-search-clear:hover { color: #fff; background: rgba(139, 92, 246, 0.35); }
+
+.sl-sheet-list {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 7px;
+  min-height: 0;
+  padding: 2px 16px 18px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(139, 92, 246, 0.5) transparent;
+}
+.sl-sheet-list::-webkit-scrollbar { width: 5px; }
+.sl-sheet-list::-webkit-scrollbar-track { background: transparent; }
+.sl-sheet-list::-webkit-scrollbar-thumb { border-radius: 999px; background: rgba(139, 92, 246, 0.5); }
 .sl-sheet-option {
   display: flex;
+  flex: 0 0 auto;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 13px 12px;
-  border-radius: 12px;
-  border: 1px solid transparent;
-  background: transparent;
-  color: #E3D9F7;
-  font-size: 14px;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid rgba(39, 56, 87, 0.85);
+  border-radius: 14px;
+  color: #E9E3FA;
+  background: rgba(17, 29, 53, 0.62);
+  font-size: 14.5px;
+  font-weight: 600;
   text-align: left;
   cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease, transform 0.12s ease;
 }
-.sl-sheet-option:hover { background: rgba(17, 29, 53, 0.85); }
-.sl-sheet-option-selected { background: rgba(139, 92, 246, 0.15); border-color: rgba(139, 92, 246, 0.6); }
-.sl-sheet-empty { text-align: center; padding: 26px; color: #A5B4D4; font-size: 13px; }
+.sl-sheet-option:hover { border-color: rgba(139, 92, 246, 0.5); background: rgba(23, 38, 69, 0.92); }
+.sl-sheet-option:active { transform: scale(0.99); }
+.sl-sheet-option-selected {
+  border-color: rgba(139, 92, 246, 0.75);
+  color: #FFFFFF;
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.26), rgba(59, 130, 246, 0.14));
+  box-shadow: 0 0 0 1px rgba(139, 92, 246, 0.18), inset 0 1px rgba(255, 255, 255, 0.07);
+}
+.sl-sheet-option-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sl-sheet-option-check {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  color: #fff;
+  background: #8B5CF6;
+  box-shadow: 0 0 12px rgba(139, 92, 246, 0.6);
+}
+.sl-sheet-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 30px 20px;
+  color: #A5B4D4;
+  font-size: 13px;
+  text-align: center;
+}
+.sl-sheet-empty-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #273857;
+  border-radius: 50%;
+  color: #8A9BBF;
+  background: rgba(17, 29, 53, 0.7);
+}
 
 /* ── Listing fee & premium upsell ─────────────────────────────────── */
 
@@ -1426,7 +1621,10 @@
   padding: 12px 16px;
   outline: none;
 }
-.sl-zcomposer-input:focus { border-color: #8B5CF6; }
+.sl-zcomposer-input:focus {
+  border-color: #8B5CF6;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.22);
+}
 .sl-zcomposer-send {
   width: 50px;
   height: 50px;
@@ -1522,7 +1720,11 @@
   font-weight: 600;
 }
 
-:focus-visible { outline: 2px solid #22D3EE; outline-offset: 2px; }
+/* Keyboard focus ring for controls. Form fields are excluded: they live inside
+   styled wrappers that already light up via :focus-within, and their own
+   `outline: none` should win instead of drawing a second rectangle inside the
+   rounded field (the cyan box that used to appear around every focused input). */
+:focus-visible:not(input):not(textarea):not(select) { outline: 2px solid #22D3EE; outline-offset: 2px; }
 
 @keyframes sl-rotate { to { transform: rotate(360deg); } }
 @keyframes sl-pulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }

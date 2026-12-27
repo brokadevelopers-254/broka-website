@@ -240,6 +240,7 @@ export function ModalShell({
   variant = "sheet",
   closeOnBackdrop = true,
   testId,
+  panelClassName = "",
 }: {
   open: boolean;
   onClose: () => void;
@@ -248,6 +249,7 @@ export function ModalShell({
   variant?: "sheet" | "dialog" | "fullscreen";
   closeOnBackdrop?: boolean;
   testId?: string;
+  panelClassName?: string;
 }) {
   const [mounted, setMounted] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -337,7 +339,7 @@ export function ModalShell({
         aria-labelledby={label ? undefined : titleId}
         data-testid={testId}
         tabIndex={-1}
-        className={`sl-modal sl-modal-${variant}`}
+        className={`sl-modal sl-modal-${variant}${panelClassName ? ` ${panelClassName}` : ""}`}
       >
         {children}
       </div>
