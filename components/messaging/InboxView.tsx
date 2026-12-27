@@ -11,6 +11,7 @@ import { useSessionUser } from "@/lib/auth/use-session-user";
 import type { SessionUser } from "@/lib/auth/shared";
 import { accountMessagesPath } from "@/lib/notifications";
 
+import { AppPromo } from "@/components/app-promo/AppPromo";
 import { AccountTabs } from "./AccountTabs";
 import { ConversationList } from "./ConversationList";
 
@@ -48,6 +49,7 @@ export function InboxView({ initialUser }: { initialUser: SessionUser | null }) 
           <p>Your conversations with sellers and stores on BROKA.</p>
         </div>
       </header>
+      <AppPromo feature="calls" />
       <ConversationList userId={user.id} />
       <p className="mh-app-note">
         Chats about listings outside stores, and Zeno&apos;s messages, are in the BROKA app.

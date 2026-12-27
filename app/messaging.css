@@ -1411,3 +1411,7 @@
 }
 .msg-reply-expectation svg { flex: none; margin-top: 2px; color: #54d7e9; }
 .msg-thread-optin { display: grid; }
+
+/* Slim call promo between the chat header and the messages. */
+.msg-call-promo { padding: 0 12px 8px; }
+@media (min-width: 640px) { .msg-call-promo { padding: 0 16px 10px; } }

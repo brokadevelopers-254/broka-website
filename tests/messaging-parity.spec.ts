@@ -48,6 +48,9 @@ test("account Messages lists the buyer's conversations, with unread badges and t
   await page.goto("/account/messages");
   await expect(page.getByTestId("inbox-view")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Messages", level: 1 })).toBeVisible();
+  // The app's calling is promoted in the inbox, with a preview link.
+  await expect(page.getByTestId("app-promo-calls")).toBeVisible();
+  await expect(page.getByTestId("app-promo-cta-calls")).toHaveAttribute("href", "/download?feature=calls#calls");
 
   // Account tabs carry the summary counts.
   const tabs = page.getByTestId("account-tabs");
@@ -67,6 +70,12 @@ test("account Messages lists the buyer's conversations, with unread badges and t
   await expect(page).toHaveURL(/\/negotiate\?listing=listing-1/);
   await expect(page.getByTestId("messaging-thread")).toBeVisible();
   await expect(page.getByTestId("negotiation-messages")).toContainText("Yes, it is available.");
+  // Inside the chat, a slim promo points at voice/video calling in the app.
+  await expect(page.locator(".msg-call-promo").getByTestId("app-promo-calls")).toBeVisible();
+  await expect(page.locator(".msg-call-promo").getByTestId("app-promo-cta-calls")).toHaveAttribute(
+    "href",
+    "/download?feature=calls#calls",
+  );
 
   // On a wide screen the buyer's conversations sit beside the open one.
   await page.setViewportSize({ width: 1280, height: 900 });
@@ -146,6 +155,7 @@ test("store owner workspace lists customers, opens a thread and replies as the s
   await expect(page.getByTestId("seller-messages")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Conversations", level: 1 })).toBeVisible();
   await expect(page.getByTestId("seller-messages")).toContainText("1 waiting for a reply");
+  await expect(page.getByTestId("app-promo-calls")).toBeVisible();
 
   const rows = page.getByTestId("store-thread");
   await expect(rows).toHaveCount(1);
@@ -189,6 +199,7 @@ test("a buyer messages a store directly at /negotiate?store= without a listing",
   await page.goto("/negotiate?store=store-1");
   await expect(page.getByTestId("messaging-thread")).toBeVisible();
   await expect(page.getByTestId("messaging-thread")).toContainText("Sound Hub Kenya");
+  await expect(page.getByTestId("app-promo-calls")).toBeVisible();
 
   await page.getByTestId("chat-input").fill("Hello, do you have wireless headphones in stock?");
   await page.getByTestId("chat-send").click();

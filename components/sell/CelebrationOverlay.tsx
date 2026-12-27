@@ -1,18 +1,17 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Check } from "lucide-react";
+import { Check } from "lucide-react";
+import { AppPromo } from "@/components/app-promo/AppPromo";
 
 const CONFETTI_COLORS = ["#8B5CF6", "#22D3EE", "#F472B6", "#10B981", "#FFD166"];
 
 /** Port of _Celebration on sell_zeno_alert_screen.dart. */
 export function CelebrationOverlay({
   name,
-  onDashboard,
   onHome,
 }: {
   name: string;
-  onDashboard: () => void;
   onHome: () => void;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -88,14 +87,9 @@ export function CelebrationOverlay({
 
         {showActions && (
           <div className="sl-celebrate-actions">
-            <button type="button" className="sl-whatnext-card" data-testid="sell-open-dashboard" onClick={onDashboard}>
-              <span className="sl-whatnext-orb" aria-hidden="true">📊</span>
-              <span className="sl-whatnext-text">
-                <span className="sl-whatnext-title">Open my Seller Dashboard</span>
-                <span className="sl-whatnext-sub">Track views, buyer interest and deals - and get Zeno&apos;s tips on pricing.</span>
-              </span>
-              <ArrowRight size={20} color="#A78BFA" aria-hidden="true" />
-            </button>
+            {/* The Seller Dashboard is in the app only, so the next step is
+                the app - with a preview of what it unlocks. */}
+            <AppPromo feature="seller-dashboard" />
             <button type="button" className="sl-link-btn sl-celebrate-home" data-testid="sell-back-home" onClick={onHome}>
               Back to Home
             </button>

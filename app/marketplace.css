@@ -739,3 +739,11 @@
   .browse-search .sform-btn,
   .browse-search .sform-btn:hover { transition: none; transform: none; }
 }
+
+/* On a wide screen the filter sheet is a centred dialog rather than a bottom
+   sheet: the same panel the category filter bar's Filters button opens. */
+@media (min-width: 700px) {
+  .mobile-filter-layer { align-items: center; justify-content: center; padding: 28px; }
+  .mobile-filter-drawer { width: min(540px, 100%); max-height: min(780px, 88dvh); border: 1px solid var(--c-rule-2); border-radius: 24px; }
+  .mobile-filter-footer { border-radius: 0 0 24px 24px; }
+}

@@ -27,5 +27,6 @@ export async function getCategoryZone(name: string): Promise<{ category: Categor
   const category = tree.find((node) => node.name.toLowerCase() === name.toLowerCase()) ?? null;
   if (!category) return { category: null, subcategories: [], filters: [] };
   const filters = await getCategoryFilters(category.id);
-  return { category, subcategories: category.subcategories, filters };
+  // Leaf categories come back from the API without a `subcategories` key.
+  return { category, subcategories: category.subcategories ?? [], filters };
 }

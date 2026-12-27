@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Explore the BROKA mobile app",
-  description: "Try two BROKA app screens in your browser: the home screen and a full listing with seller metrics, deal terms and Zeno Insight.",
+  description: "Try BROKA app screens in your browser: the home screen and a full listing, plus the Seller Dashboard, store dashboard and calling in chat that only the app has.",
   path: "/app-preview",
 });
 

@@ -1072,41 +1072,58 @@ body { background-color: #05060d; }
 /* ================================================================
    CATEGORY ZONE · app-parity category navigation and filters
    ================================================================ */
-.category-zone-controls { position: relative; display: grid; gap: 16px; margin: 22px 0 28px; padding: 20px; border: 1px solid rgba(139,117,255,.22); border-radius: 22px; background: linear-gradient(145deg, rgba(13,18,39,.92), rgba(6,10,24,.84)); box-shadow: inset 0 1px rgba(255,255,255,.05), 0 24px 60px -42px rgba(83,68,215,.8); }
-.category-zone-controls-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; }.category-zone-controls-head h2 { margin-top: 5px; color: #f0f1fa; font: 700 clamp(20px, 3vw, 28px)/1.05 var(--f-display); letter-spacing: -.04em; }.category-zone-clear { color: #b6aaff; font: 600 11px var(--f-ui); white-space: nowrap; }
-.subcategory-rail { display: flex; gap: 8px; overflow-x: auto; padding: 2px 1px 8px; scrollbar-width: thin; scrollbar-color: rgba(139,117,255,.35) transparent; }.subcategory-chip { flex: 0 0 auto; min-height: 42px; padding: 12px 16px; border: 1px solid rgba(195,202,226,.16); border-radius: 999px; color: #aeb9d4; background: rgba(10,15,31,.8); font: 600 12px/1 var(--f-ui); transition: border-color .16s ease, color .16s ease, background .16s ease, transform .16s ease; }.subcategory-chip:hover { border-color: rgba(139,117,255,.55); color: #fff; transform: translateY(-1px); }.subcategory-chip.active { border-color: transparent; color: #fff; background: linear-gradient(120deg, #7c5cff, #22c9f0); box-shadow: 0 10px 24px -14px rgba(34,201,240,.8); }
-.category-filter-details { border-top: 1px solid rgba(195,202,226,.1); padding-top: 13px; }.category-filter-details summary { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; color: #c6d1ea; font: 700 11px var(--f-ui); letter-spacing: .08em; text-transform: uppercase; list-style: none; }.category-filter-details summary::-webkit-details-marker { display: none; }.category-filter-details summary span { display: grid; place-items: center; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 999px; color: #fff; background: #7c5cff; font-size: 10px; letter-spacing: 0; }
-.category-filter-form { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }.category-filter-form label { display: grid; gap: 7px; min-width: 0; color: #9aa6c1; font: 600 10px var(--f-ui); letter-spacing: .08em; text-transform: uppercase; }.category-filter-form input, .category-filter-form select { width: 100%; min-height: 44px; padding: 0 11px; border: 1px solid rgba(195,202,226,.16); border-radius: 11px; outline: none; color: #e7eaf5; background: rgba(20,27,52,.85); font: 13px var(--f-ui); text-transform: none; letter-spacing: 0; }.category-filter-form input:focus, .category-filter-form select:focus { border-color: #8b75ff; box-shadow: 0 0 0 3px rgba(124,92,255,.14); }.category-filter-form button { align-self: end; min-height: 44px; border: 0; border-radius: 11px; color: #fff; background: linear-gradient(120deg, #7358e9, #22aeda); font: 700 12px var(--f-ui); cursor: pointer; }
-@media (max-width: 780px) { .category-zone-controls { padding: 16px; margin-top: 18px; }.category-filter-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }.category-filter-form button { grid-column: 1 / -1; } }
-@media (max-width: 460px) { .category-zone-controls-head { align-items: start; flex-direction: column; gap: 8px; }.category-filter-form { grid-template-columns: 1fr; }.category-filter-form button { grid-column: auto; } }
-
-/* Dedicated category pages are focused zones: no global category shelf and no boxed subcategory widget. */
+/* ================================================================
+   CATEGORY ZONE · app-parity category navigation and filters
+   One compact bar: [Filters (n)] + removable active chips + Clear all.
+   Every field lives in the filter sheet (MobileFilterDrawer), the same
+   sheet the search bar and the app open.
+   ================================================================ */
+.subcategory-rail { display: flex; gap: 8px; overflow-x: auto; padding: 2px 1px 8px; scrollbar-width: thin; scrollbar-color: rgba(139,117,255,.35) transparent; }
+.subcategory-chip { flex: 0 0 auto; min-height: 42px; padding: 12px 16px; border: 1px solid rgba(195,202,226,.16); border-radius: 999px; color: #aeb9d4; background: rgba(10,15,31,.8); font: 600 12px/1 var(--f-ui); transition: border-color .16s ease, color .16s ease, background .16s ease, transform .16s ease; }
+.subcategory-chip:hover { border-color: rgba(139,117,255,.55); color: #fff; transform: translateY(-1px); }
+.subcategory-chip.active { border-color: transparent; color: #fff; background: linear-gradient(120deg, #7c5cff, #22c9f0); box-shadow: 0 10px 24px -14px rgba(34,201,240,.8); }
+.subcategory-chip:focus-visible { outline: 2px solid #c5b8ff; outline-offset: 3px; }
 .category-hero-listing .category-listing-hero { padding-bottom: 18px; }
-.category-zone-controls { display: grid; gap: 9px; margin: 0 0 20px; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
-.category-zone-controls .subcategory-rail { margin: 0 -4px; padding: 3px 4px 7px; }
-.category-zone-controls .subcategory-chip { min-height: 44px; padding-inline: 19px; background: rgba(12, 21, 43, .78); }
-.category-zone-controls .subcategory-chip.active { background: linear-gradient(120deg, #22c9f0, #7c5cff); }
-.category-filter-chip-group { display: grid; gap: 7px; }
-.category-filter-chip-label { color: #aeb9d4; font: 700 10px/1 var(--f-ui); letter-spacing: .09em; text-transform: uppercase; }
-.category-filter-chips { display: flex; gap: 8px; overflow-x: auto; padding: 2px 1px 7px; scrollbar-width: thin; scrollbar-color: rgba(139,117,255,.35) transparent; }
-.category-filter-chip { flex: 0 0 auto; min-height: 42px; padding: 12px 18px; border: 1px solid rgba(195,202,226,.16); border-radius: 999px; color: #aeb9d4; background: rgba(10,15,31,.8); font: 600 12px/1 var(--f-ui); text-decoration: none; transition: border-color .16s ease, color .16s ease, background .16s ease, transform .16s ease, box-shadow .16s ease; }
-.category-filter-chip:hover { border-color: rgba(139,117,255,.55); color: #fff; transform: translateY(-1px); }
-.category-filter-chip.active { border-color: transparent; color: #fff; background: linear-gradient(120deg, #22c9f0, #7c5cff); box-shadow: 0 10px 24px -14px rgba(34,201,240,.8); }
-.category-filter-chip:focus-visible { outline: 2px solid #c5b8ff; outline-offset: 3px; }
-.category-results-agriculture .category-zone-controls { border-color: rgba(72, 200, 139, .22); background: linear-gradient(145deg, rgba(12, 32, 31, .92), rgba(6, 18, 23, .86)); box-shadow: inset 0 1px rgba(255,255,255,.05), 0 24px 60px -42px rgba(45, 190, 124, .62); }
-.category-results-agriculture .subcategory-chip.active,
-.category-results-agriculture .category-filter-chip.active { background: linear-gradient(120deg, #2fb879, #d0a94f); box-shadow: 0 10px 24px -14px rgba(71, 207, 137, .8); }
-.category-results-agriculture .subcategory-chip:hover,
-.category-results-agriculture .category-filter-chip:hover { border-color: rgba(91, 217, 151, .62); }
-.category-results-agriculture .category-zone-clear { color: #9ee2b4; }
-.category-filter-details { margin-top: 0; padding-top: 4px; border-top: 0; }
-.category-filter-details summary { min-height: 38px; padding: 0 3px; color: #aeb9d4; font-size: 10px; }
-.category-zone-clear { justify-self: start; margin: -2px 0 3px 3px; color: #b6aaff; font: 600 11px var(--f-ui); }
+.category-filter-bar-wrap { display: grid; gap: 9px; margin: 0 0 18px; }
+.category-filter-bar-wrap .subcategory-rail { margin: 0 -4px; padding: 3px 4px 4px; }
+.category-filter-bar-wrap .subcategory-chip { min-height: 44px; padding-inline: 19px; background: rgba(12, 21, 43, .78); }
+.category-filter-bar-wrap .subcategory-chip.active { background: linear-gradient(120deg, #22c9f0, #7c5cff); }
+.category-filter-bar { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.category-filter-bar .mobile-filter-trigger--bar {
+  display: inline-flex; flex: 0 0 auto; width: auto; min-height: 42px; padding: 0 14px; gap: 7px;
+  border-radius: 999px; border: 1px solid rgba(139,117,255,.45);
+  background: linear-gradient(135deg, rgba(139,92,246,.24), rgba(59,130,246,.14));
+  color: #f1edff; font: 700 12.5px/1 var(--f-ui); box-shadow: inset 0 1px rgba(255,255,255,.06);
+}
+.category-filter-bar .mobile-filter-trigger--bar:hover { border-color: rgba(170,148,255,.8); background: linear-gradient(135deg, rgba(139,92,246,.34), rgba(59,130,246,.2)); }
+.category-filter-bar .mobile-filter-trigger--bar:focus-visible { outline: 2px solid #c5b8ff; outline-offset: 2px; }
+.category-filter-bar .mobile-filter-trigger--bar .mobile-filter-count { min-width: 19px; height: 19px; font-size: 10px; background: linear-gradient(135deg, #8B5CF6, #3B82F6); }
+.category-active-filters { display: flex; align-items: center; gap: 7px; flex: 1; min-width: 0; overflow-x: auto; padding: 2px 1px; scrollbar-width: none; }
+.category-active-filters::-webkit-scrollbar { display: none; }
+.category-active-chip {
+  display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto; min-height: 36px; padding: 0 10px 0 12px;
+  border: 1px solid rgba(166,148,255,.45); border-radius: 999px; background: rgba(124,92,255,.16);
+  color: #e9e3ff; font: 600 12px/1 var(--f-ui); text-decoration: none; white-space: nowrap;
+  transition: border-color .16s ease, background .16s ease;
+}
+.category-active-chip:hover { border-color: rgba(190,176,255,.85); background: rgba(124,92,255,.3); color: #fff; }
+.category-active-chip svg { flex: none; color: #c9bcff; }
+.category-active-chip:focus-visible { outline: 2px solid #c5b8ff; outline-offset: 2px; }
+.category-filter-hint { flex: 1; min-width: 0; margin: 0; color: #8d95b4; font: 500 12px/1.3 var(--f-ui); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.category-filter-clear { flex: 0 0 auto; padding: 8px 4px; color: #b6aaff; font: 600 12px/1 var(--f-ui); text-decoration: none; white-space: nowrap; }
+.category-filter-clear:hover { color: #fff; }
+.category-filter-clear:focus-visible { outline: 2px solid #c5b8ff; outline-offset: 2px; border-radius: 6px; }
+.category-results-agriculture .subcategory-chip.active { background: linear-gradient(120deg, #2fb879, #d0a94f); box-shadow: 0 10px 24px -14px rgba(71, 207, 137, .8); }
+.category-results-agriculture .subcategory-chip:hover { border-color: rgba(91, 217, 151, .62); }
+.category-results-agriculture .category-filter-bar .mobile-filter-trigger--bar { border-color: rgba(91, 217, 151, .42); background: linear-gradient(135deg, rgba(47,184,121,.22), rgba(208,169,79,.14)); }
+.category-results-agriculture .category-active-chip { border-color: rgba(91, 217, 151, .42); background: rgba(47,184,121,.16); color: #e6fff2; }
+.category-results-agriculture .category-filter-clear { color: #9ee2b4; }
 @media (max-width: 700px) {
   .category-hero-listing .category-listing-hero { padding-bottom: 8px; }
-  .category-zone-controls { margin-bottom: 13px; }
-  .category-zone-controls .subcategory-rail { margin-inline: -12px; padding-inline: 12px; }
-  .category-zone-controls .subcategory-chip { min-height: 44px; padding-inline: 18px; }
+  .category-filter-bar-wrap { margin-bottom: 12px; }
+  .category-filter-bar-wrap .subcategory-rail { margin-inline: -12px; padding-inline: 12px; }
+  .category-filter-bar-wrap .subcategory-chip { min-height: 44px; padding-inline: 18px; }
+  .category-filter-hint { display: none; }
 }
 
 /* Category artwork is decorative: keep the left text column clear and veil the image into BROKA's night field. */
@@ -1167,7 +1184,6 @@ body { background-color: #05060d; }
   background: rgba(8,10,20,.62); color: var(--c-text-2); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
 }
 .sort-select select:hover, .sort-select select:focus-visible { border-color: rgba(166,148,255,.45); color: var(--c-text); }
-.category-zone-controls--facet { margin-bottom: 4px; }
 
 /* Filter sheet chips and price pair (the markup existed without any styling). */
 .mobile-filter-field legend { padding: 0; margin-bottom: 8px; color: var(--c-text-2); font: 600 12px var(--f-ui); }

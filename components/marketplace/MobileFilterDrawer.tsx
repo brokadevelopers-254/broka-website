@@ -46,6 +46,8 @@ export type MobileFilterDrawerProps = {
   location?: string;
   sort: MarketplaceSort;
   iconOnly?: boolean;
+  /** "bar": a labelled pill for the category filter bar (always visible, desktop included). */
+  variant?: "icon" | "bar";
   deferApply?: boolean;
   /**
    * The category's own filter fields (storage, RAM, mileage...), shown in the
@@ -79,6 +81,7 @@ export function MobileFilterDrawer({
   location,
   sort,
   iconOnly = false,
+  variant = "icon",
   deferApply = false,
   fields = [],
   attributes = {},
@@ -103,8 +106,8 @@ export function MobileFilterDrawer({
   const fieldNames = new Set(fields.map((field) => field.field_name));
   const appliedFieldCount = Object.entries(attributes).filter(([name, value]) => fieldNames.has(name) && (typeof value === "string" ? value : value.min != null || value.max != null)).length;
   const activeCount = (deferApply
-    ? [local.condition, local.minPrice || local.maxPrice, local.location, sortParam(local.sort)].filter(Boolean).length
-    : [condition, minPrice != null || maxPrice != null, location, sortParam(sort)].filter(Boolean).length) + appliedFieldCount;
+    ? [local.condition, local.minPrice || local.maxPrice, local.location].filter(Boolean).length
+    : [condition, minPrice != null || maxPrice != null, location].filter(Boolean).length) + appliedFieldCount;
 
   useEffect(() => {
     setLocal({
@@ -209,14 +212,15 @@ export function MobileFilterDrawer({
       <button
         ref={triggerRef}
         type="button"
-        className={`mobile-filter-trigger${iconOnly ? " mobile-filter-trigger--icon" : ""}`}
+        className={`mobile-filter-trigger${iconOnly ? " mobile-filter-trigger--icon" : ""}${variant === "bar" ? " mobile-filter-trigger--bar" : ""}`}
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-label={iconOnly ? `Filters and sort${activeCount ? `, ${activeCount} active` : ""}` : undefined}
+        data-testid={variant === "bar" ? "category-filters-trigger" : undefined}
       >
-        <SlidersHorizontal size={17} aria-hidden="true" />
-        <span className={iconOnly ? "sr-only" : undefined}>Filters & sort</span>
+        <SlidersHorizontal size={16} aria-hidden="true" />
+        <span className={iconOnly ? "sr-only" : undefined}>{variant === "bar" ? "Filters" : "Filters & sort"}</span>
         {activeCount > 0 && <span className="mobile-filter-count">{activeCount}</span>}
       </button>
       {open && createPortal(

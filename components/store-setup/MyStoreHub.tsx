@@ -47,6 +47,7 @@ import { StoreShareCard } from "./StoreShareCard";
 import { StoreBillingFlow } from "./StoreBillingFlow";
 import { StoreEditView } from "./StoreEditView";
 import { useNotificationSummary } from "@/components/messaging/useNotificationSummary";
+import { AppPromo } from "@/components/app-promo/AppPromo";
 import { sellerMessagesPath } from "@/lib/notifications";
 
 export function MyStoreHub({ user }: { user: SessionUser }) {
@@ -266,6 +267,9 @@ export function MyStoreHub({ user }: { user: SessionUser }) {
           <span>Add a product</span>
         </Link>
       </div>
+
+      {/* Store visitors, orders and campaigns are in the app's store dashboard. */}
+      <AppPromo feature="store-dashboard" />
 
       {store.billing != null && (
         <div className="ss-checkout-card" style={{ marginTop: 16 }} data-testid="store-plan-card">

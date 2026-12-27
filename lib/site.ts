@@ -29,8 +29,12 @@ export const SOCIAL = {
   tiktok: "https://www.tiktok.com/@realbroka",
 } as const;
 
-/** Android app package served directly from this website. */
-export const APP_DOWNLOAD_URL = "/downloads/app-arm64-v8a-release.apk";
+/**
+ * Android app download. Served by the /download/android route handler, which
+ * streams the current release on our own domain - the release host and
+ * repository are never shown to visitors.
+ */
+export const APP_DOWNLOAD_URL = "/download/android";
 
 export const mailto = (address: string, subject?: string) =>
   `mailto:${address}${subject ? `?subject=${encodeURIComponent(subject)}` : ""}`;
