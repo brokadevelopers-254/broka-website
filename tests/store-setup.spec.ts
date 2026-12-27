@@ -253,6 +253,41 @@ test.describe("online store setup", () => {
     const directoryCta = page.getByTestId("directory-store-cta");
     await expect(directoryCta).toHaveText(/Manage my store/);
     await expect(directoryCta).toHaveAttribute("href", "/store-manage");
+
+    // The sell page used to hard-code "Open your online store" as its primary
+    // action. Listing creation is always first; a shop owner manages the shop
+    // they already have instead of being offered another one.
+    await page.goto("/sell", { waitUntil: "networkidle" });
+    const sellActions = page.locator(".page-hero-actions a");
+    await expect(sellActions.first()).toHaveText(/Create a listing/);
+    await expect(sellActions.first()).toHaveAttribute("href", "/sell/listing");
+    const sellStoreCta = page.getByTestId("sell-hero-store-cta");
+    await expect(sellStoreCta).toHaveText(/Manage my store/);
+    await expect(sellStoreCta).toHaveAttribute("href", "/store-manage");
+    await expect(page.locator("main")).not.toContainText("Open your online store");
+
+    const sellPaths = page.locator(".sell-route-path");
+    await expect(sellPaths.first()).toContainText("Create a listing");
+    await expect(sellPaths.nth(1)).toContainText("Manage your online store");
+    await expect(sellPaths.nth(1).getByRole("link")).toHaveAttribute("href", "/store-manage");
+    await expect(sellPaths.nth(2).getByRole("link")).toHaveText(/Go to your account/);
+  });
+
+  test("the sell page leads with creating a listing and offers a store second", async ({ page, request }) => {
+    await resetMock(request);
+    await page.goto("/sell", { waitUntil: "networkidle" });
+
+    const sellActions = page.locator(".page-hero-actions a");
+    await expect(sellActions.first()).toHaveText(/Create a listing/);
+    await expect(sellActions.first()).toHaveAttribute("href", "/sell/listing");
+    const storeCta = page.getByTestId("sell-hero-store-cta");
+    await expect(storeCta).toHaveText(/Open your online store/);
+    await expect(storeCta).toHaveAttribute("href", "/store-entry");
+
+    const sellPaths = page.locator(".sell-route-path");
+    await expect(sellPaths.first()).toContainText("Create a listing");
+    await expect(sellPaths.nth(1)).toContainText("Open your online store");
+    await expect(sellPaths.nth(2).getByRole("link")).toHaveText(/Sign in to message buyers/);
   });
 
   test("needsBusiness gate and 5-step business setup with validations and prefill", async ({ page, context, request }) => {

@@ -179,6 +179,36 @@ test("mobile marketplace category artwork uses moderate landscape cards", async 
   expect(overlaps(next!, label!), "the carousel arrow should not cover the category label").toBe(false);
 });
 
+test("browse category rail drops Trending and scrolls horizontally at every width", async ({ page }) => {
+  for (const width of [375, 768, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/browse", { waitUntil: "domcontentloaded" });
+
+    const rail = page.locator(".browse-v0-category-rail");
+    await expect(rail).toBeVisible();
+    // The Trending destination card is gone; the first card is the shop directory.
+    await expect(rail.locator(".category-card", { hasText: "Trending" })).toHaveCount(0);
+    await expect(rail.locator(".category-card").first()).toContainText("Stores");
+
+    const metrics = await rail.evaluate((el) => {
+      const cs = getComputedStyle(el);
+      return {
+        display: cs.display,
+        overflowX: cs.overflowX,
+        scrollWidth: el.scrollWidth,
+        clientWidth: el.clientWidth,
+      };
+    });
+    expect(metrics.display, `rail should be a flex row at ${width}px`).toBe("flex");
+    expect(metrics.overflowX, `rail should allow horizontal scroll at ${width}px`).toBe("auto");
+    expect(metrics.scrollWidth, `cards should overflow the rail at ${width}px`).toBeGreaterThan(metrics.clientWidth + 100);
+
+    await rail.evaluate((el) => { el.scrollLeft = 260; });
+    await expect.poll(() => rail.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
+  }
+});
+
 test("homepage explains the Discover–Compare–Connect flow", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.emulateMedia({ reducedMotion: "reduce" });

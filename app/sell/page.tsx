@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, MessageCircle, Store, Tag } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
+import { SellHeroActions } from "@/components/sell/SellHeroActions";
+import { SellPaths } from "@/components/sell/SellPaths";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -10,22 +12,15 @@ export const metadata: Metadata = pageMetadata({
   path: "/sell",
 });
 
-const paths = [
-  { index: "01", icon: Store, title: "Open your online store", body: "Your own shop link, logo, photos and catalogue in one place. Set it up right here on the web — no app download needed.", href: "/store-entry", label: "Open your online store" },
-  { index: "02", icon: Tag, title: "Create a listing", body: "Photograph what you sell, add a clear price and location, and publish it to buyers across Kenya.", href: "/sell/listing", label: "Create a listing" },
-  { index: "03", icon: MessageCircle, title: "Answer buyer questions directly", body: "Chat with buyers right here on BROKA. Agree the price, handover and payment directly with each buyer.", href: "/account?next=/browse", label: "Sign in to message buyers" },
-];
-
 export default function SellPage() {
   return (
     <>
       <PageHero
         eyebrow="For sellers / BROKA marketplace"
         headline="Sell more, with a shop of your own."
-        sub="Create your account, open your online store and list your products right here on BROKA. Message buyers directly and agree sales and payments together — BROKA does not process or hold funds."
+        sub="List your products right here on BROKA and reach buyers across Kenya. Open an online store when you want your own shop link, message buyers directly and agree sales and payments together — BROKA does not process or hold funds."
       >
-        <Link href="/store-entry" className="btn btn-primary"><Store size={17} /> Open your online store <ArrowRight size={17} /></Link>
-        <Link href="/sell/listing" className="btn btn-ghost">Create a listing</Link>
+        <SellHeroActions />
       </PageHero>
 
       <section className="sec sell-route-intro" aria-labelledby="sell-route-title">
@@ -37,16 +32,7 @@ export default function SellPage() {
 
       <section className="sec sell-route-paths" aria-label="Seller paths">
         <div className="wrap">
-          <div className="sell-route-path-grid">
-            {paths.map(({ index, icon: Icon, title, body, href, label }) => (
-              <article key={title} className="sell-route-path">
-                <div className="sell-route-path-top"><span>{index}</span><Icon size={19} /></div>
-                <h3>{title}</h3>
-                <p>{body}</p>
-                <Link href={href} className="preview-link">{label} <ArrowRight size={15} /></Link>
-              </article>
-            ))}
-          </div>
+          <SellPaths />
         </div>
       </section>
 
