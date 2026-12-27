@@ -160,6 +160,50 @@
 .category-card-nav,
 .category-card-page,
 .category-card-dots { display: none; }
+.category-card-browser { position: relative; }
+.category-card-nav {
+  position: absolute;
+  top: calc(50% - 14px);
+  z-index: 4;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(8, 10, 22, .84);
+  box-shadow: 0 7px 20px rgba(0, 0, 0, .35);
+  font: 400 26px/1 var(--f-ui);
+  transform: translateY(-50%);
+  backdrop-filter: blur(9px);
+}
+.category-card-nav:hover { border-color: rgba(191, 176, 255, .8); background: rgba(50, 37, 105, .9); }
+.category-card-nav:active { transform: translateY(-50%) scale(.92); }
+.category-card-nav:focus-visible { outline: 2px solid #c5b8ff; outline-offset: 2px; }
+.category-card-nav-prev { left: -14px; }
+.category-card-nav-next { right: -14px; }
+/* The Browse category strip is a horizontal rail at every width: keep the
+   arrows visible there so it is obvious the row continues off-screen. */
+.browse-category-browser .category-card-nav { display: grid; }
+
+/* Browse category rail: a single scrollable row at every viewport, not a
+   wrapped grid. Cards keep a fixed basis so the strip always overflows and
+   can be swiped (touch) or scrolled (trackpad / arrows). */
+.category-card-grid.browse-v0-category-rail {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-snap-stop: normal;
+  -webkit-overflow-scrolling: touch;
+}
+@media (min-width: 621px) {
+  .browse-v0-category-rail .category-card.chip {
+    flex: 0 0 clamp(200px, 21vw, 240px);
+    scroll-snap-align: start;
+  }
+}
 
 @keyframes category-card-skeleton {
   0%, 100% { background-position: 100% 0; }
@@ -202,11 +246,11 @@
     overflow-x: auto;
     padding: 2px 2px 9px;
     scroll-padding-inline: 2px;
-    scroll-snap-type: x mandatory;
+    scroll-snap-type: x proximity;
     overscroll-behavior-inline: contain;
     scrollbar-width: thin;
     scrollbar-color: rgba(173, 155, 255, .45) transparent;
-    touch-action: pan-x;
+    -webkit-overflow-scrolling: touch;
   }
   .category-card-grid::-webkit-scrollbar { height: 4px; }
   .category-card-grid::-webkit-scrollbar-track { background: transparent; }
@@ -216,7 +260,6 @@
     aspect-ratio: 1.55 / 1;
     min-height: 0;
     scroll-snap-align: start;
-    scroll-snap-stop: always;
   }
   .category-card-copy { min-height: 0; padding: 18px; }
   .category-card-name { font-size: 18px; }
@@ -241,28 +284,8 @@
     backdrop-filter: blur(9px);
   }
   .category-card-scroll-toggle:focus-visible { outline: 2px solid #c5b8ff; outline-offset: 2px; }
-  .category-card-nav {
-    position: absolute;
-    top: calc(50% - 14px);
-    z-index: 4;
-    display: grid;
-    place-items: center;
-    width: 32px;
-    height: 32px;
-    border: 1px solid rgba(255, 255, 255, .28);
-    border-radius: 50%;
-    color: #fff;
-    background: rgba(8, 10, 22, .84);
-    box-shadow: 0 7px 20px rgba(0, 0, 0, .35);
-    font: 400 26px/1 var(--f-ui);
-    transform: translateY(-50%);
-    backdrop-filter: blur(9px);
-  }
-  .category-card-nav:hover { border-color: rgba(191, 176, 255, .8); background: rgba(50, 37, 105, .9); }
-  .category-card-nav:active { transform: translateY(-50%) scale(.92); }
-  .category-card-nav:focus-visible { outline: 2px solid #c5b8ff; outline-offset: 2px; }
-  .category-card-nav-prev { left: -14px; }
-  .category-card-nav-next { right: -14px; }
+  .category-card-nav { display: grid; }
+  .browse-category-browser .category-card-nav-prev { display: none; }
   .category-card-page {
     position: absolute;
     right: 50%;

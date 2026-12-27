@@ -20,15 +20,6 @@ type CategoryRailItem = {
 
 const BROWSE_DESTINATIONS: CategoryRailItem[] = [
   {
-    key: "destination-trending",
-    href: "/browse",
-    label: "Trending",
-    emoji: "🔥",
-    image: "/assets/home-discovery/trending.webp",
-    gradient: ["#F472B6", "#FF6B9D"],
-    isDestination: true,
-  },
-  {
     key: "destination-stores",
     href: "/stores",
     label: "Stores",
