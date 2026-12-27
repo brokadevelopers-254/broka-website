@@ -70,6 +70,8 @@ const weekdayDayMonth = new Intl.DateTimeFormat("en-GB", {
   day: "numeric",
   month: "short",
 });
+const weekday = new Intl.DateTimeFormat("en-GB", { timeZone: ZONE, weekday: "short" });
+const dayMonth = new Intl.DateTimeFormat("en-GB", { timeZone: ZONE, day: "numeric", month: "short" });
 const dayMonthYear = new Intl.DateTimeFormat("en-GB", {
   timeZone: ZONE,
   day: "numeric",
@@ -111,6 +113,19 @@ export function dayLabel(iso: string | null | undefined, now: Date = new Date())
   return key.slice(0, 4) === dayKey(now).slice(0, 4)
     ? weekdayDayMonth.format(d)
     : dayMonthYear.format(d);
+}
+
+/** A conversation's time in a list: clock today, "Yesterday", weekday within
+ *  the last six days, then day + month (with the year when it differs). */
+export function listTime(iso: string | null | undefined, now: Date = new Date()): string {
+  const d = toDate(iso);
+  if (!d) return "";
+  const label = dayLabel(iso, now);
+  if (label === "Today") return clock.format(d);
+  if (label === "Yesterday") return label;
+  const age = now.getTime() - d.getTime();
+  if (age >= 0 && age < 6 * DAY_MS) return weekday.format(d);
+  return dayKey(d).slice(0, 4) === dayKey(now).slice(0, 4) ? dayMonth.format(d) : dayMonthYear.format(d);
 }
 
 /** What the website shows for a message kind it cannot render itself. */

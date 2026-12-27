@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+import { syncForUser } from "@/lib/push-client";
 import type { SessionUser } from "./shared";
 
 export interface SessionUserState {
@@ -10,6 +11,21 @@ export interface SessionUserState {
 }
 
 let inflight: Promise<SessionUser | null | undefined> | null = null;
+
+// Whose browser notifications this tab has already checked (lib/push-client).
+const PUSH_SYNCED = "broka_push_synced";
+
+function syncPush(userId: string) {
+  try {
+    if (sessionStorage.getItem(PUSH_SYNCED) === userId) return;
+    sessionStorage.setItem(PUSH_SYNCED, userId);
+  } catch {
+    // Private mode: checked on every page instead.
+  }
+  // A browser another account turned notifications on in stops showing
+  // that account's updates now; the same person's come back.
+  void syncForUser(userId).catch(() => undefined);
+}
 
 function readSession(): Promise<SessionUser | null | undefined> {
   if (!inflight) {
@@ -46,15 +62,20 @@ export function useSessionUser(initialUser: SessionUser | null): SessionUserStat
     const refresh = () => {
       const current = ++revision;
       void readSession().then((user) => {
-        if (!cancelled && current === revision && user !== undefined) setState({ ready: true, user });
+        if (!cancelled && current === revision && user !== undefined) {
+          setState({ ready: true, user });
+          if (user) syncPush(user.id);
+        }
       });
     };
     const onChanged = (event: Event) => {
       const detail = (event as CustomEvent<{ user: SessionUser | null }>).detail;
       ++revision;
       inflight = null;
-      if (detail && "user" in detail) setState({ ready: true, user: detail.user });
-      else refresh();
+      if (detail && "user" in detail) {
+        setState({ ready: true, user: detail.user });
+        if (detail.user) syncPush(detail.user.id);
+      } else refresh();
     };
     window.addEventListener("broka:session-changed", onChanged);
     refresh();

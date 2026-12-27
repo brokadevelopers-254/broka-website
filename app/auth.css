@@ -1413,3 +1413,19 @@
   .auth-orbit-ring.r1, .auth-orbit-ring.r2, .auth-otp-caret { animation: none !important; }
   .auth-progress-fill, .auth-cta, .auth-choice { transition: none !important; }
 }
+
+/* Unread badges on the account hub's Messages / Updates / Customer messages tiles. */
+.account-hub-badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  margin-left: 8px;
+  border-radius: 999px;
+  background: #f472b6;
+  color: #1a0710;
+  font: 800 11px/1 var(--x-body, sans-serif);
+  vertical-align: 2px;
+}
+.account-hub-badge-quiet { background: rgba(139, 117, 255, 0.9); color: #fff; }

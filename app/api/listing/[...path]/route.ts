@@ -60,6 +60,10 @@ const RULES: Rule[] = [
 
   // Direct buyer-seller chat (web storefront model, no Zeno broker):
   // history is shaped on this server so broker / via_ai rows never reach the browser.
+  // Store-general threads (no listing) use the API's /negotiate/store/{id} routes.
+  { method: "GET", pattern: new RegExp(`^negotiate/store/${ID}/history$`), auth: true, kind: "history", timeoutMs: 40_000, upstreamPath: (m) => `/negotiate/store/${encodeURIComponent(m[1]!)}/history` },
+  { method: "GET", pattern: new RegExp(`^negotiate/store/${ID}/read-status$`), auth: true, kind: "read-status", timeoutMs: 25_000, upstreamPath: (m) => `/negotiate/store/${encodeURIComponent(m[1]!)}/read-status` },
+  { method: "POST", pattern: new RegExp(`^negotiate/store/${ID}/mark-read$`), auth: true, kind: "mark-read", maxBody: 4096, timeoutMs: 25_000, upstreamPath: (m) => `/negotiate/store/${encodeURIComponent(m[1]!)}/mark-read` },
   { method: "GET", pattern: new RegExp(`^negotiate/${ID}/history$`), auth: true, kind: "history", timeoutMs: 40_000, upstreamPath: (m) => `/negotiate/${encodeURIComponent(m[1]!)}/history` },
   { method: "GET", pattern: new RegExp(`^negotiate/${ID}/read-status$`), auth: true, kind: "read-status", timeoutMs: 25_000, upstreamPath: (m) => `/negotiate/${encodeURIComponent(m[1]!)}/read-status` },
   { method: "POST", pattern: new RegExp(`^negotiate/${ID}/mark-read$`), auth: true, kind: "mark-read", maxBody: 4096, timeoutMs: 25_000, upstreamPath: (m) => `/negotiate/${encodeURIComponent(m[1]!)}/mark-read` },
@@ -179,13 +183,22 @@ async function handle(req: NextRequest, path: string[], method: Method): Promise
         ...(clientId ? { client_msg_id: clientId } : {}),
       };
     } else if (rule.kind === "direct-message") {
-      const listingId = typeof body.listing_id === "string" ? body.listing_id : "";
+      const listingId = cleanOptId(body.listing_id);
+      const storeId = cleanOptId(body.store_id);
       const senderRole = body.sender_role === "buyer" || body.sender_role === "seller" ? body.sender_role : null;
       const senderId = typeof body.sender_id === "string" ? body.sender_id : "";
       const content = typeof body.content === "string" ? body.content.trim() : "";
       const buyerId = cleanOptId(body.buyer_id);
       const clientId = body.client_msg_id === undefined ? undefined : isClientId(body.client_msg_id) ? body.client_msg_id : undefined;
-      if (!ID_RE.test(listingId) || !senderRole || !ID_RE.test(senderId) || buyerId === undefined) {
+      if (
+        !senderRole ||
+        !ID_RE.test(senderId) ||
+        buyerId === undefined ||
+        listingId === undefined ||
+        storeId === undefined ||
+        (!listingId && !storeId) ||
+        (listingId && storeId)
+      ) {
         return respond(badRequest("INVALID_MESSAGE", "This conversation could not be opened."), req);
       }
       const cpLength = Array.from(content).length;
@@ -193,7 +206,7 @@ async function handle(req: NextRequest, path: string[], method: Method): Promise
         return respond(badRequest("INVALID_MESSAGE_TEXT", `Write a message between ${MIN_MESSAGE_LENGTH} and ${MAX_MESSAGE_LENGTH} characters to send.`), req);
       }
       body = {
-        listing_id: listingId,
+        ...(listingId ? { listing_id: listingId } : { store_id: storeId }),
         sender_role: senderRole,
         sender_id: senderId,
         content,

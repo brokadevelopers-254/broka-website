@@ -46,10 +46,16 @@ import { InitialBadge } from "./StoreWizardScaffold";
 import { StoreShareCard } from "./StoreShareCard";
 import { StoreBillingFlow } from "./StoreBillingFlow";
 import { StoreEditView } from "./StoreEditView";
+import { useNotificationSummary } from "@/components/messaging/useNotificationSummary";
+import { sellerMessagesPath } from "@/lib/notifications";
 
 export function MyStoreHub({ user }: { user: SessionUser }) {
   const router = useRouter();
   const [store, setStore] = useState<Store | null>(null);
+  const summary = useNotificationSummary(user.id);
+  const waiting = summary?.seller
+    ? summary.seller.conversations_awaiting_reply + summary.seller.orders_needs_action
+    : 0;
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [hasDraft, setHasDraft] = useState(false);
@@ -182,10 +188,21 @@ export function MyStoreHub({ user }: { user: SessionUser }) {
           </button>
           <h1 className="ss-my-title">My Store</h1>
         </div>
-        <Link href={`/store/${encodeURIComponent(store.slug)}`} className="ss-link-btn" style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
-          <span>View storefront</span>
-          <ExternalLink size={14} aria-hidden="true" />
-        </Link>
+        <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", justifyContent: "flex-end" }}>
+          <Link href={sellerMessagesPath} className="ss-link-btn" style={{ display: "inline-flex", alignItems: "center", gap: 5 }} data-testid="store-messages-link">
+            <MessageCircle size={14} aria-hidden="true" />
+            <span>Customer messages</span>
+            {waiting > 0 && (
+              <span className="account-hub-badge" style={{ marginLeft: 2 }} aria-label={`${waiting} waiting for you`}>
+                {waiting > 99 ? "99+" : waiting}
+              </span>
+            )}
+          </Link>
+          <Link href={`/store/${encodeURIComponent(store.slug)}`} className="ss-link-btn" style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
+            <span>View storefront</span>
+            <ExternalLink size={14} aria-hidden="true" />
+          </Link>
+        </div>
       </div>
 
       <div style={{ marginBottom: 16 }}>

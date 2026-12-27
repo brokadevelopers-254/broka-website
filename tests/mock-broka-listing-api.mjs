@@ -353,6 +353,67 @@ function seed(scenario = "default", options = {}) {
     myDeals,
     feedback: [],
     markReadCalls: [],
+    // The storefront's messaging/notification surfaces (account pages, store workspace).
+    store: {
+      id: "store-1",
+      name: "Sound Hub Kenya",
+      slug: "sound-hub",
+      logo: { id: "sl1", thumb: "https://img.test/photo1.jpg", medium: "https://img.test/photo1.jpg", large: "https://img.test/photo1.jpg" },
+      logo_url: null,
+      whatsapp_phone: "+254712000111",
+      response_minutes: 15,
+      verified: true,
+      is_active: true,
+    },
+    notifications: options.emptyUpdates
+      ? []
+      : [
+          {
+            id: "n-1",
+            order_id: "order-1",
+            kind: "order_placed",
+            role: "seller",
+            title: "New order in your store",
+            body: "A customer placed an order - open it to accept or decline.",
+            created_at: "2026-12-26T08:30:00Z",
+            read: false,
+          },
+          {
+            id: "n-2",
+            order_id: "order-2",
+            kind: "order_accepted",
+            role: "buyer",
+            title: "Your order was accepted",
+            body: "The seller accepted your order and will let you know when it is ready.",
+            created_at: "2026-12-25T14:10:00Z",
+            read: true,
+          },
+        ],
+    preferences: {
+      order_sms: { enabled: true, chosen: false, category: "transactional" },
+      message_reminder_sms: { enabled: true, chosen: false, category: "transactional" },
+      browser_push: { enabled: false, chosen: false, category: "transactional" },
+      marketing_sms: { enabled: false, chosen: false, category: "marketing" },
+      marketing_email: { enabled: false, chosen: false, category: "marketing" },
+      announcement_email: { enabled: true, chosen: false, category: "announcement" },
+    },
+    storeThreads: options.emptyStoreThreads
+      ? []
+      : [
+          {
+            key: "listing:listing-1:buyer-1",
+            store_id: "store-1",
+            listing_id: "listing-1",
+            listing_name: "Oraimo Headphones",
+            buyer_id: "buyer-1",
+            buyer_name: "Amina Wanjiku",
+            last: { role: "buyer", text: "Do you deliver to Westlands?", at: "2026-12-26T09:00:00Z" },
+            unread: 1,
+            awaiting_reply: true,
+          },
+        ],
+    pushEnabled: Boolean(options.pushEnabled),
+    pushKey: "BEl62iUYgUivxIkv69yViEuiBIa-Ib9-SkvMeAtA3LFgDzkrxZJjSgSnfckjBJuBkr3qBUYIHBQFLXYp5Nksh8U",
     messages: [
       {
         id: "m-broker-1",
@@ -543,6 +604,9 @@ const server = http.createServer(async (req, res) => {
       sellerLastRead: state.sellerLastRead,
       reviewsCount: state.reviews.length,
       markReadCalls: state.markReadCalls,
+      notifications: state.notifications,
+      preferences: state.preferences,
+      storeThreads: state.storeThreads,
     });
   }
   if (path === "/__test/seller-read" && method === "POST") {
@@ -683,9 +747,11 @@ const server = http.createServer(async (req, res) => {
   if (path === "/negotiate/direct-message" && method === "POST") {
     const u = bearerUser(req);
     if (!u) return send(res, 401, { detail: "Not authenticated" });
-    const listing = findListing(String(body?.listing_id || ""));
-    if (!listing) return send(res, 404, { detail: "Listing not found" });
-    const isSeller = u.id === listing.seller_id;
+    const isStoreThread = !body?.listing_id && Boolean(body?.store_id);
+    const listing = body?.listing_id ? findListing(String(body.listing_id)) : null;
+    if (body?.listing_id && !listing) return send(res, 404, { detail: "Listing not found" });
+    if (isStoreThread && body.store_id !== "store-1") return send(res, 404, { detail: "Store not found" });
+    const isSeller = isStoreThread ? u.id === "seller-1" : u.id === listing.seller_id;
     const expectedRole = isSeller ? "seller" : "buyer";
     if (body.sender_role !== expectedRole || body.sender_id !== u.id) {
       return send(res, 403, { detail: "Sender identity does not match signed-in account" });
@@ -756,6 +822,169 @@ const server = http.createServer(async (req, res) => {
     const u = bearerUser(req);
     if (!u) return send(res, 401, { detail: "Not authenticated" });
     return send(res, 200, state.messages);
+  }
+
+  // Store-general threads (no listing): /negotiate/store/{id}/...
+  const storeNegMatch = path.match(/^\/negotiate\/store\/([^/]+)\/(history|read-status|mark-read)$/);
+  if (storeNegMatch) {
+    const u = bearerUser(req);
+    if (!u) return send(res, 401, { detail: "Not authenticated" });
+    const action = storeNegMatch[2];
+    if (action === "history" && method === "GET") return send(res, 200, state.messages);
+    if (action === "read-status" && method === "GET") {
+      return send(res, 200, { buyer_last_read: state.buyerLastRead, seller_last_read: state.sellerLastRead });
+    }
+    if (action === "mark-read" && method === "POST") {
+      const upTo = String(body?.up_to_message_id || "");
+      const target = state.messages.find((m) => m.id === upTo);
+      if (!target) return send(res, 400, { detail: "Message not found" });
+      state.markReadCalls.push({ up_to_message_id: upTo, store: true });
+      if (u.id === "seller-1") state.sellerLastRead = target.created_at;
+      else state.buyerLastRead = target.created_at;
+      return send(res, 200, { ok: true });
+    }
+    return send(res, 405, { detail: "Method not allowed" });
+  }
+
+  // ── Storefront parity: inbox, updates, choices, push, store workspace ─────
+  const inboxMatch = path.match(/^\/negotiate\/inbox\/([^/]+)$/);
+  if (inboxMatch && method === "GET") {
+    const u = bearerUser(req);
+    if (!u) return send(res, 401, { detail: "Not authenticated" });
+    return send(res, 200, [
+      {
+        my_role: "buyer",
+        thread_type: "store",
+        store_id: "store-1",
+        store_name: "Sound Hub Kenya",
+        store_logo: "https://img.test/photo1.jpg",
+        last_message: "Do you deliver to Westlands?",
+        last_role: "buyer",
+        last_msg_type: "text",
+        last_message_at: "2026-12-26T09:00:00Z",
+        unread: 1,
+      },
+      {
+        my_role: "buyer",
+        store_id: "store-1",
+        store_name: "Sound Hub Kenya",
+        listing_id: state.listing.id,
+        listing_name: state.listing.name,
+        listing_image: "https://img.test/photo1.jpg",
+        last_message: "Yes, it is available. Pickup in Kahawa West or delivery within Nairobi.",
+        last_role: "seller",
+        last_msg_type: "text",
+        last_message_at: "2026-12-25T09:05:00Z",
+        unread: 0,
+      },
+      {
+        my_role: "seller",
+        thread_type: "store",
+        store_id: "store-1",
+        store_name: "Sound Hub Kenya",
+        last_message: "Not the buyer's side",
+        last_role: "seller",
+        last_msg_type: "text",
+        last_message_at: "2026-12-27T09:00:00Z",
+        unread: 0,
+      },
+    ]);
+  }
+  if (path === "/notifications/summary" && method === "GET") {
+    const u = bearerUser(req);
+    if (!u) return send(res, 401, { detail: "Not authenticated" });
+    const unreadUpdates = state.notifications.filter((n) => !n.read).length;
+    const isOwner = u.id === "seller-1";
+    return send(res, 200, {
+      order_updates_unread: unreadUpdates,
+      conversations_unread: 1,
+      seller: isOwner
+        ? {
+            store: { id: "store-1", name: "Sound Hub Kenya", slug: "sound-hub" },
+            orders_new: 1,
+            orders_needs_action: 1,
+            conversations_awaiting_reply: state.storeThreads.filter((t) => t.awaiting_reply).length,
+            conversations_unread: state.storeThreads.filter((t) => t.unread > 0).length,
+          }
+        : null,
+    });
+  }
+  if (path === "/notifications/preferences" && method === "GET") {
+    const u = bearerUser(req);
+    if (!u) return send(res, 401, { detail: "Not authenticated" });
+    return send(res, 200, {
+      preferences: state.preferences,
+      phone: "+254 7•• ••• 678",
+      phone_verified: true,
+      quiet_hours: { start: "21:00", end: "07:00", timezone: "Africa/Nairobi" },
+      browsers: [],
+      web_push: { available: state.pushEnabled },
+    });
+  }
+  if (path === "/notifications/preferences" && method === "PATCH") {
+    const u = bearerUser(req);
+    if (!u) return send(res, 401, { detail: "Not authenticated" });
+    for (const name of Object.keys(state.preferences)) {
+      if (typeof body?.[name] === "boolean") {
+        state.preferences[name] = { ...state.preferences[name], enabled: body[name], chosen: true };
+      }
+    }
+    return send(res, 200, {
+      preferences: state.preferences,
+      phone: "+254 7•• ••• 678",
+      phone_verified: true,
+      quiet_hours: { start: "21:00", end: "07:00", timezone: "Africa/Nairobi" },
+      browsers: [],
+      web_push: { available: state.pushEnabled },
+    });
+  }
+  if (path === "/orders/notifications" && method === "GET") {
+    const u = bearerUser(req);
+    if (!u) return send(res, 401, { detail: "Not authenticated" });
+    const unreadOnly = url.searchParams.get("unread_only") === "true";
+    const items = state.notifications.filter((n) => !unreadOnly || !n.read);
+    return send(res, 200, { items, unread: state.notifications.filter((n) => !n.read).length });
+  }
+  if (path === "/orders/notifications/read" && method === "POST") {
+    const u = bearerUser(req);
+    if (!u) return send(res, 401, { detail: "Not authenticated" });
+    for (const n of state.notifications) {
+      if (body?.all === true || (Array.isArray(body?.ids) && body.ids.includes(n.id))) n.read = true;
+    }
+    return send(res, 200, { unread: state.notifications.filter((n) => !n.read).length });
+  }
+  if (path === "/notifications/web-push/config" && method === "GET") {
+    return send(res, 200, {
+      enabled: state.pushEnabled,
+      public_key: state.pushEnabled ? state.pushKey : null,
+    });
+  }
+  if (
+    method === "POST" &&
+    /^\/notifications\/web-push\/(subscriptions|unsubscribe|sync|turn-off|receipt)$/.test(path)
+  ) {
+    if (path === "/notifications/web-push/sync") {
+      const u = bearerUser(req);
+      if (!u) return send(res, 401, { detail: "Not authenticated" });
+      return send(res, 200, { bound: false, cleared: false });
+    }
+    return send(res, 200, { ok: true });
+  }
+  const storeConversationsMatch = path.match(/^\/stores\/([^/]+)\/conversations$/);
+  if (storeConversationsMatch && method === "GET") {
+    const u = bearerUser(req);
+    if (!u) return send(res, 401, { detail: "Not authenticated" });
+    if (u.id !== "seller-1") return send(res, 403, { detail: "Not your store" });
+    return send(res, 200, {
+      items: state.storeThreads,
+      awaiting_reply: state.storeThreads.filter((t) => t.awaiting_reply).length,
+      unread: state.storeThreads.filter((t) => t.unread > 0).length,
+    });
+  }
+  const storeReadMatch = path.match(/^\/stores\/([^/]+)$/);
+  if (storeReadMatch && method === "GET") {
+    if (storeReadMatch[1] !== "store-1") return send(res, 404, { detail: "Store not found" });
+    return send(res, 200, { ...state.store });
   }
 
   // Reviews (public summary/list; auth my-deals and POST).
