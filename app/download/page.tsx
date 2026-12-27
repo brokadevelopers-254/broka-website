@@ -135,7 +135,7 @@ const FAQS = [
   },
   {
     q: "Do I need to uninstall an older version first?",
-    a: "No. Installing a newer BROKA over an older one keeps your account, chats and saved items. Only uninstall if you are switching to a different phone or want to start fresh.",
+    a: "Usually no: installing a newer BROKA over an older one keeps your account, chats and saved items. If Android says “App not installed” when updating a copy you downloaded before 28 December 2026, uninstall the old BROKA first and then install this one — your account, chats and listings live on BROKA's servers, so you just log back in. Every update from here on installs over the previous one.",
   },
   {
     q: "Is the app free?",
