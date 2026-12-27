@@ -79,7 +79,7 @@ const STEPS = [
   {
     icon: Download,
     title: "Tap Download for Android",
-    body: "The file — broka-android.apk, about 49 MB — downloads straight from broka.co.ke. If Chrome shows “This file may be harmful”, that is Chrome's standard notice for any file that does not come from an app store. Tap Keep or Download anyway.",
+    body: "The file — broka-android.apk, about 57 MB — downloads straight from broka.co.ke. If Chrome shows “This file may be harmful”, that is Chrome's standard notice for any file that does not come from an app store. Tap Keep or Download anyway.",
   },
   {
     icon: Smartphone,
@@ -135,7 +135,7 @@ const FAQS = [
   },
   {
     q: "Do I need to uninstall an older version first?",
-    a: "No. Installing a newer BROKA over an older one keeps your account, chats and saved items. Only uninstall if you are switching to a different phone or want to start fresh.",
+    a: "Usually no: installing a newer BROKA over an older one keeps your account, chats and saved items. If Android says “App not installed” when updating a copy you downloaded before 28 December 2026, uninstall the old BROKA first and then install this one — your account, chats and listings live on BROKA's servers, so you just log back in. Every update from here on installs over the previous one.",
   },
   {
     q: "Is the app free?",
@@ -190,7 +190,7 @@ export default function DownloadPage() {
         </div>
         <ul className="dl-facts" aria-label="App details">
           <li><Check size={13} aria-hidden="true" /> Free</li>
-          <li><Check size={13} aria-hidden="true" /> About 49 MB</li>
+          <li><Check size={13} aria-hidden="true" /> About 57 MB</li>
           <li><Check size={13} aria-hidden="true" /> Android 7 and newer</li>
           <li><span className="badge badge-later">iPhone · coming later</span></li>
         </ul>
@@ -292,7 +292,7 @@ export default function DownloadPage() {
           </ol>
 
           <p className="dl-install-tip">
-            <Wifi size={15} aria-hidden="true" /> Tip: install over Wi-Fi — the file is about 49 MB. Updating later is
+            <Wifi size={15} aria-hidden="true" /> Tip: install over Wi-Fi — the file is about 57 MB. Updating later is
             the same process: come back to this page and install the newer file over the old one.
           </p>
         </div>
