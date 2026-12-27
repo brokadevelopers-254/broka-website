@@ -79,7 +79,7 @@ const STEPS = [
   {
     icon: Download,
     title: "Tap Download for Android",
-    body: "The file — broka-android.apk, about 49 MB — downloads straight from broka.co.ke. If Chrome shows “This file may be harmful”, that is Chrome's standard notice for any file that does not come from an app store. Tap Keep or Download anyway.",
+    body: "The file — broka-android.apk, about 57 MB — downloads straight from broka.co.ke. If Chrome shows “This file may be harmful”, that is Chrome's standard notice for any file that does not come from an app store. Tap Keep or Download anyway.",
   },
   {
     icon: Smartphone,
@@ -190,7 +190,7 @@ export default function DownloadPage() {
         </div>
         <ul className="dl-facts" aria-label="App details">
           <li><Check size={13} aria-hidden="true" /> Free</li>
-          <li><Check size={13} aria-hidden="true" /> About 49 MB</li>
+          <li><Check size={13} aria-hidden="true" /> About 57 MB</li>
           <li><Check size={13} aria-hidden="true" /> Android 7 and newer</li>
           <li><span className="badge badge-later">iPhone · coming later</span></li>
         </ul>
@@ -292,7 +292,7 @@ export default function DownloadPage() {
           </ol>
 
           <p className="dl-install-tip">
-            <Wifi size={15} aria-hidden="true" /> Tip: install over Wi-Fi — the file is about 49 MB. Updating later is
+            <Wifi size={15} aria-hidden="true" /> Tip: install over Wi-Fi — the file is about 57 MB. Updating later is
             the same process: come back to this page and install the newer file over the old one.
           </p>
         </div>
