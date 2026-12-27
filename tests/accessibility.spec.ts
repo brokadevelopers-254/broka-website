@@ -209,6 +209,20 @@ test("browse category rail drops Trending and scrolls horizontally at every widt
   }
 });
 
+test("browse category rail advances horizontally on its own at every width", async ({ page }) => {
+  for (const width of [375, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.goto("/browse", { waitUntil: "domcontentloaded" });
+
+    const rail = page.locator(".browse-v0-category-rail");
+    await expect(rail).toBeVisible();
+    await expect
+      .poll(() => rail.evaluate((el) => el.scrollLeft), { timeout: 9_000 })
+      .toBeGreaterThan(0);
+  }
+});
+
 test("homepage explains the Discover–Compare–Connect flow", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.emulateMedia({ reducedMotion: "reduce" });

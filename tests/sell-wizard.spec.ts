@@ -215,6 +215,66 @@ test.describe("listing posting wizard", () => {
     await expect(page.locator(".sl-photo-done")).toHaveCount(1);
   });
 
+  test("focused inputs use the field ring and the location picker sheet stays styled", async ({
+    page,
+    context,
+    request,
+  }) => {
+    await resetMock(request);
+    await signIn(context);
+    await page.goto("/sell/listing");
+    await stepFrame(page, 1);
+    await uploadPhotosViaDevice(page, 1);
+    await nextStep(page);
+    await stepFrame(page, 2);
+
+    // No native focus rectangle inside the rounded search pill; the wrapper lights up.
+    const search = page.getByTestId("sell-category-search");
+    await search.focus();
+    const searchFocus = await search.evaluate((el) => ({
+      outline: getComputedStyle(el).outlineStyle,
+      wrapBorder: getComputedStyle(el.closest(".sl-search-box")!).borderColor,
+    }));
+    expect(searchFocus.outline).toBe("none");
+    expect(searchFocus.wrapBorder).toBe("rgb(139, 92, 246)");
+
+    await chooseMaizeCategory(page, false);
+    await page.getByTestId("sell-name-field").fill("Dry maize");
+    await page.getByTestId("sell-condition-used").click();
+    await nextStep(page);
+    await stepFrame(page, 4);
+    await nextStep(page);
+    await stepFrame(page, 5);
+
+    const price = page.getByTestId("sell-price-field");
+    await price.focus();
+    expect(await price.evaluate((el) => getComputedStyle(el).outlineStyle)).toBe("none");
+    await price.fill("3500");
+    await page.getByTestId("sell-unit-90kg bag").click();
+    await page.getByTestId("sell-negotiable-yes").click();
+    await nextStep(page);
+    await stepFrame(page, 6);
+    await page.getByTestId("sell-quantity-field").fill("50");
+    await page.getByTestId("sell-delivery-yes").click();
+    await page.getByTestId("sell-delivery-note").fill("Within Nakuru");
+    await nextStep(page);
+    await stepFrame(page, 7);
+
+    await page.getByTestId("sell-county-picker").click();
+    const picker = page.getByTestId("list-picker-modal");
+    await expect(picker).toBeVisible();
+    await expect(picker.locator(".sl-sheet-close")).toBeVisible();
+    await expect(picker.getByTestId("picker-count")).toHaveText("47");
+    const optionStyle = await picker.getByRole("option").first().evaluate((el) => {
+      const cs = getComputedStyle(el);
+      return { radius: cs.borderTopLeftRadius, borderWidth: cs.borderTopWidth };
+    });
+    expect(optionStyle.radius).toBe("14px");
+    expect(optionStyle.borderWidth).toBe("1px");
+    await picker.getByRole("option", { name: "Nakuru", exact: true }).click();
+    await expect(page.getByTestId("sell-county-picker")).toContainText("Nakuru");
+  });
+
   test("full manual 10-step flow publishes exact payload with cover, idempotency and IMAGE_GONE retry", async ({
     page,
     context,
