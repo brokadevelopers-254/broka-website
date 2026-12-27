@@ -22,8 +22,12 @@ import {
   Tag,
 } from "lucide-react";
 import { authFetch } from "@/lib/auth/client";
+import { releaseBeforeSignOut } from "@/lib/push-client";
 import { useMyStore } from "@/lib/store-setup/use-my-store";
 import { displayPhone, type SessionUser } from "@/lib/auth/shared";
+import { useNotificationSummary } from "@/components/messaging/useNotificationSummary";
+import { AccountTabs } from "@/components/messaging/AccountTabs";
+import { accountMessagesPath, notificationsPath, sellerMessagesPath } from "@/lib/notifications";
 
 interface SignedInHubProps {
   user: SessionUser;
@@ -41,6 +45,7 @@ export function SignedInHub({
 }: SignedInHubProps) {
   const router = useRouter();
   const { hasStore } = useMyStore(user);
+  const summary = useNotificationSummary(user.id);
   const [avatarFailed, setAvatarFailed] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -48,12 +53,20 @@ export function SignedInHub({
   const initial = (user.name.trim()[0] ?? "B").toUpperCase();
   const displayName = user.nickname?.trim() || user.name;
   const isSeller = user.account_type === "buyer_seller";
+  const unreadMessages = summary?.conversations_unread ?? 0;
+  const unreadUpdates = summary?.order_updates_unread ?? 0;
+  const sellerWaiting = summary?.seller
+    ? summary.seller.conversations_awaiting_reply + summary.seller.orders_needs_action
+    : 0;
 
   async function signOut() {
     if (signingOut) return;
     setSigningOut(true);
     setError(null);
     try {
+      // While the session can still say so: this browser stops getting this
+      // account's notifications (the API also ends them with the session).
+      await releaseBeforeSignOut().catch(() => undefined);
       await authFetch("/session", { method: "DELETE" });
       onSignedOut();
       router.refresh();
@@ -65,6 +78,7 @@ export function SignedInHub({
 
   return (
     <section className="account-signed-in" aria-labelledby="signed-in-heading" data-testid="signed-in-hub">
+      <AccountTabs active="account" userId={user.id} showStore={hasStore} />
       {justRegistered && (
         <div className="account-celebrate" role="status" data-testid="account-created-banner">
           <span className="account-celebrate-icon" aria-hidden="true">
@@ -196,6 +210,47 @@ export function SignedInHub({
       ) : null}
 
       <div className="account-hub-grid">
+        <Link href={accountMessagesPath} className="account-hub-tile" data-testid="account-messages-tile">
+          <MessageCircle size={21} aria-hidden="true" />
+          <h3>
+            Messages
+            {unreadMessages > 0 && (
+              <span className="account-hub-badge" aria-label={`${unreadMessages} unread`}>
+                {unreadMessages > 99 ? "99+" : unreadMessages}
+              </span>
+            )}
+          </h3>
+          <p>Your conversations with sellers and stores — and every reply.</p>
+          <span className="preview-link">Open messages <ArrowRight size={14} aria-hidden="true" /></span>
+        </Link>
+        <Link href={notificationsPath} className="account-hub-tile" data-testid="account-updates-tile">
+          <Mail size={21} aria-hidden="true" />
+          <h3>
+            Updates
+            {unreadUpdates > 0 && (
+              <span className="account-hub-badge account-hub-badge-quiet" aria-label={`${unreadUpdates} unread`}>
+                {unreadUpdates > 99 ? "99+" : unreadUpdates}
+              </span>
+            )}
+          </h3>
+          <p>What happened with your orders, and how BROKA tells you.</p>
+          <span className="preview-link">Open updates <ArrowRight size={14} aria-hidden="true" /></span>
+        </Link>
+        {hasStore && (
+          <Link href={sellerMessagesPath} className="account-hub-tile" data-testid="account-seller-messages-tile">
+            <Store size={21} aria-hidden="true" />
+            <h3>
+              Customer messages
+              {sellerWaiting > 0 && (
+                <span className="account-hub-badge" aria-label={`${sellerWaiting} waiting for you`}>
+                  {sellerWaiting > 99 ? "99+" : sellerWaiting}
+                </span>
+              )}
+            </h3>
+            <p>Answer customers who wrote to your store — waiting for a reply first.</p>
+            <span className="preview-link">Open conversations <ArrowRight size={14} aria-hidden="true" /></span>
+          </Link>
+        )}
         <Link href="/sell/listing" className="account-hub-tile">
           <Tag size={21} aria-hidden="true" />
           <h3>Create a listing</h3>

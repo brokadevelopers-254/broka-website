@@ -16,8 +16,11 @@ import {
   ChevronRight,
   Clock,
   Expand,
+  MessageCircle,
   MessageSquare,
   RefreshCw,
+  Shield,
+  Store,
   X,
 } from "lucide-react";
 import Link from "next/link";
@@ -35,6 +38,7 @@ import {
 } from "@/lib/messaging/messages";
 import { MessageComposer } from "./MessageComposer";
 import { AvatarCircle, MessageHistory, type ShownMessage } from "./MessageHistory";
+import { NotificationOptIn } from "./NotificationOptIn";
 
 const POLL_MS = 20_000;
 const PRESENCE_MS = 30_000;
@@ -64,8 +68,16 @@ const STARTERS = {
   general: ["Do you deliver to my area?", "When are you open?", "Can you help me find something?"],
 };
 
-const draftKey = (userId: string, listingId: string, me: Side, buyerId?: string) =>
-  `broka_direct_draft:${userId}:${me}:${listingId}:${buyerId ?? "self"}`;
+const draftKey = (userId: string, threadKey: string, me: Side, buyerId?: string) =>
+  `broka_direct_draft:${userId}:${me}:${threadKey}:${buyerId ?? "self"}`;
+
+/** The WhatsApp greeting a seller's opted-in number opens with. */
+function whatsappHref(phone: string, name: string, productName?: string): string | null {
+  const digits = phone.replace(/[^\d]/g, "");
+  if (digits.length < 9) return null;
+  const greeting = `Hi ${name}, I'm contacting you on BROKA${productName ? ` about ${productName}` : ""}.`;
+  return `https://wa.me/${digits}?text=${encodeURIComponent(greeting)}`;
+}
 
 function readDraft(key: string): string {
   try {
@@ -127,6 +139,9 @@ function shownMessages(messages: ThreadMessage[] | null, pending: Pending[], me:
 export function MessagingThread({
   listingId,
   storeId = null,
+  storeName = null,
+  storeSlug = null,
+  whatsappPhone = null,
   otherName,
   otherAvatar = null,
   sellerId = null,
@@ -140,13 +155,21 @@ export function MessagingThread({
   fullPageHref,
   titleId,
   asPageHeading = false,
+  heading,
   user,
   me = "buyer",
   buyerId,
   onRequireAuth,
+  onActivity,
 }: {
-  listingId: string;
+  /** The listing this conversation is about; omitted for a store-general thread. */
+  listingId?: string;
   storeId?: string | null;
+  /** The store the conversation is with, when known (for the header and store-general threads). */
+  storeName?: string | null;
+  storeSlug?: string | null;
+  /** The seller's opt-in WhatsApp number (E.164). Null hides the button. */
+  whatsappPhone?: string | null;
   otherName: string;
   otherAvatar?: string | null;
   sellerId?: string | null;
@@ -162,11 +185,15 @@ export function MessagingThread({
   titleId?: string;
   /** Standalone page mode: thread heading is the page's single <h1>. */
   asPageHeading?: boolean;
+  /** What the header calls the other person (defaults to the buyer's wording). */
+  heading?: string;
   user: { id: string; name: string };
   me?: Side;
   /** For seller mode: which buyer's thread this is. */
   buyerId?: string;
   onRequireAuth: () => void;
+  /** The conversation moved - a message sent, or new ones read - so a list of conversations can catch up. */
+  onActivity?: () => void;
 }) {
   const them: Side = me === "buyer" ? "seller" : "buyer";
   const activeBuyerId = me === "seller" ? buyerId : undefined;
@@ -178,7 +205,8 @@ export function MessagingThread({
   const [lastSeenLabel, setLastSeenLabel] = useState<string | null>(initialLastSeenLabel);
   const [refreshing, setRefreshing] = useState(false);
 
-  const draftAt = draftKey(user.id, listingId, me, activeBuyerId);
+  const threadKey = listingId ?? storeId ?? "chat";
+  const draftAt = draftKey(user.id, threadKey, me, activeBuyerId);
   const [text, setText] = useState(() => readDraft(draftAt));
   const [unseen, setUnseen] = useState(false);
 
@@ -196,10 +224,20 @@ export function MessagingThread({
   const mounted = useRef(true);
   const requireAuthRef = useRef(onRequireAuth);
   requireAuthRef.current = onRequireAuth;
+  const activity = useRef(onActivity);
+  useEffect(() => {
+    activity.current = onActivity;
+  }, [onActivity]);
 
   const qs = activeBuyerId ? `?buyer_id=${encodeURIComponent(activeBuyerId)}` : "";
-  const historyPath = `negotiate/${encodeURIComponent(listingId)}/history${qs}`;
-  const readStatusPath = `negotiate/${encodeURIComponent(listingId)}/read-status${qs}`;
+  // A store-general thread (no product) lives on the API's /negotiate/store/{id}
+  // routes; a product thread on /negotiate/{listingId}.
+  const basePath =
+    storeId && !listingId
+      ? `negotiate/store/${encodeURIComponent(storeId)}`
+      : `negotiate/${encodeURIComponent(listingId ?? "")}`;
+  const historyPath = `${basePath}/history${qs}`;
+  const readStatusPath = `${basePath}/read-status${qs}`;
 
   const isNearLatest = useCallback((): boolean => {
     const el = historyRef.current;
@@ -362,11 +400,12 @@ export function MessagingThread({
         marking.current = true;
         const upTo = markTarget.current;
         try {
-          await listingFetch(`negotiate/${encodeURIComponent(listingId)}/mark-read`, {
+          await listingFetch(`${basePath}/mark-read`, {
             method: "POST",
             body: { up_to_message_id: upTo, ...(activeBuyerId ? { buyer_id: activeBuyerId } : {}) },
           });
           marked.current = upTo;
+          activity.current?.();
         } catch (err) {
           marking.current = false;
           if (err instanceof ListingApiError && err.status === 401) requireAuthRef.current();
@@ -379,12 +418,13 @@ export function MessagingThread({
     const onVisible = () => void mark();
     document.addEventListener("visibilitychange", onVisible);
     return () => document.removeEventListener("visibilitychange", onVisible);
-  }, [activeBuyerId, listingId, newestTheirs]);
+  }, [activeBuyerId, basePath, newestTheirs]);
 
   useEffect(() => {
     if (!lastKey || lastKey === latestKey.current) return;
     const first = latestKey.current === null;
     latestKey.current = lastKey;
+    if (!first) activity.current?.();
     const behavior = follow.current;
     follow.current = null;
     if (behavior || nearLatest.current) {
@@ -401,18 +441,21 @@ export function MessagingThread({
       setPending((list) => list.map((p) => (p.id === id ? { ...p, status: "sending", error: undefined } : p)));
       try {
         let reply: unknown;
-        if (storeId) {
+        if (storeId && me === "buyer") {
+          // The buyer's question to a store - about a product, or the store
+          // itself - goes through the same rate-limited enquiry route the
+          // storefront uses.
           reply = await listingFetch<unknown>(`stores/${encodeURIComponent(storeId)}/enquiries`, {
             method: "POST",
             timeoutMs: 30_000,
-            body: { content, listing_id: listingId, client_msg_id: id },
+            body: { content, ...(listingId ? { listing_id: listingId } : {}), client_msg_id: id },
           });
         } else {
           reply = await listingFetch<unknown>("negotiate/direct-message", {
             method: "POST",
             timeoutMs: 30_000,
             body: {
-              listing_id: listingId,
+              ...(listingId ? { listing_id: listingId } : { store_id: storeId }),
               sender_role: me,
               sender_id: user.id,
               content,
@@ -429,6 +472,7 @@ export function MessagingThread({
             : null;
         const serverId = serverMsg && typeof serverMsg.id === "string" ? serverMsg.id : null;
         setPending((list) => list.map((p) => (p.id === id ? { ...p, status: "sent", serverId } : p)));
+        activity.current?.();
         await read();
       } catch (err) {
         sending.current = false;
@@ -489,10 +533,17 @@ export function MessagingThread({
   }, [pending]);
 
   const replyLabel = replyTimeLabel(responseMinutes);
-  const presenceText = online ? "Online now" : lastSeenLabel || replyLabel || (product ? "Seller on BROKA" : "On BROKA");
+  const presenceText =
+    me === "seller"
+      ? "Customer on BROKA"
+      : online
+        ? "Online now"
+        : lastSeenLabel || replyLabel || (product ? "Seller on BROKA" : "On BROKA");
   const profileHref = sellerId ? `/users/${encodeURIComponent(sellerId)}` : null;
+  const waHref = whatsappPhone ? whatsappHref(whatsappPhone, storeName ?? otherName, product?.name) : null;
+  const storeHref = storeSlug ? `/stores/${encodeURIComponent(storeSlug)}` : null;
 
-  const headingText = product ? otherName : `Message ${otherName}`;
+  const headingText = heading ?? (product ? otherName : `Message ${otherName}`);
 
   return (
     <section className="msg-thread" data-testid="messaging-thread" aria-label={`Conversation with ${otherName}`}>
@@ -519,7 +570,12 @@ export function MessagingThread({
               <ArrowLeft size={19} aria-hidden="true" />
             </button>
           ) : (
-            <Link href={backHref ?? "/browse"} className="msg-icon-btn msg-back-btn" aria-label="Back to listing" data-testid="chat-back">
+            <Link
+              href={backHref ?? "/browse"}
+              className="msg-icon-btn msg-back-btn"
+              aria-label={me === "seller" ? "Back to conversations" : product ? "Back to listing" : "Back"}
+              data-testid="chat-back"
+            >
               <ArrowLeft size={19} aria-hidden="true" />
             </Link>
           )}
@@ -582,6 +638,30 @@ export function MessagingThread({
             )}
           </div>
         </header>
+
+        {me === "buyer" && (
+          <div className="msg-deal-tools" aria-label="Deal tools">
+            <Link href="/escrow" className="msg-tool-pill" data-testid="chat-escrow">
+              <Shield size={15} aria-hidden="true" /> Escrow guide
+            </Link>
+            {storeHref && (
+              <Link href={storeHref} className="msg-tool-pill" data-testid="chat-visit-store">
+                <Store size={15} aria-hidden="true" /> Visit store
+              </Link>
+            )}
+            {waHref && (
+              <a
+                href={waHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="msg-tool-pill msg-tool-whatsapp"
+                data-testid="chat-whatsapp"
+              >
+                <MessageCircle size={15} aria-hidden="true" /> WhatsApp
+              </a>
+            )}
+          </div>
+        )}
 
         {product && (
           <Link href={product.href} className="msg-product-context" data-testid="chat-product">
@@ -667,16 +747,25 @@ export function MessagingThread({
           </p>
         )}
         {shown.some((m) => m.role === me) && (
-          <p className="msg-reply-expectation" role="status" data-testid="reply-expectation">
-            <Clock size={14} aria-hidden="true" />
-            <span>
-              {responseMinutes && responseMinutes > 0
-                ? responseMinutes < 60
-                  ? `${otherName} usually replies within ${Math.round(responseMinutes)} min. We'll text you when they reply.`
-                  : `${otherName} usually replies within ~${Math.round(responseMinutes / 60)}h. We'll text you when they reply.`
-                : `We'll text you when ${otherName} replies. The conversation also stays in your BROKA app.`}
-            </span>
-          </p>
+          <div className="msg-thread-summary">
+            <p className="msg-reply-expectation" role="status" data-testid="reply-expectation">
+              <Clock size={14} aria-hidden="true" />
+              <span>
+                {me === "seller"
+                  ? `Replying here answers ${otherName} in the BROKA app too.`
+                  : responseMinutes && responseMinutes > 0
+                    ? responseMinutes < 60
+                      ? `${otherName} usually replies within ${Math.round(responseMinutes)} min. We'll text you when they reply.`
+                      : `${otherName} usually replies within ~${Math.round(responseMinutes / 60)}h. We'll text you when they reply.`
+                    : `We'll text you when ${otherName} replies. The conversation also stays in your BROKA app.`}
+              </span>
+            </p>
+            {me === "buyer" && (
+              <div className="msg-thread-optin">
+                <NotificationOptIn context="messages" userId={user.id} />
+              </div>
+            )}
+          </div>
         )}
       </div>
 
