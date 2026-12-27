@@ -45,6 +45,39 @@ const VIEWS: { id: View; label: string }[] = [
 
 const cardId = (screen: Screen) => `ap-${screen}-preview`;
 
+// Screens that only exist in the Android app: the Seller Dashboard, the
+// online store dashboard and calling inside chat. The same ids are used by
+// the AppPromo cards around the site (/app-preview#seller-dashboard ...).
+const APP_ONLY_SCREENS = [
+  {
+    id: "seller-dashboard",
+    kicker: "SELLER DASHBOARD",
+    title: "Seller Dashboard",
+    lead: "Who is viewing your listings, how deals are moving and what you have earned.",
+    image: "/assets/app-previews/seller-dashboard.webp",
+    alt: "The BROKA Seller Dashboard showing 24 products, 1,284 total views, 7 deals done and a weekly revenue chart",
+    points: ["Total views, deals done and completion rate", "Revenue week by week", "Deal pipeline and Zeno's pricing tips"],
+  },
+  {
+    id: "store-dashboard",
+    kicker: "ONLINE STORE DASHBOARD",
+    title: "My Store dashboard",
+    lead: "Visitors, orders that need a reply, what is selling and campaigns Zeno can draft.",
+    image: "/assets/app-previews/store-dashboard.webp",
+    alt: "The BROKA My Store dashboard showing open status, 412 weekly visitors, 38 shares and orders needing a reply",
+    points: ["Visitors, shares and live products", "Customer replies and order requests", "Marketing studio with Zeno"],
+  },
+  {
+    id: "calls",
+    kicker: "CALLING IN CHAT",
+    title: "Voice & video calls",
+    lead: "Call the buyer or seller inside the conversation, without sharing your number.",
+    image: "/assets/app-previews/app-chat-call.webp",
+    alt: "A BROKA chat showing voice and video call buttons and a completed outgoing call in the conversation",
+    points: ["Voice and video calls inside chat", "Your phone number stays private", "Call history and missed calls"],
+  },
+];
+
 function smoothOrAuto(): ScrollBehavior {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
 }
@@ -78,7 +111,7 @@ export function AppPreview() {
         <div className="apx-hero-copy">
           <span className="ap-kicker"><span className="ap-kicker-dot" /> THE BROKA APP / PREVIEW</span>
           <h1 id="ap-preview-title">See BROKA<br /><em>in action.</em></h1>
-          <p>Two screens from the app, working as they do on your phone. Search, scroll, save and tap through.</p>
+          <p>Two screens from the app, working as they do on your phone. Search, scroll, save and tap through — then see the dashboards and calling that only the app has.</p>
           <div className="apx-hero-actions">
             <Link href="/download" className="btn btn-primary btn-lg hp-beam">
               <Download size={18} aria-hidden="true" /> Get the BROKA app
@@ -152,6 +185,41 @@ export function AppPreview() {
           </div>
 
           <p className="apx-note"><Info size={14} aria-hidden="true" /> Products and sellers are illustrative. Nothing here contacts a real seller.</p>
+        </div>
+      </section>
+
+      <section className="apx-more wrap" id="more-in-the-app" aria-labelledby="apx-more-title">
+        <header className="apx-more-head">
+          <span className="ap-kicker"><span className="ap-kicker-dot" /> ONLY IN THE APP</span>
+          <h2 id="apx-more-title">Three screens the website doesn&apos;t have.</h2>
+          <p>
+            The Seller Dashboard, the online store dashboard and calling inside chat live in the BROKA Android app.
+            Here is what each one looks like.
+          </p>
+        </header>
+        <div className="apx-more-grid">
+          {APP_ONLY_SCREENS.map((screen) => (
+            <article className="apx-more-card" id={screen.id} key={screen.id}>
+              <div className="apx-more-shot">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={screen.image} alt={screen.alt} width={468} height={1012} loading="lazy" decoding="async" />
+              </div>
+              <span className="apx-card-kicker">{screen.kicker}</span>
+              <h3>{screen.title}</h3>
+              <p>{screen.lead}</p>
+              <ul className="apx-more-points">
+                {screen.points.map((point) => (
+                  <li key={point}><Check size={14} aria-hidden="true" /><span>{point}</span></li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+        <div className="apx-more-actions">
+          <Link href="/download" className="btn btn-primary">
+            <Download size={16} aria-hidden="true" /> Download for Android
+          </Link>
+          <Link href="/download#install" className="btn btn-ghost">How to install</Link>
         </div>
       </section>
 

@@ -574,6 +574,12 @@ test.describe("online store setup", () => {
     await expect(page.getByRole("heading", { name: "Clanix Electronics is open!" })).toBeVisible();
     await expect(page.getByTestId("store-qr-code").locator("svg")).toBeVisible();
     await expect(page.getByTestId("store-add-first-product")).toHaveAttribute("href", /\/sell\/listing\?store=store-1/);
+    // The store dashboard lives in the app, so the launched view previews it.
+    await expect(page.getByTestId("store-launched").getByTestId("app-promo-store-dashboard")).toBeVisible();
+    await expect(page.getByTestId("store-launched").getByTestId("app-promo-cta-store-dashboard")).toHaveAttribute(
+      "href",
+      "/download?feature=store-dashboard#store-dashboard",
+    );
 
     await page.getByRole("button", { name: "Copy link" }).click();
     await expect(page.getByTestId("store-toast")).toHaveText("Store link copied");
@@ -622,6 +628,7 @@ test.describe("online store setup", () => {
     await expect(page).toHaveURL(/\/store-manage$/);
     await expect(page.getByTestId("my-store-hub")).toBeVisible();
     await expect(page.getByTestId("my-store-overview")).toContainText("Clanix Electronics");
+    await expect(page.getByTestId("my-store-hub").getByTestId("app-promo-store-dashboard")).toBeVisible();
     await page.goto("/store-setup");
     await expect(page).toHaveURL(/\/store-manage$/);
     await expect(page.getByTestId("my-store-hub")).toBeVisible();

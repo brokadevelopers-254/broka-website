@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { AppPromo } from "@/components/app-promo/AppPromo";
 import { ListingApiError, listingFetch } from "@/lib/listing-detail/client";
 import {
   MAX_MESSAGE_LENGTH,
@@ -683,6 +684,16 @@ export function MessagingThread({
             </span>
           </Link>
         )}
+      </div>
+
+      <div className="msg-call-promo">
+        <AppPromo
+          feature="calls"
+          compact
+          title={`Call ${otherName} in the BROKA app`}
+          body="Voice or video, right inside the chat - your phone number stays private."
+          showPreviewLink={false}
+        />
       </div>
 
       <div

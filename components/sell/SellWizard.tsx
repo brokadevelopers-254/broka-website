@@ -689,7 +689,7 @@ export function SellWizard({
               onPublish={publishListing}
               onListingFullyLive={handleListingFullyLive}
               onBack={() => goBackFrom(SELL_STEP.goLive)}
-              onOpenDashboard={() => router.push("/account")}
+              onOpenDashboard={() => router.push("/download?feature=seller-dashboard#seller-dashboard")}
               onGoHome={() => router.push("/")}
             />
           )}

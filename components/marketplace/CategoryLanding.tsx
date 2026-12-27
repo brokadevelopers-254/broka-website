@@ -9,7 +9,7 @@ import { ApiNotice, EmptyState } from "./StateMessage";
 import { Pagination } from "./Pagination";
 import { ProductCard } from "./ProductCard";
 import { SearchForm } from "./SearchForm";
-import { CategoryZoneControls } from "./CategoryZoneControls";
+import { CategoryFilterBar } from "./CategoryFilterBar";
 import { SortSelect } from "./SortSelect";
 import { CategorySubcategoryGrid } from "./CategorySubcategoryGrid";
 import type { CategoryFilterField, CategoryNode } from "@/lib/api/categories";
@@ -20,7 +20,6 @@ import {
   fieldLabel,
   leadingFacetField,
   scalarAttribute,
-  sheetFields,
   sortParam,
   type AttributeValue,
   type MarketplaceCondition,
@@ -154,8 +153,9 @@ export function CategoryLanding({
               maxPrice,
               location,
               sort,
-              // The sheet carries the subcategory's own fields (storage, RAM...), minus the brand row.
-              fields: sheetFields(filters ?? [], subcategoryName ? facet : null),
+              // The sheet carries every field the API offers for this category
+              // (including brand/make): there is no separate brand chip row.
+              fields: filters ?? [],
               attributes,
               subcategoryId: scopedSubcategoryId,
             }}
@@ -167,7 +167,23 @@ export function CategoryLanding({
       <section className={`category-results browse-section category-results-${categorySlug(content.category)}`} aria-label={`${content.category} listings`}>
         <div className="wrap">
           {!subcategoryName && <CategorySubcategoryGrid category={content.category} route={route} subcategories={subcategories ?? []} keep={preserved} />}
-          {(subcategoryName || !(subcategories?.length) || showAgricultureQuickFilters) && <CategoryZoneControls facetOnly={Boolean(subcategoryName)} route={route} category={categoryNode ?? null} subcategories={quickSubcategories} showSubcategories={showAgricultureQuickFilters} filters={filters ?? []} q={q} subcategoryId={scopedSubcategoryId} condition={condition} minPrice={minPrice} maxPrice={maxPrice} location={location} sort={sort} attributes={attributes ?? {}} />}
+          {(subcategoryName || !(subcategories?.length) || showAgricultureQuickFilters) && (
+            <CategoryFilterBar
+              route={route}
+              category={categoryNode ?? null}
+              subcategories={quickSubcategories}
+              showSubcategories={showAgricultureQuickFilters}
+              filters={filters ?? []}
+              q={q}
+              subcategoryId={scopedSubcategoryId}
+              condition={condition}
+              minPrice={minPrice}
+              maxPrice={maxPrice}
+              location={location}
+              sort={sort}
+              attributes={attributes ?? {}}
+            />
+          )}
           <div className="listing-v0-toolbar category-results-toolbar">
             <p className="browse-count" role="status">
               {failed ? "Listings unavailable" : `${result.total.toLocaleString("en-KE")} ${result.total === 1 ? "result" : "results"}`}

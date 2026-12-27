@@ -309,7 +309,7 @@ export function GoLiveStep({
           <div className="sl-saved-unpaid" data-testid="sell-saved-unpaid">
             <p>Your listing is saved. Buyers see it once the listing fee is paid.</p>
             <button type="button" className="sl-link-btn" data-testid="sell-pay-later" onClick={onOpenDashboard}>
-              Pay later - it waits in your Seller Dashboard
+              Pay later - it waits in your Seller Dashboard in the app
             </button>
           </div>
         ) : fee?.storeCovered ? (
@@ -345,7 +345,7 @@ export function GoLiveStep({
         />
       )}
 
-      {live && <CelebrationOverlay name={data.name} onDashboard={onOpenDashboard} onHome={onGoHome} />}
+      {live && <CelebrationOverlay name={data.name} onHome={onGoHome} />}
     </>
   );
 }

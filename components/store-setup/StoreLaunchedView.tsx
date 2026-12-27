@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { PlusSquare, Store as StoreIcon, X } from "lucide-react";
+import { AppPromo } from "@/components/app-promo/AppPromo";
 import type { Store } from "@/lib/store-setup/types";
 import { StoreQrCode, StoreShareCard } from "./StoreShareCard";
 
@@ -40,6 +41,9 @@ export function StoreLaunchedView({ store }: { store: Store }) {
       <div style={{ display: "flex", justifyContent: "center", marginTop: 12 }}>
         <Link href="/store-manage" className="ss-text-btn" data-testid="store-go-to-manage" style={{ fontWeight: 700 }}>Go to My Store</Link>
       </div>
+
+      {/* The store dashboard - visitors, orders, campaigns - is in the app. */}
+      <AppPromo feature="store-dashboard" />
     </div>
   );
 }

@@ -683,6 +683,13 @@ test.describe("listing posting wizard", () => {
     await expect(page.getByTestId("fee-waiting")).toBeVisible();
     await expect(page.getByTestId("fee-paid")).toBeVisible({ timeout: 20_000 });
     await expect(page.getByTestId("sell-celebration")).toBeVisible({ timeout: 15_000 });
+    // Instead of a web dashboard the celebration promotes the app's Seller Dashboard.
+    await expect(page.getByTestId("sell-celebration").getByTestId("app-promo-seller-dashboard")).toBeVisible();
+    await expect(page.getByTestId("sell-celebration").getByTestId("app-promo-cta-seller-dashboard")).toHaveAttribute(
+      "href",
+      "/download?feature=seller-dashboard#seller-dashboard",
+    );
+    await expect(page.getByTestId("sell-open-dashboard")).toHaveCount(0);
   });
 
   test("Screenshot parity set for all listing-posting screens", async ({ page, context, request }) => {

@@ -330,6 +330,78 @@ test("browse removes the entire statistics rectangle and puts search directly be
   await reviewScreenshot(page, "mobile-marketplace-clean.png");
 });
 
+test("category pages use one Filters pill plus removable active chips instead of stacked chip rows", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/browse/electronics", { waitUntil: "networkidle" });
+
+  // The old stacked chip rows are gone; a single Filters pill opens the sheet.
+  await expect(page.locator(".category-zone-controls")).toHaveCount(0);
+  await expect(page.locator(".category-filter-chip")).toHaveCount(0);
+  const trigger = page.getByTestId("category-filters-trigger");
+  await expect(trigger).toBeVisible();
+  await expect(trigger).toContainText("Filters");
+
+  await trigger.click();
+  const sheet = page.getByRole("dialog", { name: "Filters & sort" });
+  await expect(sheet).toBeVisible();
+  await sheet.getByRole("button", { name: "Used", exact: true }).click();
+  await sheet.getByRole("button", { name: /View results/ }).click();
+
+  await expect(page).toHaveURL(/condition=used/);
+  const chip = page.getByTestId("active-filter-condition");
+  await expect(chip).toBeVisible();
+  await expect(chip).toContainText("Used");
+  await expect(page.getByTestId("category-clear-filters")).toBeVisible();
+  await expectNoAxe(page, "category filter bar with active chip");
+
+  // A chip is a link that removes just that filter.
+  await chip.click();
+  await expect(page).not.toHaveURL(/condition=used/);
+  await expect(page.getByTestId("active-filter-condition")).toHaveCount(0);
+});
+
+test("download page shows app previews, detailed direct-install steps and hides the release host", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/download", { waitUntil: "networkidle" });
+
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Everything BROKA can do");
+  const apk = page.getByTestId("download-apk");
+  await expect(apk).toHaveAttribute("href", "/download/android");
+  await expect(apk).toHaveAttribute("download", "broka-android.apk");
+
+  // Each app-only feature has a preview card with its screenshot.
+  for (const id of ["seller-dashboard", "store-dashboard", "calls"]) {
+    const card = page.getByTestId(`dl-showcase-${id}`);
+    await expect(card).toBeVisible();
+    await expect(card.locator("img")).toHaveAttribute("src", `/assets/app-previews/${id === "calls" ? "app-chat-call" : id}.webp`);
+  }
+
+  // The install guide covers the unknown-source prompt and Play Protect by name.
+  await expect(page.locator(".dl-install-step")).toHaveCount(5);
+  await expect(page.locator(".dl-install-steps")).toContainText("Allow from this source");
+  await expect(page.locator(".dl-install-steps")).toContainText("Play Protect");
+  await expect(page.locator(".dl-install-steps")).toContainText("Install anyway");
+
+  // The release host and repository are never exposed to visitors.
+  const html = await page.content();
+  expect(html.toLowerCase()).not.toContain("github");
+  await expectNoAxe(page, "download page");
+});
+
+test("app preview page includes the Seller Dashboard, store dashboard and calling screens", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/app-preview", { waitUntil: "networkidle" });
+
+  await expect(page.locator("#seller-dashboard")).toContainText("Seller Dashboard");
+  await expect(page.locator("#store-dashboard")).toContainText("My Store dashboard");
+  await expect(page.locator("#calls")).toContainText("Voice & video calls");
+  await expect(page.locator("#calls img")).toHaveAttribute("src", "/assets/app-previews/app-chat-call.webp");
+  await expect(page.locator("#more-in-the-app").getByRole("link", { name: /Download for Android/ })).toHaveAttribute("href", "/download");
+});
+
 test("signed-in footer, homepage and drawer prioritize posting a listing instead of signing up", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: "reduce" });

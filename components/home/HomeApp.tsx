@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Download, MessageCircle, Search, Store } from "lucide-react";
+import { ArrowUpRight, Download, LayoutDashboard, MessageCircle, Search, Store } from "lucide-react";
 import { QrCode } from "@/components/ui/QrCode";
 import { SITE_URL } from "@/lib/site";
 
@@ -13,8 +13,9 @@ import { SITE_URL } from "@/lib/site";
  */
 const APP_POINTS = [
   { icon: Search, title: "The whole marketplace", text: "Search and browse every category and store." },
-  { icon: MessageCircle, title: "Talk to sellers", text: "Chat or call inside BROKA, without sharing your number." },
-  { icon: Store, title: "Your own store", text: "Open a store with its own link and add products in minutes." },
+  { icon: LayoutDashboard, title: "Seller Dashboard", text: "Track views, deals and revenue, with Zeno's pricing tips." },
+  { icon: Store, title: "Store dashboard", text: "Run your online store: visitors, orders and campaigns." },
+  { icon: MessageCircle, title: "Chat and call", text: "Message or call inside BROKA, without sharing your number." },
 ];
 
 export function HomeApp() {
@@ -41,8 +42,8 @@ export function HomeApp() {
               BROKA <em>in your pocket.</em>
             </h2>
             <p className="hp-lede">
-              The app is where a browse turns into a conversation. Download it for Android, sign in, and keep
-              the sellers you found here in one place.
+              The app is where a browse turns into a sale — with your Seller Dashboard, store dashboard and calls
+              inside chat. Download it for Android, sign in, and keep everything in one place.
             </p>
             <ul className="hp-app-points">
               {APP_POINTS.map((point) => (

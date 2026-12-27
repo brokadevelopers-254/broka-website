@@ -23,6 +23,7 @@ import { listTime } from "@/lib/messaging/messages";
 import { threadKey, sellerThreadPath, type StoreThread, type StoreThreads } from "@/lib/messaging/seller";
 import { sellerMessagesPath } from "@/lib/notifications";
 
+import { AppPromo } from "@/components/app-promo/AppPromo";
 import { AccountTabs } from "./AccountTabs";
 import { MessagingThread } from "./MessagingThread";
 import { NotificationOptIn } from "./NotificationOptIn";
@@ -247,6 +248,11 @@ export function SellerMessages({
         </div>
       )}
       {showList && !showThread && <div className="mh-section">{list}</div>}
+      {!showThread && (
+        <div className="mh-section">
+          <AppPromo feature="calls" />
+        </div>
+      )}
       {showThread && (
         <div className={`mh-workspace${wide ? "" : " mh-workspace-solo"}`}>
           {wide && (
