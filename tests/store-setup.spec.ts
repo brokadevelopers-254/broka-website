@@ -320,9 +320,12 @@ test.describe("online store setup", () => {
 
     // Category with custom Other text and validation.
     await expect(page.getByTestId("store-wizard-frame")).toHaveAttribute("data-step", "biz-category");
-    await page.getByTestId("business-category-select").selectOption("Other");
+    await page.getByTestId("business-category-Electronics").click();
     await nextStep(page);
-    await expect(page.getByTestId("store-error")).toHaveText("Please say what your business does");
+    await expect(page.getByTestId("store-error")).toHaveText("Select at least one category for what you sell");
+    await page.getByTestId("business-category-Other").click();
+    await nextStep(page);
+    await expect(page.getByTestId("store-error")).toHaveText("Describe what you sell in the Other category");
     await page.getByTestId("business-other-category-field").fill("Handmade Leather Goods");
     await nextStep(page);
 

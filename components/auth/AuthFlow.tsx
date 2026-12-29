@@ -40,6 +40,7 @@ import {
   formatClock,
   formatCooldown,
   isLongTermSeller,
+  joinBusinessCategories,
   localDigits,
   splitPhone,
   stepSubtitle,
@@ -59,6 +60,7 @@ import {
   WizardNavButtons,
   WizardProgress,
 } from "./AuthPrimitives";
+import { CategoryMultiSelect } from "@/components/ui/CategoryMultiSelect";
 import { SelfieCameraModal } from "./SelfieCameraModal";
 import { PasswordResetFlow } from "./PasswordResetFlow";
 
@@ -100,7 +102,7 @@ export function AuthFlow({
 
   const [accountType, setAccountType] = useState<AccountType>("buyer");
   const [sellerTier, setSellerTier] = useState<SellerTier>("short_term");
-  const [bizCategory, setBizCategory] = useState<string>("Electronics");
+  const [bizCategories, setBizCategories] = useState<string[]>(["Electronics"]);
 
   const [phoneVerifyToken, setPhoneVerifyToken] = useState<string | null>(null);
   const [skippedOtp, setSkippedOtp] = useState(false);
@@ -163,8 +165,10 @@ export function AuthFlow({
   const position = steps.indexOf(step as (typeof steps)[number]);
   const stepPos = position < 0 ? 0 : position;
   const isFinalStep = step === STEP.Confirm;
-  const effectiveBizCategory =
-    bizCategory === "Other" ? bizCustomCategoryCtrl.trim() : bizCategory.trim();
+  const effectiveBizCategories = bizCategories
+    .map((c) => (c === "Other" ? bizCustomCategoryCtrl.trim() : c.trim()))
+    .filter(Boolean);
+  const effectiveBizCategory = joinBusinessCategories(effectiveBizCategories);
   const bizDisplay = businessDisplayName(bizNameCtrl, effectiveBizCategory, bizLocationCtrl);
   const passwordMismatch =
     confirmPasswordCtrl.length > 0 && passwordCtrl !== confirmPasswordCtrl;
@@ -418,8 +422,12 @@ export function AuthFlow({
         return;
 
       case STEP.BizCategory:
-        if (effectiveBizCategory.length === 0) {
-          setError("Please say what your business does");
+        if (bizCategories.length === 0) {
+          setError("Select at least one category for what you sell");
+          return;
+        }
+        if (bizCategories.includes("Other") && bizCustomCategoryCtrl.trim().length === 0) {
+          setError("Describe what you sell in the Other category");
           return;
         }
         goNext();
@@ -1019,42 +1027,37 @@ export function AuthFlow({
                   {step === STEP.BizCategory && (
                     <div>
                       <div className="auth-field">
-                        <label htmlFor="biz-category-select" className="auth-label">
+                        <span id="biz-category-label" className="auth-label">
                           Business category
-                        </label>
-                        <div className="auth-input-shell">
-                          <Store size={18} className="auth-leading-icon" aria-hidden="true" />
-                          <select
-                            id="biz-category-select"
-                            className="auth-input auth-select"
-                            value={bizCategory}
-                            onChange={(e) => {
-                              setBizCategory(e.target.value);
-                              setError(null);
-                            }}
-                          >
-                            {BUSINESS_CATEGORIES.map((c) => (
-                              <option key={c} value={c}>
-                                {c}
-                              </option>
-                            ))}
-                          </select>
-                        </div>
+                        </span>
+                        <CategoryMultiSelect
+                          options={BUSINESS_CATEGORIES}
+                          selected={bizCategories}
+                          onChange={(next) => {
+                            setBizCategories(next);
+                            setError(null);
+                          }}
+                          label="Business category"
+                        />
                       </div>
-                      {bizCategory === "Other" && (
+                      {bizCategories.includes("Other") && (
                         <div className="auth-mt-4">
                           <TextFieldWithIcon
                             label="Describe what you sell"
                             icon={Edit3}
                             value={bizCustomCategoryCtrl}
-                            onChange={setBizCustomCategoryCtrl}
+                            onChange={(v) => {
+                              setBizCustomCategoryCtrl(v);
+                              setError(null);
+                            }}
                             autoFocus
                             maxLength={80}
                           />
                         </div>
                       )}
                       <p className="auth-hint auth-mt-3">
-                        This becomes part of your business name, and it is how buyers filter for what you sell.
+                        Pick every category you sell in — one or more. These become part of your business name,
+                        and they are how buyers filter for what you sell.
                       </p>
                     </div>
                   )}

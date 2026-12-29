@@ -116,7 +116,8 @@ export async function POST(req: NextRequest) {
     payload.seller_tier = sellerTier;
     if (isLongTerm) {
       const bn = cleanStr(body.business_name, 120);
-      const bc = cleanStr(body.business_category, 80);
+      // Several categories arrive comma-separated ("Electronics, Wholesale").
+      const bc = cleanStr(body.business_category, 240);
       const bl = cleanStr(body.business_location, 120);
       const bd = cleanStr(body.business_description, 1000);
       if (bn) payload.business_name = bn;

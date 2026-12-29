@@ -186,7 +186,7 @@ async function handle(req: NextRequest, segments: string[], method: "GET" | "POS
       for (const key of ["business_name", "business_category", "business_location", "business_description"]) {
         const val = payloadIn[key];
         if (typeof val === "string" && val.trim()) {
-          payload[key] = val.trim().slice(0, key === "business_description" ? 600 : 160);
+          payload[key] = val.trim().slice(0, key === "business_description" ? 600 : key === "business_category" ? 240 : 160);
         }
       }
       body = payload;
