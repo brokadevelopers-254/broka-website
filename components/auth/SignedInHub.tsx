@@ -125,7 +125,7 @@ export function SignedInHub({
               </span>
             )}
             {user.is_verified && (
-              <span className="account-verified-dot" title="Verified account" aria-label="Verified account">
+              <span className="account-verified-dot" role="img" title="Verified account" aria-label="Verified account">
                 <BadgeCheck size={20} aria-hidden="true" />
               </span>
             )}

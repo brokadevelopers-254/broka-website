@@ -105,7 +105,6 @@ export function AuthFlow({
   const [bizCategories, setBizCategories] = useState<string[]>(["Electronics"]);
 
   const [phoneVerifyToken, setPhoneVerifyToken] = useState<string | null>(null);
-  const [skippedOtp, setSkippedOtp] = useState(false);
   const [resendCooldown, setResendCooldown] = useState(0);
   const [otpExpiresIn, setOtpExpiresIn] = useState(0);
 
@@ -208,7 +207,6 @@ export function AuthFlow({
     setSellerTier("short_term");
     setOtpCtrl("");
     setPhoneVerifyToken(null);
-    setSkippedOtp(false);
     setCapturedPhoto(null);
     setEmailCodeSent(false);
     setEmailVerifyToken(null);
@@ -221,10 +219,6 @@ export function AuthFlow({
     if (loading) return;
     if (step === STEP.Email && emailCodeSent) {
       changeEmailAddress();
-      return;
-    }
-    if (step === STEP.Name && skippedOtp) {
-      goToStep(STEP.Phone);
       return;
     }
     if (stepPos > 0) goToStep(steps[stepPos - 1]!);
@@ -250,23 +244,6 @@ export function AuthFlow({
     const exp = Number(data.expires_in_seconds ?? 0);
     setEmailOtpExpiresIn(Number.isFinite(exp) && exp > 0 ? exp : 0);
     setDevEmailOtpHint(data.debug_code ?? null);
-  }
-
-  function skipPhoneVerification() {
-    if (phoneDigits.length < 9) {
-      setError("Please enter a valid phone number");
-      return;
-    }
-    setPhoneVerifyToken(null);
-    setSkippedOtp(true);
-    setError(null);
-    goToStep(STEP.Name);
-  }
-
-  function skipOtpVerification() {
-    setPhoneVerifyToken(null);
-    setError(null);
-    goToStep(STEP.Name);
   }
 
   function changeEmailAddress() {
@@ -363,10 +340,7 @@ export function AuthFlow({
           setError("Please enter a valid phone number");
           return;
         }
-        void run(sendSmsOtp, () => {
-          setSkippedOtp(false);
-          goToStep(STEP.Verify);
-        });
+        void run(sendSmsOtp, () => goToStep(STEP.Verify));
         return;
 
       case STEP.Verify: {
@@ -383,6 +357,9 @@ export function AuthFlow({
             }),
           (data) => {
             setPhoneVerifyToken(data.phone_verify_token);
+            // Clear the code so going Back to Verify shows a fresh field and
+            // can submit a code again.
+            setOtpCtrl("");
             goToStep(STEP.Name);
           },
         );
@@ -749,16 +726,6 @@ export function AuthFlow({
                       <p className="auth-hint auth-mt-3 auth-pl-1">
                         We&apos;ll text you a 6-digit code to confirm it&apos;s you. No email needed.
                       </p>
-                      <div className="auth-center-link-row auth-mt-4">
-                        <button
-                          type="button"
-                          className="auth-text-btn muted"
-                          disabled={loading}
-                          onClick={skipPhoneVerification}
-                        >
-                          Skip for now — verify later
-                        </button>
-                      </div>
                     </div>
                   )}
 
@@ -814,16 +781,6 @@ export function AuthFlow({
                             Resend code
                           </button>
                         )}
-                      </div>
-                      <div className="auth-center-link-row auth-mt-3">
-                        <button
-                          type="button"
-                          className="auth-text-btn muted"
-                          disabled={loading}
-                          onClick={skipOtpVerification}
-                        >
-                          Skip for now — verify later
-                        </button>
                       </div>
                     </div>
                   )}
