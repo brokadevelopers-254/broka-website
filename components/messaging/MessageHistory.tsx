@@ -3,9 +3,11 @@
 // Direct thread bubbles in days and turns, adapted from the web storefront's
 // MessageHistory. Sent messages show a single check; "Seen" (cyan double
 // check) is drawn only from an explicit API watermark or read receipt.
-import { AlertCircle, Check } from "lucide-react";
+import { AlertCircle, Check, FileText } from "lucide-react";
 import {
   daysOf,
+  fileSizeLabel,
+  mediaFallback,
   mention,
   messageSeen,
   timeLabel,
@@ -15,6 +17,49 @@ import {
 
 export interface ShownMessage extends ThreadMessage {
   local?: { status: "sending" | "sent" | "failed"; error?: string; retryable?: boolean };
+}
+
+/** What sits inside a bubble: a photo, a document, or text. */
+function BubbleBody({ m }: { m: ThreadMessage }) {
+  if (m.kind === "image" && m.media_url) {
+    return (
+      <span className="msg-media">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          className="msg-media-img"
+          src={m.media_url}
+          alt={m.content || "Photo shared in this chat"}
+          loading="lazy"
+          decoding="async"
+          data-testid="chat-image"
+        />
+        {m.content && <span className="msg-media-caption">{m.content}</span>}
+      </span>
+    );
+  }
+  if (m.kind === "file" && m.media_url) {
+    return (
+      <span className="msg-media">
+        <a
+          className="msg-file"
+          href={`/api/listing${m.media_url}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-testid="chat-file"
+        >
+          <FileText size={22} aria-hidden="true" />
+          <span className="msg-file-text">
+            <strong>{m.file_name || "Document"}</strong>
+            {m.file_size != null && <small>{fileSizeLabel(m.file_size)}</small>}
+          </span>
+        </a>
+        {m.content && <span className="msg-media-caption">{m.content}</span>}
+      </span>
+    );
+  }
+  const fallback = mediaFallback(m.kind);
+  if (fallback) return <>{fallback}</>;
+  return <>{mention(m.kind) ?? m.content}</>;
 }
 
 function DoubleCheckIcon() {
@@ -104,16 +149,16 @@ export function MessageHistory({
                     {turn.messages.map((m, i) => (
                       <div key={m.client_msg_id ?? m.id ?? i} className="msg-item">
                         <p
-                          className={`msg-bubble ${m.local?.status === "sending" ? "msg-bubble-sending" : ""} ${
-                            m.local?.status === "failed" ? "msg-bubble-failed" : ""
-                          }`}
+                          className={`msg-bubble ${m.media_url ? "msg-bubble-media" : ""} ${
+                            m.local?.status === "sending" ? "msg-bubble-sending" : ""
+                          } ${m.local?.status === "failed" ? "msg-bubble-failed" : ""}`}
                           data-testid="chat-bubble"
                           data-role={m.role}
                         >
                           {m.kind === "order_request" && (
                             <span className="msg-order-tag">Order update · </span>
                           )}
-                          {mention(m.kind) ?? m.content}
+                          <BubbleBody m={m} />
                         </p>
                         {m.local?.status === "failed" && m.client_msg_id && (
                           <div className="msg-failed">
@@ -131,9 +176,15 @@ export function MessageHistory({
                                   Retry
                                 </button>
                               )}
-                              <button type="button" onClick={() => onEdit(m.client_msg_id!)} data-testid="chat-edit-failed">
-                                Edit
-                              </button>
+                              {(m.kind === "text" || m.kind === "order_request") && (
+                                <button
+                                  type="button"
+                                  onClick={() => onEdit(m.client_msg_id!)}
+                                  data-testid="chat-edit-failed"
+                                >
+                                  Edit
+                                </button>
+                              )}
                             </span>
                           </div>
                         )}

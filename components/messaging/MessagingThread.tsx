@@ -30,6 +30,8 @@ import { ListingApiError, listingFetch } from "@/lib/listing-detail/client";
 import {
   MAX_MESSAGE_LENGTH,
   MIN_MESSAGE_LENGTH,
+  attachmentKind,
+  attachmentProblem,
   newClientMsgId,
   replyTimeLabel,
   sendFailure,
@@ -53,6 +55,13 @@ interface Pending {
   serverId?: string | null;
   error?: string;
   retryable?: boolean;
+  /** A photo or document on its way: its kind, preview, name and the file itself (for Retry). */
+  kind?: "image" | "file";
+  mediaUrl?: string | null;
+  fileName?: string;
+  fileSize?: number;
+  fileMime?: string;
+  file?: File;
 }
 
 export interface ChatProductContext {
@@ -112,6 +121,8 @@ function sameThread(a: ThreadMessage[] | null, b: ThreadMessage[]): boolean {
       m.content === n.content &&
       m.kind === n.kind &&
       m.created_at === n.created_at &&
+      (m.media_url ?? null) === (n.media_url ?? null) &&
+      (m.file_name ?? null) === (n.file_name ?? null) &&
       (m.store_order_id ?? null) === (n.store_order_id ?? null) &&
       (m.client_msg_id ?? null) === (n.client_msg_id ?? null)
     );
@@ -128,9 +139,12 @@ function shownMessages(messages: ThreadMessage[] | null, pending: Pending[], me:
       id: null,
       role: me,
       content: p.content,
-      kind: "text",
+      kind: p.kind ?? "text",
       created_at: p.at,
       client_msg_id: p.id,
+      ...(p.mediaUrl ? { media_url: p.mediaUrl } : {}),
+      ...(p.fileName ? { file_name: p.fileName } : {}),
+      ...(p.fileSize != null ? { file_size: p.fileSize } : {}),
       local: { status: p.status, error: p.error, retryable: p.retryable },
     });
   }
@@ -205,6 +219,10 @@ export function MessagingThread({
   const [online, setOnline] = useState(initialOnline);
   const [lastSeenLabel, setLastSeenLabel] = useState<string | null>(initialLastSeenLabel);
   const [refreshing, setRefreshing] = useState(false);
+  const [attaching, setAttaching] = useState(false);
+  const [attachErrors, setAttachErrors] = useState<string[]>([]);
+  // Object URLs made for photo previews while they upload; freed on unmount.
+  const previews = useRef<Set<string>>(new Set());
 
   const threadKey = listingId ?? storeId ?? "chat";
   const draftAt = draftKey(user.id, threadKey, me, activeBuyerId);
@@ -301,8 +319,11 @@ export function MessagingThread({
 
   useEffect(() => {
     mounted.current = true;
+    const made = previews.current;
     return () => {
       mounted.current = false;
+      for (const url of made) URL.revokeObjectURL(url);
+      made.clear();
     };
   }, []);
 
@@ -497,6 +518,106 @@ export function MessagingThread({
     [activeBuyerId, listingId, me, read, storeId, user.id],
   );
 
+  /** Uploads one photo or document to the thread (/media/upload). */
+  const sendMedia = useCallback(
+    async (item: Pending) => {
+      const file = item.file;
+      if (!file) return;
+      setPending((list) => list.map((p) => (p.id === item.id ? { ...p, status: "sending", error: undefined } : p)));
+      try {
+        const form = new FormData();
+        form.append("file", file, item.fileName || file.name || (item.kind === "image" ? "photo.jpg" : "document"));
+        form.append("content_type", item.kind ?? "file");
+        form.append("sender_role", me);
+        form.append("sender_id", user.id);
+        if (listingId) form.append("listing_id", listingId);
+        else if (storeId) form.append("store_id", storeId);
+        if (activeBuyerId) form.append("buyer_id", activeBuyerId);
+        form.append("client_msg_id", item.id);
+        if (item.content) form.append("caption", item.content);
+        const reply = await listingFetch<unknown>("media/upload", {
+          method: "POST",
+          form,
+          timeoutMs: 90_000,
+        });
+        if (!mounted.current) return;
+        const serverMsg =
+          reply && typeof reply === "object" && "id" in reply
+            ? (reply as { id?: unknown })
+            : reply && typeof reply === "object" && "message" in reply
+              ? ((reply as { message?: { id?: unknown } }).message ?? null)
+              : null;
+        const serverId = serverMsg && typeof serverMsg.id === "string" ? serverMsg.id : null;
+        setPending((list) => list.map((p) => (p.id === item.id ? { ...p, status: "sent", serverId } : p)));
+        activity.current?.();
+        await read();
+      } catch (err) {
+        if (!mounted.current) return;
+        if (err instanceof ListingApiError && err.status === 401) {
+          setPending((list) => list.filter((p) => p.id !== item.id));
+          requireAuthRef.current();
+          return;
+        }
+        const status = err instanceof ListingApiError ? err.status : 0;
+        const code = err instanceof ListingApiError ? err.code : undefined;
+        const failure = sendFailure(status, { code, message: (err as Error).message });
+        setPending((list) =>
+          list.map((p) =>
+            p.id === item.id ? { ...p, status: "failed", error: failure.message, retryable: failure.retryable } : p,
+          ),
+        );
+      }
+    },
+    [activeBuyerId, listingId, me, read, storeId, user.id],
+  );
+
+  /** Photos and documents picked in the composer: checked, shown at once, uploaded in turn. */
+  const attach = useCallback(
+    (files: File[]) => {
+      const problems: string[] = [];
+      const items: Pending[] = [];
+      for (const file of files) {
+        const problem = attachmentProblem(file);
+        if (problem) {
+          problems.push(problem);
+          continue;
+        }
+        const kind = attachmentKind(file);
+        if (!kind) continue;
+        const preview = kind === "image" ? URL.createObjectURL(file) : null;
+        if (preview) previews.current.add(preview);
+        items.push({
+          id: newClientMsgId(),
+          content: "",
+          status: "sending",
+          at: new Date().toISOString(),
+          kind,
+          mediaUrl: preview,
+          fileName: file.name,
+          fileSize: file.size,
+          fileMime: file.type || undefined,
+          file,
+        });
+      }
+      setAttachErrors(problems);
+      if (!items.length) return;
+      // Whatever is typed in the box rides along as the caption of the first one.
+      const caption = text.trim();
+      if (caption) {
+        items[0] = { ...items[0]!, content: caption };
+        setText("");
+      }
+      setPending((list) => [...list, ...items]);
+      follow.current = smoothly();
+      setAttaching(true);
+      void (async () => {
+        for (const item of items) await sendMedia(item);
+        if (mounted.current) setAttaching(false);
+      })();
+    },
+    [sendMedia, text],
+  );
+
   const busy = pending.some((p) => p.status === "sending");
 
   const failures = pending.filter((p) => p.status === "failed").length;
@@ -518,16 +639,24 @@ export function MessagingThread({
   const retry = useCallback(
     (id: string) => {
       const p = pending.find((x) => x.id === id);
-      if (!p || sending.current) return;
+      if (!p) return;
       follow.current = smoothly();
+      if (p.kind && p.file) {
+        setAttaching(true);
+        void sendMedia(p).finally(() => {
+          if (mounted.current) setAttaching(false);
+        });
+        return;
+      }
+      if (sending.current) return;
       void deliver(id, p.content);
     },
-    [deliver, pending],
+    [deliver, pending, sendMedia],
   );
 
   const edit = useCallback((id: string) => {
     const p = pending.find((x) => x.id === id);
-    if (!p) return;
+    if (!p || p.kind) return;
     setPending((list) => list.filter((x) => x.id !== id));
     setText((t) => (t.trim() ? `${t.trimEnd()}\n${p.content}` : p.content));
     inputRef.current?.focus();
@@ -798,13 +927,28 @@ export function MessagingThread({
           value={text}
           onChange={setText}
           onSend={submit}
+          onAttach={attach}
           sending={busy}
+          attaching={attaching}
           recipientName={otherName}
           inputRef={inputRef}
           onFocusChange={(focused) => {
             typing.current = focused;
           }}
         />
+        {attachErrors.length > 0 && (
+          <div className="msg-attach-errors" role="alert" data-testid="chat-attach-errors">
+            <p>{attachErrors[0]}</p>
+            <button
+              type="button"
+              className="msg-attach-dismiss"
+              onClick={() => setAttachErrors([])}
+              aria-label="Dismiss attachment warning"
+            >
+              <X size={15} aria-hidden="true" />
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );
