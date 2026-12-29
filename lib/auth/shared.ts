@@ -246,6 +246,15 @@ export const BUSINESS_CATEGORIES = [
   "Other",
 ] as const;
 
+/**
+ * The BROKA API stores one `business_category` string per account, so several
+ * selected categories travel as a comma-separated list ("Electronics,
+ * Wholesale"). Readers split on commas to treat it as the list it really is.
+ */
+export function joinBusinessCategories(categories: readonly string[]): string {
+  return categories.map((c) => c.trim()).filter(Boolean).join(", ");
+}
+
 export function businessDisplayName(name: string, category: string, location: string): string {
   return [name.trim(), category.trim(), location.trim()].filter(Boolean).join(" · ");
 }

@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDown, Edit3, Store as StoreIcon } from "lucide-react";
-import { BUSINESS_CATEGORIES, businessDisplayName } from "@/lib/auth/shared";
+import { Edit3, Store as StoreIcon } from "lucide-react";
+import { BUSINESS_CATEGORIES, businessDisplayName, joinBusinessCategories } from "@/lib/auth/shared";
+import { CategoryMultiSelect } from "@/components/ui/CategoryMultiSelect";
 import { friendlyStoreError, storeFetch } from "@/lib/store-setup/api";
 import { Hint, StoreWizardScaffold, TextField } from "./StoreWizardScaffold";
 
@@ -29,7 +30,7 @@ const SUBTITLES: Record<BizStep, string> = {
 export function BusinessSetupFlow({ onDone }: { onDone: (completed: boolean) => void }) {
   const [index, setIndex] = useState(0);
   const [name, setName] = useState("");
-  const [category, setCategory] = useState<string>("Electronics");
+  const [categories, setCategories] = useState<string[]>(["Electronics"]);
   const [otherCategory, setOtherCategory] = useState("");
   const [location, setLocation] = useState("");
   const [description, setDescription] = useState("");
@@ -37,7 +38,10 @@ export function BusinessSetupFlow({ onDone }: { onDone: (completed: boolean) => 
   const [error, setError] = useState<string | null>(null);
 
   const step = STEPS[index]!;
-  const effectiveCategory = category === "Other" ? otherCategory.trim() : category;
+  const effectiveCategories = categories
+    .map((c) => (c === "Other" ? otherCategory.trim() : c.trim()))
+    .filter(Boolean);
+  const effectiveCategory = joinBusinessCategories(effectiveCategories);
   const displayName = businessDisplayName(name, effectiveCategory, location);
 
   async function submit() {
@@ -64,7 +68,10 @@ export function BusinessSetupFlow({ onDone }: { onDone: (completed: boolean) => 
   const next = () => {
     const problem =
       step === "name" && !name.trim() ? "Please enter your business name" :
-      step === "category" && !effectiveCategory ? "Please say what your business does" :
+      step === "category" && categories.length === 0
+        ? "Select at least one category for what you sell"
+        : step === "category" && categories.includes("Other") && !otherCategory.trim()
+          ? "Describe what you sell in the Other category" :
       step === "location" && !location.trim() ? "Please enter your immediate location" : null;
     if (problem) {
       setError(problem);
@@ -107,23 +114,23 @@ export function BusinessSetupFlow({ onDone }: { onDone: (completed: boolean) => 
       {step === "category" && (
         <div data-testid="business-step-category">
           <div className="ss-input-box ss-select-box">
-            <label htmlFor="biz-category-select" className="ss-input-label">Business category</label>
-            <div style={{ position: "relative", display: "flex", alignItems: "center" }}>
-              <select id="biz-category-select" data-testid="business-category-select" className="ss-select" style={{ paddingRight: 28 }} value={category} onChange={(e) => setCategory(e.target.value)}>
-                {BUSINESS_CATEGORIES.map((c) => (
-                  <option key={c} value={c}>{c}</option>
-                ))}
-              </select>
-              <ChevronDown size={18} aria-hidden="true" style={{ position: "absolute", right: 0, pointerEvents: "none", color: "#A5B4D4" }} />
-            </div>
+            <span className="ss-input-label" id="biz-category-label">Business category</span>
+            <CategoryMultiSelect
+              options={BUSINESS_CATEGORIES}
+              selected={categories}
+              onChange={setCategories}
+              label="Business category"
+              variant="store"
+              testIdPrefix="business-category"
+            />
           </div>
-          {category === "Other" && (
+          {categories.includes("Other") && (
             <div style={{ marginTop: 14 }}>
               <TextField label="Describe what you sell" value={otherCategory} onChange={setOtherCategory} icon={<Edit3 size={18} />} autoFocus fieldTestId="business-other-category-field" />
             </div>
           )}
           <div style={{ height: 10 }} />
-          <Hint tone="plain" text="This becomes part of your business name, and it is how buyers filter for what you sell." />
+          <Hint tone="plain" text="Pick every category you sell in — one or more. These become part of your business name, and they are how buyers filter for what you sell." />
         </div>
       )}
 

@@ -305,6 +305,34 @@ test("following an internal link shows the route progress bar until the next pag
   await expect(progress).toHaveAttribute("data-phase", "idle", { timeout: 5000 });
 });
 
+test("navigating to another page replays the page-enter animation on the new content", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  const wrapper = page.locator(".page-transition").first();
+  await expect(wrapper).toHaveCount(1);
+  expect(await wrapper.evaluate((el) => getComputedStyle(el).animationName)).toMatch(
+    /^page-(enter|fade)$/,
+  );
+
+  await page.locator('footer a[href="/privacy"]').first().click();
+  await expect(page).toHaveURL(/\/privacy$/);
+  // The root template remounts per navigation, so the new page's wrapper
+  // starts the enter animation afresh rather than inheriting a finished one.
+  await expect
+    .poll(async () =>
+      page.locator(".page-transition").first().evaluate((el) => {
+        const animation = el.getAnimations()[0];
+        if (!animation) return "none";
+        const name = getComputedStyle(el).animationName;
+        const elapsed = Number(animation.currentTime ?? Infinity);
+        return `${name}:${elapsed < 480 ? "running" : "done"}`;
+      }),
+    )
+    .toMatch(/^page-(enter|fade):running$/);
+});
+
 async function reviewScreenshot(page: Page, name: string, selector?: string) {
   const dir = process.env.BROKA_REVIEW_SCREENSHOTS;
   if (!dir) return;

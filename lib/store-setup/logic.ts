@@ -74,12 +74,22 @@ export const STORE_ONLINE_CHOICES: readonly string[] = ONLINE_RAIL.filter(
 );
 
 export function storeCategoryFromAny(value?: string | null): string | null {
-  const key = (value ?? "").trim().toLowerCase();
-  if (!key) return null;
-  for (const name of canonicalCategoryNames()) {
-    if (name.toLowerCase() === key) return name;
+  // Signup can pick several categories, stored as "Electronics, Wholesale".
+  // Use the first one that maps to a store category; unknown free text
+  // still falls back to "Other".
+  const keys = (value ?? "")
+    .split(",")
+    .map((part) => part.trim().toLowerCase())
+    .filter(Boolean);
+  if (keys.length === 0) return null;
+  const canonical = canonicalCategoryNames();
+  for (const key of keys) {
+    const exact = canonical.find((name) => name.toLowerCase() === key);
+    if (exact) return exact;
+    const legacy = LEGACY_CATEGORIES[key];
+    if (legacy && legacy !== "Other") return legacy;
   }
-  return LEGACY_CATEGORIES[key] ?? "Other";
+  return "Other";
 }
 
 export function storeCategoryVisual(name: string) {

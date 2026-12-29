@@ -197,8 +197,22 @@ test.describe("signup flows (screen by screen)", () => {
     await wizardNext(page).click();
 
     await expectStep(page, 10, "What You Sell");
-    await page.locator("#biz-category-select").selectOption("Other");
+    // Multi-select: Electronics starts selected, add Wholesale and Other.
+    await expect(page.getByTestId("biz-category-Electronics")).toHaveAttribute("aria-pressed", "true");
+    await page.getByTestId("biz-category-Electronics").click();
+    await wizardNext(page).click();
+    await expect(errorBanner(page)).toHaveText("Select at least one category for what you sell");
+    await page.getByTestId("biz-category-Electronics").click();
+    await page.getByTestId("biz-category-Wholesale").click();
+    await expect(page.getByTestId("biz-category-Wholesale")).toHaveAttribute("aria-pressed", "true");
+    await page.getByTestId("biz-category-Other").click();
+    await wizardNext(page).click();
+    await expect(errorBanner(page)).toHaveText("Describe what you sell in the Other category");
     await page.getByLabel("Describe what you sell").fill("Solar kits");
+    if (process.env.BROKA_REVIEW_SCREENSHOTS) {
+      fs.mkdirSync(process.env.BROKA_REVIEW_SCREENSHOTS, { recursive: true });
+      await page.screenshot({ path: path.join(process.env.BROKA_REVIEW_SCREENSHOTS, "mobile-business-categories.png") });
+    }
     await wizardNext(page).click();
 
     await expectStep(page, 11, "Location");
@@ -212,7 +226,7 @@ test.describe("signup flows (screen by screen)", () => {
 
     await expectStep(page, 13, "Your Business Name");
     await expect(page.locator(".auth-biz-preview-name")).toHaveText(
-      "Zawadi Tech Hub · Solar kits · Kisumu CBD, Oginga Odinga St",
+      "Zawadi Tech Hub · Electronics, Wholesale, Solar kits · Kisumu CBD, Oginga Odinga St",
     );
     // Tap-to-edit jumps back to that field.
     await page.locator(".auth-biz-edit-row").filter({ hasText: "Location" }).click();
@@ -265,7 +279,7 @@ test.describe("signup flows (screen by screen)", () => {
     // Signed-in hub with welcome banner, business chip and served avatar image.
     await expect(page.getByTestId("signed-in-hub")).toBeVisible();
     await expect(page.getByTestId("account-created-banner")).toContainText("Account created — welcome to BROKA, Zee!");
-    await expect(page.locator(".account-biz-chip")).toHaveText("Zawadi Tech Hub · Solar kits · Kisumu CBD, Oginga Odinga St");
+    await expect(page.locator(".account-biz-chip")).toHaveText("Zawadi Tech Hub · Electronics, Wholesale, Solar kits · Kisumu CBD, Oginga Odinga St");
     const avatar = page.locator(".account-profile-avatar img");
     await expect(avatar).toHaveAttribute("src", /\/media\/avatar-/);
     await expect.poll(() => avatar.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
@@ -289,7 +303,7 @@ test.describe("signup flows (screen by screen)", () => {
     expect(reg.email_verify_token).toMatch(/^evt_/);
     expect(reg.account_type).toBe("buyer_seller");
     expect(reg.seller_tier).toBe("long_term");
-    expect(reg.business_category).toBe("Solar kits");
+    expect(reg.business_category).toBe("Electronics, Wholesale, Solar kits");
     expect(reg.profile_photo).toMatch(/^data:image\/jpeg;base64,/);
     expect(reg.legal_acceptance).toEqual({
       age_confirmed: true,
