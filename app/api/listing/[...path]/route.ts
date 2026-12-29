@@ -255,12 +255,151 @@ async function handle(req: NextRequest, path: string[], method: Method): Promise
 
 export async function GET(req: NextRequest, ctx: { params: Promise<{ path: string[] }> }) {
   const { path } = await ctx.params;
+  if (path.length === 3 && path[0] === "media" && path[1] === "chat-files" && ID_RE.test(path[2]!)) {
+    return handleChatFile(req, path[2]!);
+  }
   return handle(req, path, "GET");
 }
 
 export async function POST(req: NextRequest, ctx: { params: Promise<{ path: string[] }> }) {
   const { path } = await ctx.params;
+  // Photos and documents shared in a chat: multipart, forwarded to the API's
+  // /media/upload (the app's own route for the same thing).
+  if (path.length === 2 && path[0] === "media" && path[1] === "upload") {
+    return handleMediaUpload(req);
+  }
   return handle(req, path, "POST");
+}
+
+const DOCUMENT_EXTENSIONS = new Set([
+  "pdf",
+  "doc",
+  "docx",
+  "xls",
+  "xlsx",
+  "ppt",
+  "pptx",
+  "odt",
+  "ods",
+  "odp",
+  "rtf",
+  "txt",
+  "csv",
+]);
+
+/** POST /api/listing/media/upload - a photo or document for the thread. */
+async function handleMediaUpload(req: NextRequest): Promise<NextResponse> {
+  const refused = crossSite(req);
+  if (refused) return refused;
+
+  const contentLength = Number(req.headers.get("content-length") || "0");
+  if (contentLength > 17 * 1024 * 1024) {
+    return respond(
+      { status: 413, data: { detail: "Files must be 15 MB or smaller." }, cookies: [] },
+      req,
+    );
+  }
+
+  let form: FormData;
+  try {
+    form = await req.formData();
+  } catch {
+    return respond(badRequest("BAD_FORM", "Send the file as multipart form data."), req);
+  }
+
+  const file = form.get("file");
+  if (!(file instanceof File)) {
+    return respond(badRequest("NO_FILE", "Choose a photo or document first."), req);
+  }
+  const listingId = cleanOptId(form.get("listing_id"));
+  const storeId = cleanOptId(form.get("store_id"));
+  const senderRoleRaw = form.get("sender_role");
+  const senderRole = senderRoleRaw === "buyer" || senderRoleRaw === "seller" ? senderRoleRaw : null;
+  const senderId = typeof form.get("sender_id") === "string" ? String(form.get("sender_id")) : "";
+  const contentTypeRaw = form.get("content_type");
+  const contentType = contentTypeRaw === "image" || contentTypeRaw === "file" ? contentTypeRaw : null;
+  const buyerId = cleanOptId(form.get("buyer_id"));
+  const clientRaw = form.get("client_msg_id");
+  const clientId = isClientId(clientRaw) ? clientRaw : undefined;
+  const caption = typeof form.get("caption") === "string" ? String(form.get("caption")).trim() : "";
+
+  if (
+    !senderRole ||
+    !ID_RE.test(senderId) ||
+    !contentType ||
+    buyerId === undefined ||
+    listingId === undefined ||
+    storeId === undefined ||
+    (!listingId && !storeId) ||
+    (listingId && storeId)
+  ) {
+    return respond(badRequest("INVALID_UPLOAD", "This attachment could not be sent to this conversation."), req);
+  }
+  if (Array.from(caption).length > MAX_MESSAGE_LENGTH) {
+    return respond(badRequest("CAPTION_TOO_LONG", `Keep the caption under ${MAX_MESSAGE_LENGTH} characters.`), req);
+  }
+  if (contentType === "image") {
+    if (!file.type.startsWith("image/")) {
+      return respond(badRequest("NOT_AN_IMAGE", "Choose a photo to send."), req);
+    }
+    if (file.size > 10 * 1024 * 1024) {
+      return respond({ status: 413, data: { detail: "Photos must be 10 MB or smaller." }, cookies: [] }, req);
+    }
+  } else {
+    const ext = file.name.includes(".") ? file.name.split(".").pop()!.toLowerCase() : "";
+    if (!DOCUMENT_EXTENSIONS.has(ext)) {
+      return respond(
+        badRequest("UNSUPPORTED_FILE", "Only PDF, Word, Excel, PowerPoint, text and CSV files can be sent."),
+        req,
+      );
+    }
+    if (file.size > 15 * 1024 * 1024) {
+      return respond({ status: 413, data: { detail: "Documents must be 15 MB or smaller." }, cookies: [] }, req);
+    }
+  }
+
+  const forward = new FormData();
+  if (listingId) forward.append("listing_id", listingId);
+  if (storeId) forward.append("store_id", storeId);
+  forward.append("sender_role", senderRole);
+  forward.append("sender_id", senderId);
+  forward.append("content_type", contentType);
+  if (buyerId) forward.append("buyer_id", buyerId);
+  if (clientId) forward.append("client_msg_id", clientId);
+  if (caption) forward.append("caption", caption);
+  forward.append("file", file, file.name || (contentType === "image" ? "photo.jpg" : "document"));
+
+  const result = await callApi(req, "/media/upload", {
+    method: "POST",
+    body: forward,
+    auth: true,
+    timeoutMs: 90_000,
+  });
+  // The saved message, shaped like a history row so the bubble reconciles
+  // with the same fields.
+  return respond(result, (data) => threadFromDirect([data])[0] ?? data, req);
+}
+
+/** GET /api/listing/media/chat-files/{id} - a shared document's bytes. */
+async function handleChatFile(req: NextRequest, id: string): Promise<NextResponse> {
+  const result = await callApi(req, `/media/chat-files/${encodeURIComponent(id)}`, {
+    auth: true,
+    binary: true,
+    timeoutMs: 30_000,
+  });
+  if (result.status !== 200 || !(result.data instanceof ArrayBuffer)) {
+    return respond(result, undefined, req);
+  }
+  return new NextResponse(result.data, {
+    status: 200,
+    headers: {
+      "Content-Type": result.headers?.["content-type"] ?? "application/octet-stream",
+      "Content-Disposition": result.headers?.["content-disposition"] ?? "attachment",
+      "X-Content-Type-Options": "nosniff",
+      "Content-Security-Policy": "sandbox",
+      "Cache-Control": "private, max-age=86400",
+    },
+  });
 }
 
 export async function DELETE(req: NextRequest, ctx: { params: Promise<{ path: string[] }> }) {

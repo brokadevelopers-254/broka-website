@@ -353,6 +353,8 @@ function seed(scenario = "default", options = {}) {
     myDeals,
     feedback: [],
     markReadCalls: [],
+    // Documents shared in a chat, by id (GET /media/chat-files/{id}).
+    chatFiles: new Map(),
     // The storefront's messaging/notification surfaces (account pages, store workspace).
     store: {
       id: "store-1",
@@ -506,6 +508,47 @@ async function readBody(req) {
   }
 }
 
+/** The raw request bytes (a multipart upload is not JSON). */
+async function readRaw(req) {
+  const chunks = [];
+  for await (const chunk of req) chunks.push(chunk);
+  return Buffer.concat(chunks);
+}
+
+/** A small multipart/form-data parser: the fields and the one file part. */
+function parseMultipart(raw, contentType) {
+  const bm = /boundary=(?:"([^"]+)"|([^;]+))/i.exec(contentType || "");
+  if (!bm) return { fields: {}, file: null };
+  const boundary = Buffer.from(`--${bm[1] || bm[2]}`);
+  const fields = {};
+  let file = null;
+  let at = raw.indexOf(boundary);
+  while (at !== -1) {
+    const next = raw.indexOf(boundary, at + boundary.length);
+    if (next === -1) break;
+    let part = raw.subarray(at + boundary.length, next);
+    if (part[0] === 13 && part[1] === 10) part = part.subarray(2);
+    if (part.length >= 2 && part[part.length - 2] === 13 && part[part.length - 1] === 10) {
+      part = part.subarray(0, part.length - 2);
+    }
+    const sep = part.indexOf("\r\n\r\n");
+    if (sep !== -1) {
+      const head = part.subarray(0, sep).toString("utf8");
+      const content = part.subarray(sep + 4);
+      const name = /name="([^"]*)"/.exec(head)?.[1] ?? "";
+      const filename = /filename="([^"]*)"/.exec(head)?.[1];
+      const type = /Content-Type:\s*([^\r\n]+)/i.exec(head)?.[1]?.trim();
+      if (filename !== undefined) {
+        file = { field: name, name: filename, type: type || "application/octet-stream", bytes: Buffer.from(content) };
+      } else {
+        fields[name] = content.toString("utf8");
+      }
+    }
+    at = next;
+  }
+  return { fields, file };
+}
+
 function cpLen(s) {
   return Array.from(String(s || "")).length;
 }
@@ -579,7 +622,10 @@ const server = http.createServer(async (req, res) => {
   const url = new URL(req.url || "/", `http://${HOST}:${PORT}`);
   const path = url.pathname.replace(/\/+$/, "") || "/";
   const method = req.method || "GET";
-  const body = method === "GET" || method === "DELETE" ? {} : await readBody(req);
+  const contentTypeHeader = String(req.headers["content-type"] || "");
+  const multipart = method !== "GET" && contentTypeHeader.startsWith("multipart/form-data");
+  const raw = multipart ? await readRaw(req) : null;
+  const body = method === "GET" || method === "DELETE" ? {} : multipart ? {} : await readBody(req);
 
   // Test control plane (never reachable by the Next proxy).
   if (path === "/health") return send(res, 200, { ok: true });
@@ -698,6 +744,53 @@ const server = http.createServer(async (req, res) => {
   }
 
   // Direct messaging (web storefront model).
+  // Photos and documents shared in a chat (POST /media/upload), and a shared
+  // document's bytes (GET /media/chat-files/{id}).
+  if (path === "/media/upload" && method === "POST") {
+    const { fields, file } = parseMultipart(raw, contentTypeHeader);
+    if (!file) return send(res, 400, { detail: "Choose a photo or document first." });
+    if (fields.sender_role !== "buyer" && fields.sender_role !== "seller") {
+      return send(res, 400, { detail: "sender_role required" });
+    }
+    const isImage = fields.content_type === "image";
+    const msg = {
+      id: "msg-" + crypto.randomUUID(),
+      role: fields.sender_role,
+      sender_id: fields.sender_id || "",
+      content: fields.caption || "",
+      msg_type: isImage ? "image" : "file",
+      media_url: "",
+      file_name: file.name,
+      file_size: file.bytes.length,
+      file_mime: file.type,
+      via_ai: false,
+      created_at: new Date().toISOString(),
+      ...(fields.client_msg_id ? { client_msg_id: fields.client_msg_id } : {}),
+      ...(fields.store_id ? { store_id: fields.store_id } : {}),
+      ...(fields.listing_id ? { listing_id: fields.listing_id } : {}),
+    };
+    if (isImage) {
+      msg.media_url = `data:${file.type};base64,${file.bytes.toString("base64")}`;
+    } else {
+      const fid = crypto.randomUUID().replace(/-/g, "");
+      state.chatFiles.set(fid, { bytes: file.bytes, type: file.type, name: file.name });
+      msg.media_url = `/media/chat-files/${fid}`;
+    }
+    state.messages.push(msg);
+    return send(res, 200, msg);
+  }
+  if (path.startsWith("/media/chat-files/") && method === "GET") {
+    const file = state.chatFiles.get(path.slice("/media/chat-files/".length));
+    if (!file) return send(res, 404, { detail: "Not found" });
+    res.writeHead(200, {
+      "Content-Type": file.type,
+      "Content-Disposition": `attachment; filename="${file.name}"`,
+      "Content-Length": file.bytes.length,
+      "Cache-Control": "no-store",
+    });
+    return res.end(file.bytes);
+  }
+
   const storeEnqMatch = path.match(/^\/stores\/([^/]+)\/enquiries$/);
   if (storeEnqMatch && method === "POST") {
     const u = bearerUser(req);

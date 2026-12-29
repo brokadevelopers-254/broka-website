@@ -217,6 +217,57 @@ test("a buyer messages a store directly at /negotiate?store= without a listing",
   expect(enq.at(-1).body.listing_id).toBeUndefined();
 });
 
+test("a photo and a document can be shared in a store conversation", async ({ page, request }) => {
+  await resetMock(request, { scenario: "store" });
+  await signIn(page);
+
+  await page.goto("/negotiate?store=store-1");
+  await expect(page.getByTestId("messaging-thread")).toBeVisible();
+
+  // A photo picked with the paperclip shows at once, captioned with what was typed.
+  const png = Buffer.from(
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+    "base64",
+  );
+  await page.getByTestId("chat-input").fill("This is the one");
+  await page.getByTestId("chat-file-input").setInputFiles({ name: "photo.png", mimeType: "image/png", buffer: png });
+
+  const log = page.getByTestId("negotiation-messages");
+  await expect(log.getByTestId("chat-image")).toBeVisible();
+  await expect(log).toContainText("This is the one");
+  await expect
+    .poll(async () => {
+      const st = await mockState(request);
+      return st.messages.some(
+        (m: { msg_type: string; content: string }) => m.msg_type === "image" && m.content === "This is the one",
+      );
+    })
+    .toBe(true);
+
+  // A document goes as a file card; its link streams the bytes through the proxy with the session.
+  await page.getByTestId("chat-file-input").setInputFiles({
+    name: "receipt.pdf",
+    mimeType: "application/pdf",
+    buffer: Buffer.from("%PDF-1.4 test receipt"),
+  });
+  const fileCard = log.getByTestId("chat-file").last();
+  await expect(fileCard).toContainText("receipt.pdf");
+  const href = await fileCard.getAttribute("href");
+  expect(href).toMatch(/^\/api\/listing\/media\/chat-files\/[A-Za-z0-9-]+$/);
+  const download = await page.request.get(href!);
+  expect(download.status()).toBe(200);
+  expect(download.headers()["content-type"]).toContain("application/pdf");
+  expect(await download.text()).toContain("%PDF-1.4 test receipt");
+
+  // A type the API does not accept never leaves the browser.
+  await page.getByTestId("chat-file-input").setInputFiles({
+    name: "setup.exe",
+    mimeType: "application/x-msdownload",
+    buffer: Buffer.from("MZ"),
+  });
+  await expect(page.getByTestId("chat-attach-errors")).toContainText("can't be sent");
+});
+
 test("the account hub links to Messages and Updates with unread badges", async ({ page, request }) => {
   await resetMock(request);
   await signIn(page);

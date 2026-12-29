@@ -1415,3 +1415,135 @@
 /* Slim call promo between the chat header and the messages. */
 .msg-call-promo { padding: 0 12px 8px; }
 @media (min-width: 640px) { .msg-call-promo { padding: 0 16px 10px; } }
+
+/* ── Photos and documents in the chat ─────────────────────────────────── */
+.msg-bubble-media {
+  padding: 5px;
+}
+
+.msg-media {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.msg-media-img {
+  display: block;
+  max-width: min(260px, 100%);
+  max-height: 320px;
+  border-radius: 14px;
+  object-fit: cover;
+  background: rgba(8, 11, 22, 0.6);
+}
+
+.msg-media-caption {
+  display: block;
+  padding: 0 9px 4px;
+  font-size: 14px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.msg-file {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 190px;
+  max-width: 100%;
+  padding: 10px 12px;
+  border: 1px solid rgba(139, 117, 255, 0.28);
+  border-radius: 14px;
+  background: rgba(8, 11, 22, 0.35);
+  color: inherit;
+  text-decoration: none;
+}
+
+.msg-file:hover {
+  border-color: rgba(139, 117, 255, 0.7);
+}
+
+.msg-file svg {
+  flex: none;
+  color: #c4b5ff;
+}
+
+.msg-file-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.msg-file-text strong {
+  overflow: hidden;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.msg-file-text small {
+  color: #b0badc;
+  font-size: 11.5px;
+}
+
+.msg-attach {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin: 0 0 2px;
+  padding: 0;
+  border: 1px solid rgba(139, 117, 255, 0.3);
+  border-radius: 999px;
+  background: rgba(139, 117, 255, 0.1);
+  color: #c4b5ff;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.msg-attach:hover:not(:disabled) {
+  border-color: rgba(139, 117, 255, 0.7);
+  background: rgba(139, 117, 255, 0.2);
+}
+
+.msg-attach:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.msg-attach-errors {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 6px;
+  padding: 8px 10px;
+  border: 1px solid rgba(248, 113, 113, 0.45);
+  border-radius: 10px;
+  background: rgba(127, 29, 29, 0.32);
+  color: #fecaca;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.msg-attach-errors p {
+  flex: 1;
+  margin: 0;
+}
+
+.msg-attach-dismiss {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}

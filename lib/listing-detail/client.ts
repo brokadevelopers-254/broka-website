@@ -11,12 +11,13 @@ export class ListingApiError extends Error {
 
 export async function listingFetch<T = unknown>(
   path: string,
-  init: { method?: string; body?: unknown; timeoutMs?: number } = {},
+  init: { method?: string; body?: unknown; form?: FormData; timeoutMs?: number } = {},
 ): Promise<T> {
   const method = init.method ?? "GET";
   const headers: Record<string, string> = { Accept: "application/json" };
   if (method !== "GET") {
-    headers["Content-Type"] = "application/json";
+    // A multipart upload sets its own boundary; never JSON-stringify it.
+    if (!init.form) headers["Content-Type"] = "application/json";
     headers["X-Broka-Web"] = "1";
   }
   let res: Response;
@@ -24,7 +25,7 @@ export async function listingFetch<T = unknown>(
     res = await fetch(`/api/listing/${path}`, {
       method,
       headers,
-      body: init.body !== undefined ? JSON.stringify(init.body) : undefined,
+      body: init.form ?? (init.body !== undefined ? JSON.stringify(init.body) : undefined),
       credentials: "same-origin",
       cache: "no-store",
       signal: AbortSignal.timeout(init.timeoutMs ?? 30_000),

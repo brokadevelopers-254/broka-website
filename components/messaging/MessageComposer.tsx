@@ -3,9 +3,14 @@
 // Adapted from the BROKA web storefront's MessageComposer (broka/web):
 // an auto-growing box, Enter to send on keyboard/mouse devices, Enter for a
 // new line on touch keyboards, Send disabled until there is a real question.
-import { Shield, Send } from "lucide-react";
-import { type KeyboardEvent, type RefObject, useEffect, useId } from "react";
-import { MAX_MESSAGE_LENGTH, MIN_MESSAGE_LENGTH } from "@/lib/messaging/messages";
+import { Paperclip, Shield, Send } from "lucide-react";
+import { type ChangeEvent, type KeyboardEvent, type RefObject, useEffect, useId, useRef } from "react";
+import {
+  DOCUMENT_EXTENSIONS,
+  MAX_FILES_PER_SEND,
+  MAX_MESSAGE_LENGTH,
+  MIN_MESSAGE_LENGTH,
+} from "@/lib/messaging/messages";
 
 /** Where Enter sends: a keyboard and a mouse, not a touch screen's keyboard. */
 function enterSends(): boolean {
@@ -13,12 +18,15 @@ function enterSends(): boolean {
 }
 
 const MAX_HEIGHT_PX = 168;
+const ACCEPT = ["image/*", ...DOCUMENT_EXTENSIONS.map((ext) => `.${ext}`)].join(",");
 
 export function MessageComposer({
   value,
   onChange,
   onSend,
+  onAttach,
   sending,
+  attaching = false,
   recipientName,
   inputRef,
   onFocusChange,
@@ -27,15 +35,25 @@ export function MessageComposer({
   value: string;
   onChange: (value: string) => void;
   onSend: () => void;
+  /** Photos and documents picked here; omitted hides the attach button. */
+  onAttach?: (files: File[]) => void;
   sending: boolean;
+  attaching?: boolean;
   recipientName: string;
   inputRef: RefObject<HTMLTextAreaElement | null>;
   onFocusChange?: (focused: boolean) => void;
   note?: string;
 }) {
   const id = useId();
+  const fileRef = useRef<HTMLInputElement>(null);
   const ready = value.trim().length >= MIN_MESSAGE_LENGTH;
   const nearLimit = value.length > MAX_MESSAGE_LENGTH - 200;
+
+  const onPick = (e: ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files ?? []);
+    e.target.value = "";
+    if (files.length && onAttach) onAttach(files.slice(0, MAX_FILES_PER_SEND));
+  };
 
   useEffect(() => {
     const box = inputRef.current;
@@ -68,6 +86,32 @@ export function MessageComposer({
         </span>
       </p>
       <div className="msg-composer-row">
+        {onAttach && (
+          <>
+            <input
+              ref={fileRef}
+              type="file"
+              className="ld-sr-only"
+              tabIndex={-1}
+              aria-hidden="true"
+              accept={ACCEPT}
+              multiple
+              onChange={onPick}
+              data-testid="chat-file-input"
+            />
+            <button
+              type="button"
+              className="msg-attach"
+              onClick={() => fileRef.current?.click()}
+              disabled={attaching}
+              aria-label="Attach a photo or document"
+              title="Attach a photo or document"
+              data-testid="chat-attach"
+            >
+              {attaching ? <span className="msg-spinner" aria-hidden="true" /> : <Paperclip size={18} aria-hidden="true" />}
+            </button>
+          </>
+        )}
         <label htmlFor={id} className="ld-sr-only">
           Your message
         </label>

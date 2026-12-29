@@ -149,6 +149,8 @@ interface SendInit {
   token?: string | null;
   timeoutMs?: number;
   headers?: Record<string, string>;
+  /** Read the answer as bytes (a chat document), not JSON. */
+  binary?: boolean;
 }
 
 interface RawSendResult {
@@ -203,6 +205,15 @@ async function sendOnce(
     signal: AbortSignal.timeout(init.timeoutMs ?? DEFAULT_TIMEOUT_MS),
     cache: "no-store",
   });
+  const responseHeaders: Record<string, string> = {};
+  if (init.binary && res.ok) {
+    // A chat document: the bytes themselves, with the type the API pinned.
+    for (const name of ["content-type", "content-disposition"]) {
+      const value = res.headers.get(name);
+      if (value) responseHeaders[name] = value;
+    }
+    return { status: res.status, data: await res.arrayBuffer(), headers: responseHeaders };
+  }
   const text = await res.text();
   let data: unknown = null;
   try {
@@ -210,7 +221,6 @@ async function sendOnce(
   } catch {
     data = text || null;
   }
-  const responseHeaders: Record<string, string> = {};
   for (const name of ["x-error-code", "retry-after"]) {
     const value = res.headers.get(name);
     if (value) responseHeaders[name] = value;
@@ -286,7 +296,14 @@ async function refreshSession(req: Request, refreshToken: string): Promise<Refre
 export async function callApi(
   req: Request,
   path: string,
-  init: { method?: string; body?: unknown; auth?: boolean; timeoutMs?: number; headers?: Record<string, string> } = {},
+  init: {
+    method?: string;
+    body?: unknown;
+    auth?: boolean;
+    timeoutMs?: number;
+    headers?: Record<string, string>;
+    binary?: boolean;
+  } = {},
 ): Promise<ApiResult> {
   const method = init.method ?? "GET";
   const auth = init.auth ?? false;
@@ -335,6 +352,7 @@ export async function callApi(
       token,
       timeoutMs: init.timeoutMs,
       headers: init.headers,
+      binary: init.binary,
     });
     if (auth && result.status === 401 && refreshToken && !renewed) {
       const fresh = await refreshSession(req, refreshToken);
@@ -353,6 +371,7 @@ export async function callApi(
         token: fresh.accessToken,
         timeoutMs: init.timeoutMs,
         headers: init.headers,
+        binary: init.binary,
       });
     }
     if (auth && result.status === 401) {

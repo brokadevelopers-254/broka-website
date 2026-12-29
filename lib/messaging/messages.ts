@@ -17,7 +17,7 @@ export interface ThreadMessage {
   id: string | null;
   role: Side;
   content: string;
-  /** text, order_request, image, voice, audio, file - media shows as a mention. */
+  /** text, order_request, image, voice, audio, file - voice shows as a mention. */
   kind: string;
   store_order_id?: string | null;
   created_at: string | null;
@@ -25,6 +25,15 @@ export interface ThreadMessage {
   client_msg_id?: string | null;
   read_at?: string | null;
   is_read?: boolean;
+  /**
+   * Where an attachment lives: a `data:image/...` URI for a photo (sent by
+   * the API in the history), or a `/media/chat-files/{id}` path for a
+   * document, fetched through the listing proxy with the session.
+   */
+  media_url?: string | null;
+  file_name?: string | null;
+  file_size?: number | null;
+  file_mime?: string | null;
   /** Browser-only flag for a bubble still being delivered. */
   localPending?: boolean;
 }
@@ -130,10 +139,89 @@ export function listTime(iso: string | null | undefined, now: Date = new Date())
 
 /** What the website shows for a message kind it cannot render itself. */
 export function mention(kind: string): string | null {
-  if (kind === "text" || kind === "order_request") return null;
-  if (kind === "image") return "📷 A photo - open the BROKA app to see it.";
-  return "🎙️ A voice note or file - open the BROKA app.";
+  if (kind === "text" || kind === "order_request" || kind === "image" || kind === "file") return null;
+  return "🎙️ A voice note - open the BROKA app.";
 }
+
+/** A photo or document whose bytes the page cannot fetch safely: shown as a
+ *  mention instead of an empty bubble (the app still has it). */
+export function mediaFallback(kind: string): string | null {
+  if (kind === "image") return "📷 A photo - open the BROKA app to see it.";
+  if (kind === "file") return "📄 A document - open the BROKA app to see it.";
+  return null;
+}
+
+/** The extension of a file name, lower-cased, or "" when it has none. */
+export function fileExtension(name: string): string {
+  const dot = name.lastIndexOf(".");
+  return dot > 0 ? name.slice(dot + 1).toLowerCase() : "";
+}
+
+export type AttachmentKind = "image" | "file";
+
+/** Whether a picked file goes as a photo or as a document (null: not sent). */
+export function attachmentKind(file: { name: string; type: string }): AttachmentKind | null {
+  if (file.type.startsWith("image/")) return "image";
+  if ((DOCUMENT_EXTENSIONS as readonly string[]).includes(fileExtension(file.name))) return "file";
+  return null;
+}
+
+/** Why a picked file cannot be sent, in the words the composer shows; null when it can. */
+export function attachmentProblem(file: { name: string; type: string; size: number }): string | null {
+  const kind = attachmentKind(file);
+  if (!kind) {
+    return `${file.name} can't be sent - only photos, PDF, Word, Excel, PowerPoint, text and CSV files.`;
+  }
+  if (kind === "image" && file.size > MAX_PHOTO_BYTES) {
+    return `${file.name} is over ${MAX_PHOTO_BYTES / (1024 * 1024)} MB.`;
+  }
+  if (kind === "file" && file.size > MAX_DOCUMENT_BYTES) {
+    return `${file.name} is over ${MAX_DOCUMENT_BYTES / (1024 * 1024)} MB.`;
+  }
+  if (file.size === 0) return `${file.name} is empty.`;
+  return null;
+}
+
+/** Only the media addresses the page may render: a photo the API inlined
+ *  as a data URI, or a chat document on the API (fetched through the
+ *  proxy). Anything else - a remote URL, a script - is never rendered. */
+export function safeMediaUrl(kind: string, value: unknown): string | null {
+  if (typeof value !== "string" || !value) return null;
+  if (kind === "image" && /^data:image\/(png|jpe?g|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(value)) return value;
+  if (kind === "file" && /^\/media\/chat-files\/[A-Za-z0-9-]{1,64}$/.test(value)) return value;
+  return null;
+}
+
+/** "14 KB", "2.1 MB" - a document's size in the bubble. */
+export function fileSizeLabel(bytes: number): string {
+  if (!Number.isFinite(bytes) || bytes < 0) return "";
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+/** The document types the API accepts (api/core/chat_files.py). */
+export const DOCUMENT_EXTENSIONS = [
+  "pdf",
+  "doc",
+  "docx",
+  "xls",
+  "xlsx",
+  "ppt",
+  "pptx",
+  "odt",
+  "ods",
+  "odp",
+  "rtf",
+  "txt",
+  "csv",
+] as const;
+
+/** At most this many photos or documents in one send (the app's limit). */
+export const MAX_FILES_PER_SEND = 10;
+/** The API's ceilings for a chat attachment. */
+export const MAX_PHOTO_BYTES = 10 * 1024 * 1024;
+export const MAX_DOCUMENT_BYTES = 15 * 1024 * 1024;
 
 export interface Turn<M extends ThreadMessage = ThreadMessage> {
   key: string;
@@ -211,14 +299,26 @@ export function threadFromDirect(data: unknown, me?: Side): ThreadMessage[] {
           ? m.kind
           : "text";
     if (kind === "deleted" || kind === "call" || m.deleted === true) continue;
+    const mediaUrl = safeMediaUrl(kind, m.media_url);
     const item: ThreadMessage = {
       id: typeof m.id === "string" && m.id ? m.id : null,
       role,
-      content: kind === "text" || kind === "order_request" ? String(m.content ?? "") : "",
+      content:
+        kind === "text" || kind === "order_request" || kind === "image" || kind === "file"
+          ? String(m.content ?? "")
+          : "",
       kind,
       ...(kind === "order_request" && typeof m.store_order_id === "string" && m.store_order_id
         ? { store_order_id: m.store_order_id }
         : {}),
+      ...(mediaUrl ? { media_url: mediaUrl } : {}),
+      ...(kind === "file" && typeof m.file_name === "string" && m.file_name
+        ? { file_name: m.file_name }
+        : {}),
+      ...(kind === "file" && typeof m.file_size === "number" && Number.isFinite(m.file_size)
+        ? { file_size: m.file_size }
+        : {}),
+      ...(kind === "file" && typeof m.file_mime === "string" && m.file_mime ? { file_mime: m.file_mime } : {}),
       created_at: typeof m.created_at === "string" ? m.created_at : null,
     };
     // Only the sender's own rows carry their client_msg_id upstream; keep a
