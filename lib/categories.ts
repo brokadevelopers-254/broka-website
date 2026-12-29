@@ -1,6 +1,8 @@
-// BROKA's 21 top-level categories with the emoji and colours the app uses for
-// them (flutter_app/lib/features/categories/domain/category_visual.dart in the
-// main repository), in the order the backend serves them.
+// BROKA's 20 browsable top-level categories with the emoji and colours the app
+// uses for them (flutter_app/lib/features/categories/domain/category_visual.dart
+// in the main repository), in the order the backend serves them. The backend's
+// "Other" catch-all is kept below as a fallback visual only - it is not shown
+// in the category rails or the directory.
 import { safeDecode } from "./params";
 
 export interface CategoryVisual {
@@ -39,16 +41,25 @@ export const CATEGORIES: CategoryVisual[] = [
   { name: "Gaming", emoji: "🎮", gradient: [C.violet, C.pink], backgroundArt: "/assets/category-backgrounds/gaming.jpg" },
   { name: "Sports & Fitness", emoji: "⚽", gradient: [C.green, C.blue], backgroundArt: "/assets/category-backgrounds/sports-fitness.jpg" },
   { name: "Books & Education", emoji: "📚", gradient: [C.violet, C.blue], backgroundArt: "/assets/category-backgrounds/books-education.jpg" },
-  // The catch-all category continues to use the broad Services editorial artwork.
   { name: "Music & Instruments", emoji: "🎸", gradient: [C.pink, C.violet], backgroundArt: "/assets/category-backgrounds/music-instruments.jpg" },
   { name: "Arts & Crafts", emoji: "🎨", gradient: [C.violet, C.amber], backgroundArt: "/assets/category-backgrounds/arts-crafts.jpg" },
   { name: "Business & Industrial", emoji: "🏭", gradient: [C.blue, C.warning], backgroundArt: "/assets/category-backgrounds/business-industrial.jpg" },
   { name: "Pets & Animals", emoji: "🐾", gradient: [C.green, C.pink], backgroundArt: "/assets/category-backgrounds/pets-animals.jpg" },
   { name: "Services", emoji: "🛠️", gradient: [C.cyan, C.violet], backgroundArt: "/assets/category-backgrounds/services.jpg" },
-  { name: "Other", emoji: "🛍️", gradient: [C.violet, C.cyan], backgroundArt: "/assets/category-backgrounds/services.jpg" },
 ];
 
-const byKey = new Map(CATEGORIES.map((c) => [c.name.toLowerCase(), c]));
+// The backend's catch-all category. It is not offered in the UI, but unknown
+// names and old /browse/other links still resolve to it.
+const OTHER_CATEGORY: CategoryVisual = {
+  name: "Other",
+  emoji: "🛍️",
+  gradient: [C.violet, C.cyan],
+  backgroundArt: "/assets/category-backgrounds/services.jpg",
+};
+
+const byKey = new Map(
+  [...CATEGORIES, OTHER_CATEGORY].map((c) => [c.name.toLowerCase(), c] as const),
+);
 // "Vehicles" was renamed "Automobiles" on 2026-09-25; a store or listing saved
 // before then may still say it.
 byKey.set("vehicles", byKey.get("automobiles")!);
