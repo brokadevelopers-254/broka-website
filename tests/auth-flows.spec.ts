@@ -332,10 +332,7 @@ test.describe("signup flows (screen by screen)", () => {
     expect(afterSignOut.signed_in).toBe(false);
   });
 
-  test("buyer skips phone OTP and email, Back from Name skips Verify, goes straight from Password to Selfie", async ({
-    page,
-    request,
-  }) => {
+  test("phone OTP cannot be skipped and Back from Name returns to Verify", async ({ page }) => {
     const phoneLocal = uniqueLocalPhone();
     await page.goto("/account?mode=register");
     await expect(page.getByTestId("account-type-buyer")).toHaveAttribute("aria-pressed", "true");
@@ -344,14 +341,32 @@ test.describe("signup flows (screen by screen)", () => {
     await expectStep(page, 3, "Phone");
     await expect(page.locator(".auth-progress-dots")).toHaveAttribute("aria-label", "Step 2 of 9");
     await page.getByRole("textbox", { name: "Phone number" }).fill(phoneLocal);
-    await page.getByRole("button", { name: "Skip for now — verify later" }).click();
+    await expect(page.getByRole("button", { name: "Skip for now — verify later" })).toHaveCount(0);
+    await wizardNext(page).click();
+    await expectStep(page, 4, "Verify Code");
+    await expect(page.getByRole("button", { name: "Skip for now — verify later" })).toHaveCount(0);
+    await page.locator(".auth-otp-input").fill(CODE);
 
     await expectStep(page, 5, "Your Name");
     await page.getByRole("button", { name: "Back" }).click();
-    // Because OTP was skipped at the phone step, Back returns to Phone, not Verify.
-    await expectStep(page, 3, "Phone");
-    await page.getByRole("button", { name: "Skip for now — verify later" }).click();
+    // OTP was completed, so Back returns to the Verify step.
+    await expectStep(page, 4, "Verify Code");
+    await expect(page.locator(".auth-otp-input")).toHaveValue("");
+    await expect(page.getByRole("button", { name: "Skip for now — verify later" })).toHaveCount(0);
+  });
 
+  test("buyer goes straight from Password to Selfie and registers with a verified phone", async ({
+    page,
+    request,
+  }) => {
+    const phoneLocal = uniqueLocalPhone();
+    await page.goto("/account?mode=register");
+    await wizardNext(page).click();
+    await expectStep(page, 3, "Phone");
+    await page.getByRole("textbox", { name: "Phone number" }).fill(phoneLocal);
+    await wizardNext(page).click();
+    await expectStep(page, 4, "Verify Code");
+    await page.locator(".auth-otp-input").fill(CODE);
     await expectStep(page, 5, "Your Name");
     await page.getByLabel("Official Name").fill("Nadia Hassan");
     await wizardNext(page).click();
@@ -381,7 +396,7 @@ test.describe("signup flows (screen by screen)", () => {
     await page.getByTestId("signup-activate").click();
 
     await expect(page.getByTestId("signed-in-hub")).toBeVisible();
-    await expect(page.getByTestId("account-created-banner")).toContainText("unverified for now");
+    await expect(page.getByTestId("account-created-banner")).toContainText("Your session is synced with the BROKA app.");
     await expect(page.locator(".ftr-cta-actions .btn-primary")).toHaveText("Post a listing");
     await expect(page.locator(".ftr-cta-actions .btn-primary")).toHaveAttribute("href", "/sell/listing");
     await expect(page.locator(".account-badge").first()).toContainText("Buyer account");
@@ -392,7 +407,7 @@ test.describe("signup flows (screen by screen)", () => {
     const mockState = await (await request.get(`${MOCK_API}/__test/state`)).json();
     const reg = mockState.registrations.find((r: { phone?: string }) => r.phone === localToE164(phoneLocal));
     expect(reg).toBeTruthy();
-    expect(reg.phone_verify_token).toBeUndefined();
+    expect(reg.phone_verify_token).toBeTruthy();
     expect(reg.email).toBeUndefined();
     expect(reg.seller_tier).toBeUndefined();
     expect(reg.business_name).toBeUndefined();
@@ -409,7 +424,9 @@ test.describe("signup flows (screen by screen)", () => {
 
     await expectStep(page, 3, "Phone");
     await page.getByRole("textbox", { name: "Phone number" }).fill(phoneLocal);
-    await page.getByRole("button", { name: "Skip for now — verify later" }).click();
+    await wizardNext(page).click();
+    await expectStep(page, 4, "Verify Code");
+    await page.locator(".auth-otp-input").fill(CODE);
 
     await expectStep(page, 5, "Your Name");
     await page.getByLabel("Official Name").fill("Kofi Mensah");
@@ -463,7 +480,9 @@ test.describe("signup flows (screen by screen)", () => {
     await page.goto("/account?mode=register");
     await wizardNext(page).click();
     await page.getByRole("textbox", { name: "Phone number" }).fill("0733998877");
-    await page.getByRole("button", { name: "Skip for now — verify later" }).click();
+    await wizardNext(page).click();
+    await expectStep(page, 4, "Verify Code");
+    await page.locator(".auth-otp-input").fill(CODE);
     await page.getByLabel("Official Name").fill("Email Clash");
     await wizardNext(page).click();
     await wizardNext(page).click(); // Preferred continue
@@ -731,7 +750,8 @@ test.describe("header integration and accessibility across viewports", () => {
       await expectStep(page, 4, "Verify Code");
       await expectNoAxeAndNoOverflow(page, "otp verify");
 
-      await page.getByRole("button", { name: "Skip for now — verify later" }).click();
+      await page.locator(".auth-otp-input").fill(CODE);
+      await expectStep(page, 5, "Your Name");
       await page.getByLabel("Official Name").fill(`A11y ${viewport.name}`);
       await wizardNext(page).click();
       await expectStep(page, 6, "Preferred Name");
@@ -768,7 +788,10 @@ async function reachProfilePhoto(page: Page) {
   await page.goto("/account?mode=register");
   await wizardNext(page).click();
   await page.getByRole("textbox", { name: "Phone number" }).fill(uniqueLocalPhone());
-  await page.getByRole("button", { name: "Skip for now — verify later" }).click();
+  await wizardNext(page).click();
+  await expectStep(page, 4, "Verify Code");
+  await page.locator(".auth-otp-input").fill(CODE);
+  await expectStep(page, 5, "Your Name");
   await page.getByLabel("Official Name").fill("Camera Test");
   await wizardNext(page).click();
   await page.getByRole("button", { name: "Skip — use my official name" }).click();
