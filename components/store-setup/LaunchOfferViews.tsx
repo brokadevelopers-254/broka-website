@@ -6,13 +6,13 @@ import { storeOfferHasSlots, storeOfferShouldShow } from "@/lib/store-setup/logi
 
 export function LaunchOfferBanner({ offer }: { offer: LaunchOffer | null }) {
   if (!storeOfferShouldShow(offer)) return null;
-  const body = `${offer.freeDays} days free, no M-Pesa prompt, no card. Only ${offer.remaining} of ${offer.limit} free stores left — one per person. When they are gone, store setup is paid.`;
+  const body = `Free setup + ${offer.freeDays} days on BROKA for your first online store. One per person, while slots last.`;
   return (
     <div className="ss-offer-banner" data-testid="launch-offer-store">
       <BadgeCheck size={22} color="#34D399" aria-hidden="true" style={{ flexShrink: 0 }} />
       <div style={{ flex: 1, minWidth: 0 }}>
         <div className="ss-offer-title-row">
-          <span className="ss-offer-title">Open your online store free</span>
+          <span className="ss-offer-title">First {offer.limit} online stores free</span>
           <span className="ss-offer-pill">{offer.remaining} left</span>
         </div>
         <p className="ss-offer-body">{body}</p>

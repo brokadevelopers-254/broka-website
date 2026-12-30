@@ -12,13 +12,11 @@ import {
   Link as LinkIcon,
   MessageCircle,
   Monitor,
-  PartyPopper,
   ShoppingBasket,
   Smartphone,
   Store as StoreIcon,
 } from "lucide-react";
 import { launchOfferFromJson, type LaunchOffer } from "@/lib/sell/listing-fee";
-import { storeFetch } from "@/lib/store-setup/api";
 import { markExplainerSeen } from "@/lib/store-setup/entry";
 import { storeOfferShouldShow } from "@/lib/store-setup/logic";
 import { LaunchOfferBanner } from "./LaunchOfferViews";
@@ -74,25 +72,25 @@ const PREVIEW_VIEWS = [
 const REASONS = [
   {
     title: "One link for your whole range",
-    body: "Bring your products together in one shop page instead of sending a different listing link for every item.",
+    body: "Bring your products and prices together in one easy-to-browse catalogue instead of sending a different link for every item.",
     color: "violet",
     icon: <ShoppingBasket size={20} aria-hidden="true" />,
   },
   {
-    title: "Your business, clearly presented",
-    body: "Add your store name, logo, photos and details so buyers can quickly understand what you sell.",
+    title: "A storefront that feels like yours",
+    body: "Add your store name, logo, photos and details to create a shop page that reflects your business.",
     color: "cyan",
     icon: <StoreIcon size={20} aria-hidden="true" />,
   },
   {
-    title: "Easy to share wherever you sell",
-    body: "Post your store link on WhatsApp, Instagram, SMS or anywhere customers already find you.",
+    title: "Reach beyond your saved contacts",
+    body: "Share one store link on WhatsApp, Instagram, Facebook and anywhere else customers find you.",
     color: "pink",
     icon: <LinkIcon size={20} aria-hidden="true" />,
   },
   {
-    title: "Made to browse in a browser",
-    body: "Buyers can explore your products and store details on the web before they message you.",
+    title: "Browse and enquire—no app needed",
+    body: "Customers can open your store in a browser on any screen, then message you with questions or order requests.",
     color: "blue",
     icon: <Globe size={20} aria-hidden="true" />,
   },
@@ -111,14 +109,44 @@ export function StoreExplainer() {
 
   useEffect(() => {
     markExplainerSeen();
-    void (async () => {
+    let stopped = false;
+    let inFlight = false;
+    let controller: AbortController | null = null;
+
+    async function refreshOffer() {
+      if (stopped || inFlight || document.visibilityState === "hidden") return;
+      inFlight = true;
+      const requestController = new AbortController();
+      controller = requestController;
+      const timeout = window.setTimeout(() => requestController.abort(), 15_000);
       try {
-        const res = await storeFetch<{ store_free?: unknown }>("pricing/launch-offers");
-        setOffer(launchOfferFromJson(res.store_free));
+        const response = await fetch("/api/launch-offers", { cache: "no-store", signal: requestController.signal });
+        if (!response.ok) throw new Error("Launch offers unavailable");
+        const data = await response.json();
+        if (!stopped) setOffer(launchOfferFromJson(data.store_free));
       } catch {
-        // Show clean non-offer state if the live offer can't be read.
+        if (!stopped) setOffer(null);
+      } finally {
+        window.clearTimeout(timeout);
+        if (controller === requestController) controller = null;
+        inFlight = false;
       }
-    })();
+    }
+
+    void refreshOffer();
+    const timer = window.setInterval(() => void refreshOffer(), 60_000);
+    const onRefresh = () => void refreshOffer();
+    window.addEventListener("focus", onRefresh);
+    window.addEventListener("online", onRefresh);
+    document.addEventListener("visibilitychange", onRefresh);
+    return () => {
+      stopped = true;
+      controller?.abort();
+      window.clearInterval(timer);
+      window.removeEventListener("focus", onRefresh);
+      window.removeEventListener("online", onRefresh);
+      document.removeEventListener("visibilitychange", onRefresh);
+    };
   }, []);
 
   const free = storeOfferShouldShow(offer);
@@ -130,10 +158,9 @@ export function StoreExplainer() {
         <div className="ss-ex-intro">
           <header className="ss-ex-hero-card">
             <div className="ss-explainer-eyebrow">YOUR BROKA STORE</div>
-            {free && (
-              <div className="ss-ex-pill">
-                <PartyPopper size={14} aria-hidden="true" />
-                <span>FREE TO START</span>
+            {free && offer && (
+              <div className="ss-ex-launch-offer" data-testid="store-explainer-offer">
+                <LaunchOfferBanner offer={offer} />
               </div>
             )}
             <h1 className="ss-ex-headline">
@@ -144,7 +171,7 @@ export function StoreExplainer() {
               One link to share.
             </h1>
             <p className="ss-ex-body">
-              Give your products one home on the web. Buyers can browse your range, learn about your store and message you—then you can share the same link wherever you meet customers.
+              Give your business its own web shop, with products and prices together in one place. Share one link on WhatsApp, Instagram or Facebook so customers beyond your contacts can browse without installing an app, then message you with questions or order requests.
             </p>
             <div className="ss-link-pill" aria-label="Your store address will look like broka.co.ke/store/yourname">
               <LinkIcon size={16} aria-hidden="true" className="ss-link-icon" />
@@ -152,10 +179,10 @@ export function StoreExplainer() {
               <span className="ss-link-tail">yourname</span>
               <ChevronRight size={15} aria-hidden="true" className="ss-link-chevron" />
             </div>
-            <div className="ss-ex-trio" aria-label="A shareable store link, your full product range and a way for buyers to message you">
+            <div className="ss-ex-trio" aria-label="Your product range, browser access without an app, and customer messages">
               <span><ShoppingBasket size={14} aria-hidden="true" /> Full range</span>
-              <span><Smartphone size={14} aria-hidden="true" /> Any screen</span>
-              <span><MessageCircle size={14} aria-hidden="true" /> Messages</span>
+              <span><Smartphone size={14} aria-hidden="true" /> No app needed</span>
+              <span><MessageCircle size={14} aria-hidden="true" /> Enquiries</span>
             </div>
           </header>
 
@@ -236,12 +263,6 @@ export function StoreExplainer() {
             <p className="ss-preview-caption">Sample screens, not live seller data. The storefront and chat show Nia Home; the dashboard is a separate BROKA app preview.</p>
           </section>
         </div>
-
-        {free && (
-          <div className="ss-ex-offer-rail">
-            <LaunchOfferBanner offer={offer} />
-          </div>
-        )}
 
         <section className="ss-ex-benefits" aria-labelledby="ss-ex-benefits-title">
           <div className="ss-ex-section-intro">

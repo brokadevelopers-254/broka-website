@@ -50,7 +50,19 @@ test("the free online-store offer opens the benefits page before setup", async (
   await expect(page.getByTestId("store-explainer")).toBeVisible();
   await expect(page.getByRole("heading", { name: /Your shop, all together\. One link to share/ })).toBeVisible();
   await expect(page.getByTestId("storefront-preview")).toBeVisible();
+  const heroOffer = page.getByTestId("store-explainer-offer");
+  await expect(heroOffer).toBeVisible();
+  await expect(heroOffer).toContainText("First 10 online stores free");
+  await expect(heroOffer).toContainText("Free setup + 60 days on BROKA");
+  await expect(heroOffer).toContainText("4 left");
+  await expect(page.getByTestId("store-explainer-cta")).toContainText("Create my free store");
   await expect(page.getByTestId("store-explainer")).toContainText("One link for your whole range");
+  await expect(page.getByTestId("store-explainer")).toContainText("A storefront that feels like yours");
+  await expect(page.getByTestId("store-explainer")).toContainText("Reach beyond your saved contacts");
+  await expect(page.getByTestId("store-explainer")).toContainText("WhatsApp, Instagram, Facebook");
+  await expect(page.getByTestId("store-explainer")).toContainText("without installing an app");
+  await expect(page.getByTestId("store-explainer")).toContainText("order requests");
+  await expect(page.getByTestId("store-explainer-payments-note")).toContainText("BROKA doesn't hold payments");
   const screen = page.getByTestId("storefront-preview-phone-screen");
   const benefit = page.getByTestId("storefront-preview-benefit");
   await expect(benefit).toContainText("one polished link to explore your store");
@@ -77,6 +89,21 @@ test("the free online-store offer opens the benefits page before setup", async (
   await expect(screen).toHaveAttribute("alt", /BROKA My Store dashboard/);
   await expect(page.locator(".ss-preview-screen-count")).toContainText("05");
   await expect(page.getByTestId("storefront-preview")).toContainText("not live seller data");
+});
+
+test("the explainer offer refreshes live remaining slots and hides when the offer is exhausted", async ({ page, request }) => {
+  await setOffers(request, { listing_free: offer(50, 23), store_free: offer(10, 1) });
+  await page.goto("/store-explainer");
+  const heroOffer = page.getByTestId("store-explainer-offer");
+  await expect(heroOffer).toBeVisible();
+  await expect(heroOffer).toContainText("First 10 online stores free");
+  await expect(heroOffer).toContainText("1 left");
+  await expect(page.getByTestId("store-explainer-cta")).toContainText("Create my free store");
+
+  await setOffers(request, { listing_free: offer(50, 23), store_free: offer(10, 0) });
+  await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+  await expect(heroOffer).toHaveCount(0);
+  await expect(page.getByTestId("store-explainer-cta")).toContainText("Create my store");
 });
 
 test("each exhausted offer vanishes and the card disappears when both run out", async ({ page, request }) => {
