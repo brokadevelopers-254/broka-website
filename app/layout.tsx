@@ -125,7 +125,7 @@ const organization = {
   "@type": "Organization",
   name: "BROKA",
   url: SITE_URL,
-  logo: `${SITE_URL}/assets/broka-logo.png`,
+  logo: `${SITE_URL}/assets/broka-logo-search.png`,
   description:
     "BROKA helps people in Kenya discover marketplace listings and compare seller context. Buyers and sellers arrange purchases and payments directly; BROKA does not process or hold payments.",
   email: CONTACT.adminEmail,
