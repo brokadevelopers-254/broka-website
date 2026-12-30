@@ -25,7 +25,7 @@ for (const width of [375, 768, 1440]) {
     await expect(card).toContainText("First 10 online stores free");
     await expect(card).toContainText("4 left");
     await expect(card.getByRole("link", { name: "Post free" })).toHaveAttribute("href", "/sell/listing");
-    await expect(card.getByRole("link", { name: "Open free" })).toHaveAttribute("href", "/store-entry");
+    await expect(card.getByRole("link", { name: "Open free" })).toHaveAttribute("href", "/store-explainer");
     const rect = await card.boundingBox();
     const hero = await page.locator(".hp-hero").boundingBox();
     expect(rect!.y).toBeGreaterThanOrEqual(0);
@@ -42,6 +42,42 @@ for (const width of [375, 768, 1440]) {
     expect(data.listing_free.already_claimed).toBeUndefined();
   });
 }
+
+test("the free online-store offer opens the benefits page before setup", async ({ page }) => {
+  await page.goto("/");
+  await page.getByTestId("launch-offer-store-cta").click();
+  await expect(page).toHaveURL(/\/store-explainer$/);
+  await expect(page.getByTestId("store-explainer")).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Your shop, all together\. One link to share/ })).toBeVisible();
+  await expect(page.getByTestId("storefront-preview")).toBeVisible();
+  await expect(page.getByTestId("store-explainer")).toContainText("One link for your whole range");
+  const screen = page.getByTestId("storefront-preview-phone-screen");
+  const benefit = page.getByTestId("storefront-preview-benefit");
+  await expect(benefit).toContainText("one polished link to explore your store");
+  await expect(screen).toHaveAttribute("alt", /Messages visible in the bottom navigation/);
+  const catalogueTab = page.getByRole("tab", { name: /Product range/ });
+  await catalogueTab.click();
+  await expect(catalogueTab).toHaveAttribute("aria-selected", "true");
+  await expect(benefit).toContainText("compare and find a favourite");
+  await expect(screen).toHaveAttribute("alt", /catalogue route.*eight listings.*Messages visible/);
+  const detailsTab = page.getByRole("tab", { name: /Store details/ });
+  await detailsTab.click();
+  await expect(detailsTab).toHaveAttribute("aria-selected", "true");
+  await expect(benefit).toContainText("Share your story and useful details up front");
+  await expect(screen).toHaveAttribute("alt", /details route.*Messages visible/);
+  const messagesTab = page.getByRole("tab", { name: /Messages/ });
+  await messagesTab.click();
+  await expect(messagesTab).toHaveAttribute("aria-selected", "true");
+  await expect(benefit).toContainText("keep the conversation close to the purchase");
+  await expect(screen).toHaveAttribute("alt", /actual Messages route.*sample product conversation/);
+  const dashboardTab = page.getByRole("tab", { name: /Store dashboard/ });
+  await dashboardTab.click();
+  await expect(dashboardTab).toHaveAttribute("aria-selected", "true");
+  await expect(benefit).toContainText("orders waiting for a reply");
+  await expect(screen).toHaveAttribute("alt", /BROKA My Store dashboard/);
+  await expect(page.locator(".ss-preview-screen-count")).toContainText("05");
+  await expect(page.getByTestId("storefront-preview")).toContainText("not live seller data");
+});
 
 test("each exhausted offer vanishes and the card disappears when both run out", async ({ page, request }) => {
   await page.goto("/");
