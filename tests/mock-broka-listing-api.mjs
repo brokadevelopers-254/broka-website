@@ -352,6 +352,11 @@ function seed(scenario = "default", options = {}) {
     reviews,
     myDeals,
     feedback: [],
+    launchOffers: options.launchOffers ?? {
+      listing_free: { limit: 0, claimed: 0, remaining: 0, free_days: 60 },
+      store_free: { limit: 0, claimed: 0, remaining: 0, free_days: 60 },
+    },
+    launchOffersError: false,
     markReadCalls: [],
     // Documents shared in a chat, by id (GET /media/chat-files/{id}).
     chatFiles: new Map(),
@@ -632,6 +637,28 @@ const server = http.createServer(async (req, res) => {
   if (path === "/__test/reset" && method === "POST") {
     state = seed(body?.scenario || "default", body || {});
     return send(res, 200, { ok: true });
+  }
+  if (path === "/__test/launch-offers" && method === "POST") {
+    state.launchOffers = body?.offers ?? state.launchOffers;
+    state.launchOffersError = Boolean(body?.error);
+    return send(res, 200, { ok: true });
+  }
+  if (path === "/pricing/launch-offers" && method === "GET") {
+    const u = bearerUser(req);
+    state.requests.push({ method, path, authenticated: Boolean(u) });
+    if (req.headers.authorization && !u) return send(res, 401, { detail: "Not authenticated" });
+    if (state.launchOffersError) return send(res, 503, { detail: "Offers unavailable" });
+    const data = structuredClone(state.launchOffers);
+    for (const offer of Object.values(data)) {
+      if (!u) {
+        delete offer.eligible;
+        delete offer.already_claimed;
+      } else {
+        offer.eligible ??= true;
+        offer.already_claimed ??= false;
+      }
+    }
+    return send(res, 200, data);
   }
   if (path === "/__test/state" && method === "GET") {
     return send(res, 200, {

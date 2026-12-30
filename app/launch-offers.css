@@ -1,0 +1,25 @@
+.lo-wrap { margin-top: 20px; margin-bottom: 20px; }
+.lo-contained { width: 100%; }
+.lo-card { --lo-accent: #6ee7b7; padding: 20px; border: 1px solid rgba(110,231,183,.5); border-radius: 20px; background: linear-gradient(115deg,rgba(16,185,129,.14),rgba(139,92,246,.12)),#0d1426; box-shadow: 0 12px 40px rgba(0,0,0,.18); color: #f5f7ff; }
+.lo-low { --lo-accent: #fde68a; border-color: rgba(253,230,138,.6); }
+.lo-heading { display: flex; align-items: center; gap: 12px; }
+.lo-heading > svg { flex: none; color: var(--lo-accent); }
+.lo-heading > div { flex: 1; min-width: 0; }
+.lo-heading h2 { margin: 0; font-size: clamp(17px,2vw,22px); line-height: 1.3; }
+.lo-heading p, .lo-offer p { margin: 4px 0 0; font-size: 13px; line-height: 1.5; color: #c5cde3; }
+.lo-scarcity, .lo-count { flex: none; font-size: 12px; font-weight: 800; color: var(--lo-accent); }
+.lo-scarcity { padding: 6px 10px; border-radius: 999px; background: rgba(253,230,138,.12); }
+.lo-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,280px),1fr)); gap: 12px; margin-top: 16px; }
+.lo-offer { min-width: 0; padding: 14px; border-radius: 14px; border: 1px solid rgba(197,205,227,.18); background: rgba(7,11,23,.35); }
+.lo-offer-top { display: flex; align-items: center; gap: 9px; }
+.lo-offer-top svg { color: var(--lo-accent); flex: none; }
+.lo-offer-top h3 { flex: 1; min-width: 0; margin: 0; font-size: 15px; line-height: 1.4; }
+.lo-progress { margin-top: 12px; height: 6px; overflow: hidden; border-radius: 8px; background: rgba(197,205,227,.18); }
+.lo-progress span { display: block; height: 100%; background: var(--lo-accent); border-radius: inherit; }
+.lo-offer-bottom { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; }
+.lo-offer-bottom > span { color: #c5cde3; font-size: 12px; }
+.lo-action { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 8px 14px; border-radius: 10px; background: var(--lo-accent); color: #08111e; font-size: 13px; font-weight: 800; text-decoration: none; }
+.lo-action:hover { filter: brightness(1.08); }
+.lo-action:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.lo-note { margin: 12px 0 0; font-size: 11px; line-height: 1.5; color: #c5cde3; }
+@media(max-width:520px) { .lo-card { padding: 14px; border-radius: 16px; } .lo-heading { flex-wrap: wrap; gap: 8px; } .lo-heading h2 { font-size: 17px; } .lo-heading > div { flex-basis: calc(100% - 32px); } .lo-scarcity { margin-left: 30px; } }

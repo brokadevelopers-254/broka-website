@@ -18,6 +18,7 @@ import "./messaging.css";
 import "./app-promo.css";
 import "./user-profile.css";
 import "./web-first.css";
+import "./launch-offers.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";

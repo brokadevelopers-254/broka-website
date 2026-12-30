@@ -1,3 +1,4 @@
+import { LaunchOffers } from "@/components/launch-offers/LaunchOffers";
 import { HomeDock } from "@/components/home/HomeDock";
 import { HomeHero } from "@/components/home/HomeHero";
 import { HomeMarquee } from "@/components/home/HomeMarquee";
@@ -21,6 +22,7 @@ import { HomeFinale } from "@/components/home/HomeFinale";
 export default function Home() {
   return (
     <>
+      <LaunchOffers />
       <HomeHero />
       <HomeMarquee />
       <HomeCategories />

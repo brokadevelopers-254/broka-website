@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { LaunchOffers } from "@/components/launch-offers/LaunchOffers";
 import { BrowseView, parseBrowseCategory, parseBrowseCondition, parseBrowsePrice, parseBrowseSort } from "@/components/marketplace/BrowseView";
 import { LISTINGS_PAGE_SIZE, listListings } from "@/lib/api/listings";
 import { orFallback } from "@/lib/api/client";
@@ -33,5 +34,5 @@ export default async function BrowsePage({ searchParams }: { searchParams: Searc
   const page = parsePage(sp.page);
   // 20 to a page, like the app (`listings_repository.dart`).
   const response = await orFallback(() => listListings({ search: q, category: category ?? undefined, sort, condition, minPrice, maxPrice, location, limit: LISTINGS_PAGE_SIZE, offset: (page - 1) * LISTINGS_PAGE_SIZE }), { items: [], total: 0 });
-  return <BrowseView q={q} category={category ?? undefined} sort={sort} condition={condition} minPrice={minPrice} maxPrice={maxPrice} location={location} page={page} result={response.data} failed={response.failed} />;
+  return <><LaunchOffers /><BrowseView q={q} category={category ?? undefined} sort={sort} condition={condition} minPrice={minPrice} maxPrice={maxPrice} location={location} page={page} result={response.data} failed={response.failed} /></>;
 }
