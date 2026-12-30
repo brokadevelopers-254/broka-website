@@ -1,4 +1,5 @@
 import { HomeDock } from "@/components/home/HomeDock";
+import { LaunchOffers } from "@/components/home/LaunchOffers";
 import { HomeHero } from "@/components/home/HomeHero";
 import { HomeMarquee } from "@/components/home/HomeMarquee";
 import { HomeCategories } from "@/components/home/HomeCategories";
@@ -21,6 +22,7 @@ import { HomeFinale } from "@/components/home/HomeFinale";
 export default function Home() {
   return (
     <>
+      <LaunchOffers />
       <HomeHero />
       <HomeMarquee />
       <HomeCategories />

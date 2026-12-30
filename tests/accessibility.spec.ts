@@ -107,9 +107,26 @@ test("dedicated escrow guide explains provider independence and offers on-demand
 });
 
 test("homepage offers real search and category routes instead of live product cards", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.route("**/api/launch-offers", (route) => route.fulfill({
+    status: 200,
+    contentType: "application/json",
+    body: JSON.stringify({
+      listing_free: { limit: 50, claimed: 0, remaining: 50, free_days: 60, enabled: true },
+      store_free: { limit: 10, claimed: 0, remaining: 10, free_days: 60, enabled: true },
+    }),
+  }));
   await page.goto("/", { waitUntil: "domcontentloaded" });
-  await expect(page.locator(".hdr-status")).toHaveText("In development");
-  await expect(page.locator(".hdr-status")).toHaveAttribute("aria-label", "BROKA website is in development");
+  await expect(page.locator(".hdr-status")).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Launch offers — free to start" })).toBeVisible();
+  await expect(page.getByTestId("launch-offer-listing-row")).toContainText("First 50 listings free");
+  await expect(page.getByTestId("launch-offer-store-row")).toContainText("First 10 online stores free");
+  const headerBox = await page.locator(".hdr").boundingBox();
+  const offerBox = await page.getByTestId("launch-offers").boundingBox();
+  expect(headerBox).not.toBeNull();
+  expect(offerBox).not.toBeNull();
+  expect(offerBox!.y).toBeGreaterThanOrEqual(headerBox!.y + headerBox!.height + 6);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
   await expect(page.locator(".hdr-word-tag")).toHaveText("The future of intelligent commerce");
   await expect(page.locator(".hp-kicker")).toContainText("The future of intelligent commerce");
   await expect(page.getByRole("combobox", { name: "Search the marketplace" })).toBeVisible();
