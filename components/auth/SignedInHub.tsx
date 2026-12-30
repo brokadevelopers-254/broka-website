@@ -27,6 +27,7 @@ import { useMyStore } from "@/lib/store-setup/use-my-store";
 import { displayPhone, type SessionUser } from "@/lib/auth/shared";
 import { useNotificationSummary } from "@/components/messaging/useNotificationSummary";
 import { AccountTabs } from "@/components/messaging/AccountTabs";
+import { LaunchOffers } from "@/components/launch-offers/LaunchOffers";
 import { accountMessagesPath, notificationsPath, sellerMessagesPath } from "@/lib/notifications";
 
 interface SignedInHubProps {
@@ -79,6 +80,7 @@ export function SignedInHub({
   return (
     <section className="account-signed-in" aria-labelledby="signed-in-heading" data-testid="signed-in-hub">
       <AccountTabs active="account" userId={user.id} showStore={hasStore} />
+      <LaunchOffers contained />
       {justRegistered && (
         <div className="account-celebrate" role="status" data-testid="account-created-banner">
           <span className="account-celebrate-icon" aria-hidden="true">

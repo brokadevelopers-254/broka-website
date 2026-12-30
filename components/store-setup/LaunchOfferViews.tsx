@@ -28,7 +28,7 @@ export function OfferStateLine({
   offer: LaunchOffer | null;
   existingStore?: boolean;
 }) {
-  if (!offer || offer.limit <= 0 || offer.alreadyClaimed === true) return null;
+  if (!storeOfferShouldShow(offer)) return null;
   const hasSlots = storeOfferHasSlots(offer);
   let text: string;
   let cls = "ss-mid-bg";
