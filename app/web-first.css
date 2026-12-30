@@ -33,7 +33,6 @@
 }
 
 .hdr-brand { margin-right: 18px; }
-.hdr-status { flex: none; margin-right: 14px; }
 .hdr-nav { min-width: 0; }
 
 @media (max-width: 1340px) {
@@ -42,7 +41,6 @@
 }
 @media (max-width: 1180px) {
   .hdr-brand { margin-right: 12px; }
-  .hdr-status { margin-right: 10px; }
   .hdr-link, .hdr-dropdown-btn { padding: 8px 10px; }
   .hdr-link.hdr-store-link { padding: 7px 11px !important; }
 }

@@ -692,7 +692,7 @@ test.describe("header integration and accessibility across viewports", () => {
   test("header keeps mobile search and burger intact at 375px and exposes Account link", async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto("/");
-    await expect(page.locator(".hdr-status")).toHaveText("In development");
+    await expect(page.locator(".hdr-status")).toHaveCount(0);
     for (const sel of [".hdr-search", ".hdr-burger"]) {
       const target = page.locator(sel).first();
       await expect(target).toBeVisible();

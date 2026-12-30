@@ -190,20 +190,6 @@ html { scrollbar-color: rgba(139, 117, 255, .45) #05060d; }
 .hdr-mark { width: 38px; height: 38px; filter: drop-shadow(0 0 12px rgba(124, 101, 255, .55)); }
 .hdr-word-name { font-size: 20px; letter-spacing: .08em; }
 .hdr-word-tag { font: 500 7.5px/1.3 var(--x-mono); letter-spacing: .2em; color: #b4bad0; }
-.hdr-status {
-  gap: 7px;
-  margin-right: 14px;
-  padding: 7px 11px 7px 9px;
-  border: 1px solid rgba(169, 147, 255, .3);
-  background: rgba(13, 14, 32, .6);
-  box-shadow: none;
-  color: #dcd5ff;
-  font: 500 9.5px/1 var(--x-mono);
-  letter-spacing: .14em;
-}
-.hdr-status::before { display: none; }
-.hdr-status-dot { width: 6px; height: 6px; flex-basis: 6px; background: #8cecff; box-shadow: 0 0 10px #54d7e9; animation: x-pulse 2.4s ease-in-out infinite; }
-@keyframes x-pulse { 0%, 100% { box-shadow: 0 0 4px rgba(84, 215, 233, .6); } 50% { box-shadow: 0 0 12px rgba(84, 215, 233, 1), 0 0 0 4px rgba(84, 215, 233, .14); } }
 .hdr-nav { gap: 2px; }
 .hdr-link, .hdr-dropdown-btn {
   height: 40px;
@@ -604,7 +590,7 @@ body:has(.hp-hero) .ftr-cta { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .hp-beam::before { animation: none; background: linear-gradient(120deg, rgba(255, 255, 255, .7), rgba(140, 236, 255, .6)); }
   .btn-primary::after { display: none; }
-  .hdr-status-dot, .page-hero-radar::before, .page-hero-radar i { animation: none; }
+  .page-hero-radar::before, .page-hero-radar i { animation: none; }
   .hdr-inner, .hdr-inner::before, .btn, .ftr-links a, .hdr-menu-icon { transition: none; }
   .btn:hover, .btn:active, .ftr-links a:hover, .hdr-dropdown-menu a:hover .hdr-menu-icon { transform: none; }
 }
@@ -618,27 +604,21 @@ body:has(.hp-hero) .ftr-cta { display: none; }
   .page-hero-wrap { grid-template-columns: minmax(0, 1fr); }
   .page-hero .page-hero-system { display: none; }
 }
-@media (max-width: 1180px) {
-  .hdr-status { margin-right: 10px; padding: 7px 9px; }
-}
 @media (max-width: 700px) {
   .hdr-inner { height: 54px; margin-top: 7px; border-radius: 18px; }
   .hdr-brand { margin-right: 10px; }
-  /* A compact pill: the light and the words "In development", not the light alone. */
-  .hdr-status { margin-right: auto; gap: 6px; padding: 6px 9px 6px 8px; font-size: 9px; letter-spacing: .02em; text-transform: none; }
   .hdr-inner::before { opacity: 1; transform: none; }
   .hdr-cta { height: 40px; padding: 0 14px; font-size: 13.5px; }
   .page-hero { padding-top: calc(68px + 56px); }
   .ftr-cta-actions .btn { width: 100%; }
 }
 
-/* Small phones: keep the logo, "In development" and both buttons on one row. */
+/* Small phones: keep the logo and header actions on one row. */
 @media (max-width: 400px) {
   .hdr-inner { padding: 0 5px 0 10px; }
   .hdr-brand { gap: 7px; margin-right: 6px; }
   .hdr-mark { width: 32px; height: 32px; }
   .hdr-word-name { font-size: 16.5px; letter-spacing: .05em; }
-  .hdr-status { gap: 5px; padding: 5px 8px 5px 7px; font-size: 8.5px; }
   .hdr-actions { gap: 4px; }
   /* 44px is the tap-target minimum the accessibility suite checks at 375px. */
   .hdr-search, .hdr-burger { width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
@@ -647,7 +627,6 @@ body:has(.hp-hero) .ftr-cta { display: none; }
   .hdr-brand { gap: 5px; margin-right: 4px; }
   .hdr-mark { width: 28px; height: 28px; }
   .hdr-word-name { font-size: 15px; }
-  .hdr-status { padding: 5px 6px; font-size: 8px; }
   .hdr-search, .hdr-burger { width: 38px; height: 38px; min-width: 38px; }
 }
 

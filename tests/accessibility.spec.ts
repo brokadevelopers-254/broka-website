@@ -108,8 +108,7 @@ test("dedicated escrow guide explains provider independence and offers on-demand
 
 test("homepage offers real search and category routes instead of live product cards", async ({ page }) => {
   await page.goto("/", { waitUntil: "domcontentloaded" });
-  await expect(page.locator(".hdr-status")).toHaveText("In development");
-  await expect(page.locator(".hdr-status")).toHaveAttribute("aria-label", "BROKA website is in development");
+  await expect(page.locator(".hdr-status")).toHaveCount(0);
   await expect(page.locator(".hdr-word-tag")).toHaveText("The future of intelligent commerce");
   await expect(page.locator(".hp-kicker")).toContainText("The future of intelligent commerce");
   await expect(page.getByRole("combobox", { name: "Search the marketplace" })).toBeVisible();
