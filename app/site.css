@@ -102,13 +102,21 @@ a.ccard:hover { border-color: var(--c-rule-v); }
 /* ─── Legal pages ─── */
 .legal { max-width: 760px; margin: 0 auto; }
 .legal h2 { font-size: 22px; letter-spacing: -0.03em; margin: 44px 0 12px; }
+.privacy-policy h2 { scroll-margin-top: 96px; }
+.privacy-policy h3 { font-size: 17px; letter-spacing: -0.02em; margin: 28px 0 10px; }
 .legal p, .legal li { font-size: 15.5px; line-height: 1.8; color: var(--c-text-2); }
 .legal p + p { margin-top: 14px; }
 .legal ul { display: grid; gap: 8px; margin: 12px 0; padding-left: 4px; }
+.privacy-policy ol { display: grid; gap: 8px; margin: 12px 0; padding-left: 1.5em; }
+.privacy-policy ol li { padding-left: 4px; }
+.privacy-policy ol li::before { display: none; }
 .legal li { position: relative; padding-left: 20px; }
 .legal li::before { content: ""; position: absolute; left: 2px; top: 12px; width: 6px; height: 6px; border-radius: 50%; background: var(--c-v); }
 .legal a { color: var(--c-v-light); text-decoration: underline; text-underline-offset: 3px; }
 .legal-updated { font-size: 12.5px; color: var(--c-text-3); margin-bottom: 32px; }
+.privacy-policy-meta { padding: 16px 18px; margin-bottom: 22px; border: 1px solid var(--c-border); border-radius: 12px; background: var(--c-surface); }
+.privacy-policy-meta p { margin: 0; font-size: 13px; }
+.privacy-policy-meta p + p { margin-top: 5px; }
 
 /* ─── Not found / error ─── */
 .nf { min-height: 82svh; display: grid; place-items: center; text-align: center; padding: calc(74px + 40px) 0 80px; position: relative; z-index: 1; }

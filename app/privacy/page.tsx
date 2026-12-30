@@ -1,85 +1,128 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import { PageHero } from "@/components/sections/PageHero";
-import { CONTACT, mailto } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
+import { privacyPolicyText } from "./policy-content";
 
 export const metadata: Metadata = pageMetadata({
-  title: "BROKA website privacy policy",
-  description: "How the BROKA website handles your information: what it collects, what it doesn't, and how to reach us.",
+  title: "BROKA Privacy Policy",
+  description:
+    "Learn how BROKA collects, uses, stores, shares and protects personal information across its mobile app, website, online storefronts and related services.",
   path: "/privacy",
 });
+
+const sectionHeadings = new Set([
+  "1. Introduction",
+  "2. Who We Are",
+  "3. Personal Information We Collect",
+  "4. How We Use Your Personal Information",
+  "5. Lawful Basis for Processing",
+  "6. How We Share Personal Information",
+  "7. International Data Transfers",
+  "8. Data Retention",
+  "9. Account Deletion and Personal Data Removal",
+  "10. Your Data Protection Rights",
+  "11. Direct Marketing and Notifications",
+  "12. Cookies and Similar Technologies",
+  "13. Security of Personal Information",
+  "14. Children and Age Restrictions",
+  "15. Third-Party Services and External Websites",
+  "16. Changes to This Privacy Policy",
+  "17. Contact Us",
+]);
+
+function richText(text: string): ReactNode[] {
+  const tokens = text.split(/(https?:\/\/[^\s]+|[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,})/gi);
+  return tokens.map((token, index) => {
+    if (/^https?:\/\//i.test(token)) {
+      return (
+        <a key={index} href={token} target="_blank" rel="noreferrer noopener">
+          {token}
+        </a>
+      );
+    }
+    if (/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(token)) {
+      return (
+        <a key={index} href={`mailto:${token}`}>
+          {token}
+        </a>
+      );
+    }
+    return token;
+  });
+}
+
+function renderPolicy() {
+  const blocks = privacyPolicyText
+    .split(/\n\s*\n/)
+    .map((block) => block.trim())
+    .filter((block) => block && block !== "---");
+
+  return blocks.map((block, index) => {
+    const lines = block.split("\n").map((line) => line.trim()).filter(Boolean);
+    const firstLine = lines[0];
+
+    if (firstLine === "BROKA PRIVACY POLICY") return null;
+
+    if (firstLine.startsWith("Effective date:")) {
+      return (
+        <div className="privacy-policy-meta" key="policy-meta">
+          {lines.map((line, lineIndex) => <p key={lineIndex}>{richText(line)}</p>)}
+        </div>
+      );
+    }
+
+    if (sectionHeadings.has(firstLine)) {
+      const sectionNumber = firstLine.match(/^\d+/)?.[0] ?? String(index);
+      return (
+        <h2 id={`section-${sectionNumber}`} key={`section-${sectionNumber}`}>
+          {firstLine}
+        </h2>
+      );
+    }
+
+    if (/^\d+\.\d+\s/.test(firstLine)) {
+      const id = firstLine.match(/^\d+\.\d+/)?.[0].replace(".", "-");
+      return <h3 id={`section-${id}`} key={`subsection-${id}`}>{firstLine}</h3>;
+    }
+
+    if (lines.every((line) => line.startsWith("- "))) {
+      return (
+        <ul key={`list-${index}`}>
+          {lines.map((line, itemIndex) => (
+            <li key={itemIndex}>{richText(line.slice(2))}</li>
+          ))}
+        </ul>
+      );
+    }
+
+    if (lines.every((line) => /^\d+\.\s/.test(line))) {
+      return (
+        <ol key={`ordered-list-${index}`}>
+          {lines.map((line, itemIndex) => (
+            <li key={itemIndex}>{richText(line.replace(/^\d+\.\s/, ""))}</li>
+          ))}
+        </ol>
+      );
+    }
+
+    return <p key={`paragraph-${index}`}>{richText(lines.join(" "))}</p>;
+  });
+}
 
 export default function Privacy() {
   return (
     <>
-      <PageHero eyebrow="Legal" headline="Privacy Policy" sub="Plain language about the BROKA website and your information." />
-      <section className="sec-sm bg-1">
+      <PageHero
+        eyebrow="Legal"
+        headline="Privacy Policy"
+        sub="How BROKA handles personal information across our app, website, storefronts and related services."
+      />
+      <section className="sec-sm bg-1" aria-label="BROKA Privacy Policy">
         <div className="wrap">
-          <div className="legal">
-            <p className="legal-updated">Last updated 14 October 2026</p>
-
-            <p>
-              This policy covers the BROKA website at www.broka.co.ke. The mobile app handles account details, chats,
-              saved listings and seller tools; its privacy information is provided in the app. BROKA does not process
-              buyer-seller payments.
-            </p>
-
-            <h2>What we collect on this website</h2>
-            <ul>
-              <li>
-                <strong>Nothing you type, unless you email us.</strong> The contact form does not send data to our
-                servers. It opens a pre-filled email in your own mail app, and the message goes to us only if you send it.
-              </li>
-              <li>
-                <strong>No accounts, no advertising trackers and no analytics cookies.</strong> The site does not ask
-                you to sign in and does not set cookies for tracking.
-              </li>
-              <li>
-                <strong>Ordinary technical logs.</strong> Like any website, the hosting provider that serves these pages
-                records technical details of each request (such as IP address, browser type and the page requested) to
-                keep the site running and secure.
-              </li>
-            </ul>
-
-            <h2>Marketplace listings and stores</h2>
-            <p>
-              The product listings and online stores shown here are read from BROKA&apos;s public marketplace. They contain what
-              sellers chose to publish: item details, photos, prices, a general location and a seller&apos;s public track
-              record such as a rating. We do not show sellers&apos; phone numbers. If a seller&apos;s business email is shown,
-              it is because they verified it for their store.
-            </p>
-
-            <h2>When you email or call us</h2>
-            <p>
-              If you write to {CONTACT.adminEmail}, one of the founders&apos; addresses, or message our WhatsApp number, we
-              receive your address or number and whatever you tell us. We use it only to reply and to follow up on your
-              request, and we do not sell it.
-            </p>
-
-            <h2>Links to other sites</h2>
-            <p>
-              The app download is hosted on this website. Some links lead elsewhere, such as our social pages; those
-              services have their own privacy practices.
-            </p>
-
-            <h2>Your choices</h2>
-            <p>
-              You can ask us what we hold about you, or ask us to correct or delete it, by emailing{" "}
-              <a href={mailto(CONTACT.adminEmail, "Privacy request")}>{CONTACT.adminEmail}</a>. We aim to handle personal
-              data in line with Kenya&apos;s Data Protection Act, 2019.
-            </p>
-
-            <h2>Changes</h2>
-            <p>
-              If we change this policy we will update the date above. Material changes will be announced on this site.
-            </p>
-
-            <h2>Contact</h2>
-            <p>
-              BROKA, {CONTACT.city}, {CONTACT.country}. Email <a href={mailto(CONTACT.adminEmail)}>{CONTACT.adminEmail}</a>{" "}
-              or call <a href={`tel:${CONTACT.phone}`}>{CONTACT.phoneDisplay}</a>.
-            </p>
-          </div>
+          <article className="legal privacy-policy">
+            {renderPolicy()}
+          </article>
         </div>
       </section>
     </>
