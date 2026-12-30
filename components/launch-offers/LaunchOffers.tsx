@@ -91,7 +91,7 @@ function OfferRow({ offer, kind }: { offer: LaunchOffer; kind: "listing" | "stor
       </div>
       <div className="lo-offer-bottom">
         <span>{claimed} of {offer.limit} claimed</span>
-        <Link href={listing ? "/sell/listing" : "/store-entry"} className="lo-action" data-testid={`launch-offer-${kind}-cta`}>
+        <Link href={listing ? "/sell/listing" : "/store-explainer"} className="lo-action" data-testid={`launch-offer-${kind}-cta`}>
           {listing ? "Post free" : "Open free"}<ArrowUpRight size={16} aria-hidden="true" />
         </Link>
       </div>
